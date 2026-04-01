@@ -1,0 +1,509 @@
+<app-header></app-header>
+
+<ion-content class="about-content">
+  <!-- Fond islamique -->
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="about-hero">
+      <div class="hero-content">
+        <div class="welcome-badge">
+          <div class="badge-luxury">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span>Lancé en Janvier 2026</span>
+          </div>
+        </div>
+
+        <h1 class="page-title">
+          Bienvenue chez<br>
+          <span class="gold">Hajj & Omra Connect</span>
+        </h1>
+
+        <div class="quran-verse">
+          <div class="verse-text-arabic">﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴾</div>
+          <div class="verse-text-french">"Et quiconque craint Allah, Il lui accorde une issue favorable"</div>
+          <div class="verse-reference">Sourate At-Talaq, verset 2</div>
+        </div>
+
+        <p class="page-description">
+          Une plateforme innovante dédiée à faciliter l'organisation et la gestion des pèlerinages,<br>
+          créée avec passion par une équipe jeune et dynamique.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">2026</span>
+            <span class="stat-label">Année de création</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2</span>
+            <span class="stat-label">Fondatrices</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">100+</span>
+            <span class="stat-label">Pèlerins</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notre histoire -->
+    <section class="story-section">
+      <div class="section-header">
+        <div class="section-badge-wrapper">
+          <ion-icon name="book-outline"></ion-icon>
+          <span>Notre histoire</span>
+        </div>
+        <h2 class="section-title">Une aventure qui <span class="gold">commence</span></h2>
+        <p class="section-subtitle">
+          Hajj & Omra Connect a vu le jour en janvier 2026, porté par une vision claire : 
+          rendre l'organisation des pèlerinages plus accessible et plus simple pour tous.
+        </p>
+      </div>
+
+      <div class="story-content">
+        <div class="story-card">
+          <div class="story-icon">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+          <h3>Janvier 2026</h3>
+          <p>Lancement officiel de la plateforme Hajj & Omra Connect</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION SERVICES INTÉGRÉE (avec id pour ancrage) -->
+    <section id="services" class="services-section">
+      <div class="section-header">
+        <div class="section-badge-wrapper">
+          <ion-icon name="apps-outline"></ion-icon>
+          <span>Nos services</span>
+        </div>
+        <h2 class="section-title">Des solutions <span class="gold">complètes</span></h2>
+        <p class="section-subtitle">
+          Découvrez tous les services que nous proposons pour faciliter l'organisation de votre Hajj ou Omra
+        </p>
+      </div>
+
+      <!-- Services Principaux -->
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card" *ngFor="let service of services; let i = index">
+          <div class="card-number">0{{ i + 1 }}</div>
+          <div class="service-icon-wrapper">
+            <ion-icon [name]="service.icon"></ion-icon>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <ul class="service-features">
+            <li *ngFor="let feature of service.features">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              {{ feature }}
+            </li>
+          </ul>
+          <button class="btn-service" (click)="showServiceDetails(service)">
+            En savoir plus
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Packs Hajj & Omra -->
+      <div class="packs-container">
+        <h3 class="packs-title">Nos packs <span class="gold">Hajj & Omra</span></h3>
+        
+        <div class="packs-grid">
+          <!-- Pack Essentiel -->
+          <div class="pack-card">
+            <div class="pack-badge">Populaire</div>
+            <h4>Pack Essentiel</h4>
+            <div class="pack-price">
+              <span class="price">À partir de 2 990€</span>
+            </div>
+            <ul class="pack-features">
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Hébergement 3* (partagé)</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Transport sur place</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Guide francophone</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Assistance 24/7</li>
+              <li><ion-icon name="close-circle-outline" class="not-included"></ion-icon>Repas inclus</li>
+              <li><ion-icon name="close-circle-outline" class="not-included"></ion-icon>Visites guidées</li>
+            </ul>
+            <button class="btn-select" (click)="selectPack('Essentiel')">
+              Sélectionner
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+          <!-- Pack Confort -->
+          <div class="pack-card featured">
+            <div class="pack-badge">Recommandé</div>
+            <h4>Pack Confort</h4>
+            <div class="pack-price">
+              <span class="price">À partir de 4 490€</span>
+            </div>
+            <ul class="pack-features">
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Hébergement 4* (privatif)</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Transport VIP</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Guide francophone dédié</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Assistance prioritaire</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Demi-pension incluse</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Visites guidées incluses</li>
+            </ul>
+            <button class="btn-select" (click)="selectPack('Confort')">
+              Sélectionner
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+          <!-- Pack Premium -->
+          <div class="pack-card">
+            <div class="pack-badge">Luxe</div>
+            <h4>Pack Premium</h4>
+            <div class="pack-price">
+              <span class="price">À partir de 6 990€</span>
+            </div>
+            <ul class="pack-features">
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Hébergement 5* vue Haram</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Transport limousine</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Guide personnel</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Conciergerie 24/7</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Pension complète</li>
+              <li><ion-icon name="checkmark-circle-outline"></ion-icon>Excursions privées</li>
+            </ul>
+            <button class="btn-select" (click)="selectPack('Premium')">
+              Sélectionner
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Inclus -->
+      <div class="included-container">
+        <h3 class="included-title">Inclus dans tous nos packs</h3>
+        
+        <div class="included-grid">
+          <div class="included-item" *ngFor="let item of includedServices">
+            <div class="included-icon">
+              <ion-icon [name]="item.icon"></ion-icon>
+            </div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- CTA Services -->
+      <div class="services-cta">
+        <h3>Prêt à commencer votre voyage spirituel ?</h3>
+        <p>Contactez-nous pour une consultation gratuite</p>
+        <div class="cta-buttons">
+          <button class="btn-primary" [routerLink]="['/contact']">
+            Nous contacter
+            <ion-icon name="mail-outline"></ion-icon>
+          </button>
+          <button class="btn-secondary" (click)="requestCall()">
+            Demander un appel
+            <ion-icon name="call-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notre mission -->
+    <section class="mission-section">
+      <div class="section-header">
+        <div class="section-badge-wrapper">
+          <ion-icon name="flag-outline"></ion-icon>
+          <span>Notre mission</span>
+        </div>
+        <h2 class="section-title">Ce qui nous <span class="gold">anime</span></h2>
+      </div>
+
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon-wrapper">
+            <ion-icon name="heart-outline"></ion-icon>
+          </div>
+          <h3>Accompagnement</h3>
+          <p>Suivre chaque pèlerin individuellement pour un voyage spirituel serein</p>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-icon-wrapper">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+          <h3>Confiance</h3>
+          <p>Des procédures transparentes pour votre tranquillité d'esprit</p>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-icon-wrapper">
+            <ion-icon name="flash-outline"></ion-icon>
+          </div>
+          <h3>Innovation</h3>
+          <p>Une plateforme moderne pour faciliter vos démarches</p>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-icon-wrapper">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+          <h3>Communauté</h3>
+          <p>Créer des liens durables entre pèlerins</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'équipe -->
+    <section class="team-section">
+      <div class="section-header">
+        <div class="section-badge-wrapper">
+          <ion-icon name="people-circle-outline"></ion-icon>
+          <span>Notre équipe</span>
+        </div>
+        <h2 class="section-title">Les fondatrices</h2>
+      </div>
+
+      <div class="team-grid">
+        <!-- Narjess Chehbani -->
+        <div class="team-card">
+          <div class="member-image">
+            <img src="https://ui-avatars.com/api/?name=Narjess+Chehbani&background=1e3c72&color=fff&size=200" alt="Narjess Chehbani">
+          </div>
+          <div class="member-info">
+            <h3>Narjess Chehbani</h3>
+            <p class="member-role">Co-fondatrice</p>
+            <div class="member-contact">
+              <div class="contact-item">
+                <ion-icon name="mail-outline"></ion-icon>
+                <span>narjessnarjess11123@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>27 835 936</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yossra Amri -->
+        <div class="team-card">
+          <div class="member-image">
+            <img src="https://ui-avatars.com/api/?name=Yossra+Amri&background=0A5C36&color=fff&size=200" alt="Yossra Amri">
+          </div>
+          <div class="member-info">
+            <h3>Yossra Amri</h3>
+            <p class="member-role">Co-fondatrice</p>
+            <div class="member-contact">
+              <div class="contact-item">
+                <ion-icon name="mail-outline"></ion-icon>
+                <span>amriyossra41@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>12 345 678</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="section-header">
+        <div class="section-badge-wrapper">
+          <ion-icon name="help-circle-outline"></ion-icon>
+          <span>FAQ</span>
+        </div>
+        <h2 class="section-title">Questions <span class="gold">fréquentes</span></h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item" *ngFor="let faq of faqs; let i = index" (click)="toggleFaq(i)" [class.active]="activeFaq === i">
+          <div class="faq-question">
+            <h4>{{ faq.question }}</h4>
+            <ion-icon [name]="activeFaq === i ? 'remove-outline' : 'add-outline'"></ion-icon>
+          </div>
+          <div class="faq-answer" [class.show]="activeFaq === i">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact rapide -->
+    <section class="contact-section">
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+        </div>
+        <h2>Des questions ?</h2>
+        <p>N'hésitez pas à nous contacter par email ou par téléphone</p>
+        <div class="contact-buttons">
+          <a href="mailto:contact@hajj-omraconnect.com" class="contact-btn">
+            <ion-icon name="mail-outline"></ion-icon>
+            Nous écrire
+          </a>
+          <a href="tel:+27835936" class="contact-btn">
+            <ion-icon name="call-outline"></ion-icon>
+            Nous appeler
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+ <!-- Footer -->
+<footer class="about-footer">
+  <div class="container">
+    <!-- Verset du Coran -->
+    <div class="footer-quran-verse">
+      <div class="verse-decoration">
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+      </div>
+      <div class="verse-text-arabic">
+        ﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا * وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ﴾
+      </div>
+      <div class="verse-text-french">
+        "Et quiconque craint Allah, Il lui accorde une issue favorable, et lui accorde Ses dons par des moyens auxquels il ne s'attendait pas"
+      </div>
+      <div class="verse-reference">Sourate At-Talaq, versets 2-3</div>
+      <div class="verse-decoration">
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+      </div>
+    </div>
+
+    <!-- Grid Footer -->
+    <div class="footer-grid">
+      <!-- Colonne 1: Logo et description -->
+      <div class="footer-col">
+        <div class="footer-logo">
+          <ion-icon name="cube-outline"></ion-icon>
+          <div class="footer-brand">
+            <span class="brand-main">Hajj & Omra</span>
+            <span class="brand-sub">Connect</span>
+          </div>
+        </div>
+        <p class="footer-description">
+          Plateforme lancée en janvier 2026 pour faciliter l'organisation des pèlerinages du Hajj et de la Omra. 
+          Notre mission est de vous accompagner dans votre voyage spirituel avec sérénité et confiance.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link">
+            <ion-icon name="logo-facebook"></ion-icon>
+          </a>
+          <a href="#" class="social-link">
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+          <a href="#" class="social-link">
+            <ion-icon name="logo-twitter"></ion-icon>
+          </a>
+          <a href="#" class="social-link">
+            <ion-icon name="logo-youtube"></ion-icon>
+          </a>
+        </div>
+      </div>
+
+      <!-- Colonne 2: Liens rapides -->
+      <div class="footer-col">
+        <h4>Liens rapides</h4>
+        <ul class="footer-links">
+          <li><a [routerLink]="['/home']"><ion-icon name="chevron-forward-outline"></ion-icon>Accueil</a></li>
+          <li><a [routerLink]="['/about']"><ion-icon name="chevron-forward-outline"></ion-icon>À propos</a></li>
+          <li><a [routerLink]="['/about']" [fragment]="'services'"><ion-icon name="chevron-forward-outline"></ion-icon>Nos services</a></li>
+          <li><a [routerLink]="['/blog']"><ion-icon name="chevron-forward-outline"></ion-icon>Blog & actualités</a></li>
+          <li><a [routerLink]="['/contact']"><ion-icon name="chevron-forward-outline"></ion-icon>Contact</a></li>
+          <li><a [routerLink]="['/faq']"><ion-icon name="chevron-forward-outline"></ion-icon>FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3: Services -->
+      <div class="footer-col">
+        <h4>Nos services</h4>
+        <ul class="footer-links">
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Réservation de vols</a></li>
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Hébergement</a></li>
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Gestion des visas</a></li>
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Guides francophones</a></li>
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Transport sur place</a></li>
+          <li><a href="#"><ion-icon name="chevron-forward-outline"></ion-icon>Assistance médicale</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 4: Contact et horaires -->
+      <div class="footer-col">
+        <h4>Contactez-nous</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <ion-icon name="call-outline"></ion-icon>
+            <div>
+              <span class="contact-label">Téléphone</span>
+              <span class="contact-value">+33 1 23 45 67 89</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <ion-icon name="mail-outline"></ion-icon>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">contact@hajj-omraconnect.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <ion-icon name="location-outline"></ion-icon>
+            <div>
+              <span class="contact-label">Adresse</span>
+              <span class="contact-value">123 Avenue Mohammed V, Tunis, Tunisie</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-hours">
+          <h5>Horaires d'ouverture</h5>
+          <div class="hours-item">
+            <span>Lundi - Vendredi</span>
+            <span>09:00 - 18:00</span>
+          </div>
+          <div class="hours-item">
+            <span>Samedi</span>
+            <span>09:00 - 14:00</span>
+          </div>
+          <div class="hours-item">
+            <span>Dimanche</span>
+            <span>Fermé</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p>© 2026 Hajj & Omra Connect. Tous droits réservés.</p>
+      <div class="footer-links-bottom">
+        <a href="#">Mentions légales</a>
+        <span class="separator">•</span>
+        <a href="#">Confidentialité</a>
+        <span class="separator">•</span>
+        <a href="#">CGU</a>
+        <span class="separator">•</span>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Bouton retour en haut -->
+  <button class="back-to-top" (click)="scrollToTop()" [class.visible]="showBackToTop">
+    <ion-icon name="arrow-up-outline"></ion-icon>
+  </button>
+</ion-content>

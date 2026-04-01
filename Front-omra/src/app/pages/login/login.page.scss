@@ -1,0 +1,1067 @@
+// -------------------------------------------------------------
+// VARIABLES - PALETTE COULEURS D'ORIGINE
+// -------------------------------------------------------------
+:root {
+  --primary-dark: #0A2F44;    // Bleu nuit profond
+  --primary: #1A4B6D;         // Bleu royal
+  --primary-light: #2C6A8F;   // Bleu clair
+  
+  --gold: #D4AF37;            // Or brillant
+  --gold-dark: #B4941F;       // Or foncé
+  --gold-light: #F4D03F;      // Or clair
+  --gold-soft: #FEF9E7;       // Or très clair (fond)
+  
+  --green: #10b981;           // Vert (original)
+  --green-dark: #047857;       // Vert foncé
+  --green-light: #34d399;      // Vert clair
+  --green-soft: #E7F5EF;       // Vert très clair (fond)
+  
+  --yellow: #f59e0b;          // Jaune/Orange (original)
+  --yellow-dark: #b45309;      // Jaune foncé
+  --yellow-light: #fbbf24;     // Jaune clair
+  --yellow-soft: #FEF3E2;      // Jaune très clair (fond)
+  
+  --blue: #3b82f6;            // Bleu (original)
+  --blue-dark: #1d4ed8;        // Bleu foncé
+  --blue-light: #60a5fa;       // Bleu clair
+  --blue-soft: #E8F0FE;        // Bleu très clair (fond)
+  
+  --white: #FFFFFF;           // Blanc pur
+  --white-dark: #F5F5F5;      // Blanc légèrement grisé
+  --gray-light: #F0F0F0;      // Gris très clair
+  --gray-medium: #E0E0E0;     // Gris moyen
+  --gray-dark: #A0A0A0;       // Gris foncé
+  
+  --text-primary: #2C3E50;    // Texte principal (foncé)
+  --text-secondary: #5D6D7E;  // Texte secondaire
+  --text-muted: #7F8C8D;      // Texte grisé
+  --text-light: #FFFFFF;      // Texte clair
+  
+  --gradient-primary: linear-gradient(135deg, #0A2F44, #1A4B6D);
+  --gradient-gold: linear-gradient(135deg, #D4AF37, #B4941F);
+  --gradient-green: linear-gradient(135deg, #10b981, #047857);
+  --gradient-yellow: linear-gradient(135deg, #f59e0b, #b45309);
+  --gradient-blue: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  
+  --shadow-luxury: 0 20px 40px -10px rgba(10, 47, 68, 0.4);
+  --shadow-gold: 0 10px 30px -5px rgba(212, 175, 55, 0.4);
+  --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+// -------------------------------------------------------------
+// MIXINS
+// -------------------------------------------------------------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin islamic-pattern {
+  background-image: 
+    repeating-linear-gradient(45deg, 
+      rgba(212, 175, 55, 0.05) 0px, 
+      rgba(212, 175, 55, 0.05) 2px,
+      transparent 2px, 
+      transparent 8px),
+    repeating-linear-gradient(-45deg,
+      rgba(10, 47, 68, 0.03) 0px,
+      rgba(10, 47, 68, 0.03) 4px,
+      transparent 4px,
+      transparent 12px);
+}
+
+// -------------------------------------------------------------
+// ANIMATIONS
+// -------------------------------------------------------------
+@keyframes floatLuxury {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { 
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3),
+                0 0 60px rgba(212, 175, 55, 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.5),
+                0 0 100px rgba(212, 175, 55, 0.3);
+  }
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes particleFloat {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  25% { 
+    transform: translate(30px, -30px) rotate(90deg);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translate(60px, 0) rotate(180deg);
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translate(30px, 30px) rotate(270deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+// -------------------------------------------------------------
+// STYLES DE BASE
+// -------------------------------------------------------------
+ion-content {
+  --background: transparent;
+  position: relative;
+  background: linear-gradient(135deg, #0A2F44, #1A4B6D);
+}
+
+.islamic-pattern-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  @include islamic-pattern;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+// -------------------------------------------------------------
+// HEADER
+// -------------------------------------------------------------
+ion-header ion-toolbar {
+  --min-height: 80px;
+  padding: 0 20px;
+  
+  ion-title {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+}
+
+// -------------------------------------------------------------
+// CARTE PRINCIPALE
+// -------------------------------------------------------------
+.luxury-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 40px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: var(--shadow-luxury);
+  animation: scaleIn 0.8s ease-out;
+  
+  .row {
+    margin: 0;
+  }
+  
+  // PARTIE GAUCHE - Formulaire (SANS FOND BLANC)
+  .form-section {
+    padding: 40px;
+    background: transparent;  // Fond transparent
+    position: relative;
+    overflow: hidden;
+    animation: slideInLeft 0.8s ease-out;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    // Badge de bienvenue
+    .welcome-badge {
+      margin-bottom: 20px;
+      
+      .badge-luxury {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        background: rgba(10, 47, 68, 0.5);
+        backdrop-filter: blur(5px);
+        border: 1px solid var(--gold);
+        border-radius: 40px;
+        color: var(--white);
+        font-size: 0.9rem;
+        font-weight: 500;
+        
+        ion-icon {
+          color: var(--gold);
+          font-size: 1.1rem;
+        }
+      }
+    }
+    
+    // Titre et calligraphie
+    .title-section {
+      margin-bottom: 30px;
+      
+      .main-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      
+      .arabic-calligraphy {
+        font-family: 'Traditional Arabic', serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin-bottom: 15px;
+        line-height: 2;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      
+      .subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1rem;
+        line-height: 1.6;
+        max-width: 80%;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+    
+    // ========== SÉLECTION DES RÔLES ==========
+    .role-selection {
+      margin-bottom: 30px;
+      
+      .role-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--white);
+        font-weight: 600;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        
+        ion-icon {
+          color: var(--gold);
+          font-size: 1.3rem;
+        }
+      }
+      
+      .role-cards-container {
+        display: flex;
+        gap: 15px;
+        
+        .role-card-luxury {
+          flex: 1;
+          padding: 20px 12px;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(5px);
+          border-radius: 20px;
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          cursor: pointer;
+          position: relative;
+          overflow: hidden;
+          
+          .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+          }
+          
+          // Pèlerin - BLEU
+          &:nth-child(1) {
+            &:hover {
+              border-color: var(--blue);
+              background: rgba(59, 130, 246, 0.2);
+              transform: translateY(-5px);
+              
+              .card-icon {
+                transform: scale(1.2) rotate(5deg);
+                
+                ion-icon {
+                  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+                }
+              }
+            }
+            
+            &.active {
+              border-color: var(--blue);
+              background: rgba(59, 130, 246, 0.3);
+              box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+              
+              .card-icon {
+                background: var(--gradient-blue);
+              }
+              
+              .card-check ion-icon {
+                color: var(--blue);
+              }
+            }
+            
+            .card-icon {
+              background: var(--gradient-blue);
+            }
+          }
+          
+          // Agent - VERT
+          &:nth-child(2) {
+            &:hover {
+              border-color: var(--green);
+              background: rgba(16, 185, 129, 0.2);
+              transform: translateY(-5px);
+              
+              .card-icon {
+                transform: scale(1.2) rotate(5deg);
+                
+                ion-icon {
+                  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+                }
+              }
+            }
+            
+            &.active {
+              border-color: var(--green);
+              background: rgba(16, 185, 129, 0.3);
+              box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+              
+              .card-icon {
+                background: var(--gradient-green);
+              }
+              
+              .card-check ion-icon {
+                color: var(--green);
+              }
+            }
+            
+            .card-icon {
+              background: var(--gradient-green);
+            }
+          }
+          
+          // Admin - JAUNE/ORANGE
+          &:nth-child(3) {
+            &:hover {
+              border-color: var(--yellow);
+              background: rgba(245, 158, 11, 0.2);
+              transform: translateY(-5px);
+              
+              .card-icon {
+                transform: scale(1.2) rotate(5deg);
+                
+                ion-icon {
+                  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+                }
+              }
+            }
+            
+            &.active {
+              border-color: var(--yellow);
+              background: rgba(245, 158, 11, 0.3);
+              box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+              
+              .card-icon {
+                background: var(--gradient-yellow);
+              }
+              
+              .card-check ion-icon {
+                color: var(--yellow);
+              }
+            }
+            
+            .card-icon {
+              background: var(--gradient-yellow);
+            }
+          }
+          
+          // Icône du rôle
+          .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            @include flex-center;
+            margin: 0 auto 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            
+            ion-icon {
+              font-size: 2.8rem;
+              color: var(--white);
+              filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+              transition: all 0.3s ease;
+            }
+          }
+          
+          // Contenu texte
+          .card-content {
+            text-align: center;
+            
+            h3 {
+              font-size: 1.1rem;
+              font-weight: 700;
+              color: var(--white);
+              margin-bottom: 5px;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            }
+            
+            p {
+              font-size: 0.8rem;
+              color: rgba(255, 255, 255, 0.8);
+              margin: 0;
+              font-weight: 400;
+            }
+          }
+          
+          // Check de sélection
+          .card-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            
+            ion-icon {
+              font-size: 1.8rem;
+              animation: scaleIn 0.3s ease;
+              filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+              background: rgba(255, 255, 255, 0.2);
+              border-radius: 50%;
+              backdrop-filter: blur(2px);
+            }
+          }
+        }
+      }
+    }
+    
+    // Formulaire
+    .login-form {
+      .input-group-luxury {
+        margin-bottom: 20px;
+        
+        label {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--white);
+          font-weight: 600;
+          margin-bottom: 8px;
+          font-size: 0.95rem;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+          
+          ion-icon {
+            color: var(--gold);
+            font-size: 1.1rem;
+          }
+        }
+        
+        .input-wrapper {
+          position: relative;
+          
+          input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            font-size: 1rem;
+            color: var(--white);
+            transition: all 0.3s ease;
+            
+            &::placeholder {
+              color: rgba(255, 255, 255, 0.5);
+            }
+            
+            &:hover {
+              border-color: var(--gold-light);
+              background: rgba(255, 255, 255, 0.15);
+            }
+            
+            &:focus {
+              outline: none;
+              border-color: var(--gold);
+              background: rgba(255, 255, 255, 0.2);
+              box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            }
+          }
+        }
+        
+        .forgot-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          margin-top: 8px;
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 0.85rem;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          font-weight: 500;
+          
+          &:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+          }
+          
+          ion-icon {
+            font-size: 1rem;
+          }
+        }
+      }
+      
+      // Bouton principal
+      .btn-luxury-primary {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 40px;
+        background: var(--gradient-primary);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        margin-top: 10px;
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+          transition: left 0.5s ease;
+        }
+        
+        &:hover:not(:disabled) {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-luxury);
+          
+          &::before {
+            left: 100%;
+          }
+        }
+        
+        &:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+        
+        .loading-spinner {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          
+          .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+          }
+        }
+      }
+      
+      // Divider décoratif
+      .divider-luxury {
+        margin: 25px 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        
+        .line {
+          flex: 1;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        .ornament {
+          color: var(--gold);
+          font-size: 1.2rem;
+          animation: rotateGlow 4s linear infinite;
+        }
+      }
+      
+      // Section inscription
+      .register-section {
+        text-align: center;
+        
+        .register-text {
+          color: rgba(255, 255, 255, 0.7);
+          margin-bottom: 12px;
+          font-size: 0.95rem;
+        }
+        
+        .btn-luxury-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 35px;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(5px);
+          border: 2px solid var(--gold);
+          border-radius: 40px;
+          color: var(--white);
+          font-weight: 700;
+          text-decoration: none;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+          overflow: hidden;
+          font-size: 0.95rem;
+          
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s ease;
+          }
+          
+          &:hover {
+            background: var(--gradient-gold);
+            color: var(--white);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-gold);
+            border-color: transparent;
+            
+            &::before {
+              left: 100%;
+            }
+            
+            ion-icon {
+              color: var(--white);
+            }
+          }
+          
+          ion-icon {
+            font-size: 1.2rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+          }
+        }
+      }
+    }
+  }
+  
+  // PARTIE DROITE - Kaaba (MÊME HAUTEUR QUE FORMULAIRE)
+  .kaaba-section {
+    height: 100%;
+    min-height: 100%;  // Prend toute la hauteur disponible
+    background: linear-gradient(135deg, rgba(10, 47, 68, 0.5), rgba(26, 75, 109, 0.5));
+    position: relative;
+    overflow: hidden;
+    animation: slideInRight 0.8s ease-out;
+    display: flex;
+    align-items: center;  // Centre verticalement
+    
+    // Overlay islamique
+    .islamic-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      @include islamic-pattern;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    // Effet de lumière
+    .light-effect {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+      animation: rotateGlow 30s linear infinite;
+      z-index: 2;
+    }
+    
+    // Conteneur Kaaba
+    .kaaba-container {
+      position: relative;
+      width: 100%;
+      padding: 40px 20px;
+      @include flex-center;
+      flex-direction: column;
+      z-index: 3;
+      
+      // Halo lumineux
+      .halo-effect {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+        filter: blur(30px);
+        animation: glowPulse 4s ease-in-out infinite;
+        z-index: 1;
+      }
+      
+      // Wrapper de l'image
+      .kaaba-wrapper {
+        position: relative;
+        z-index: 2;
+        animation: floatLuxury 8s ease-in-out infinite;
+        max-width: 100%;
+        
+        .kaaba-image {
+          width: 100%;
+          max-height: 1000px;  // Hauteur limitée pour s'adapter au formulaire
+          object-fit: contain;
+          border-radius: 20px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+          transition: all 0.5s ease;
+          
+          &:hover {
+            transform: scale(1.08);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.3);
+          }
+        }
+        
+        // Particules
+        .particles {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 800%;
+          height: 800%;
+          
+          .particle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: var(--size);
+            height: var(--size);
+            background: var(--gold);
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0;
+            animation: particleFloat 4s ease-in-out infinite;
+            animation-delay: var(--delay);
+            
+            @for $i from 1 through 8 {
+              &:nth-child(#{$i}) {
+                transform: rotate($i * 45deg) translateY(-100px);
+              }
+            }
+          }
+        }
+      }
+      
+      // Versets
+      .verses-container {
+        margin-top: 20px;
+        text-align: center;
+        z-index: 3;
+        
+        .verse-arabic {
+          color: rgba(255,255,255,0.9);
+          font-family: 'Traditional Arabic', serif;
+          font-size: 1.3rem;
+          margin-bottom: 10px;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .verse-translation {
+          color: var(--gold);
+          font-size: 0.85rem;
+          letter-spacing: 1px;
+          font-style: italic;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+      }
+      
+      // Ornements
+      .ornaments {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        
+        .ornament-top, .ornament-bottom {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 2px;
+          height: 80px;
+          background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+          opacity: 0.4;
+        }
+        
+        .ornament-top {
+          top: 10px;
+        }
+        
+        .ornament-bottom {
+          bottom: 10px;
+        }
+      }
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// FOOTER LUXUEUX
+// -------------------------------------------------------------
+.footer-luxury {
+  margin-top: 30px;
+  
+  .footer-content {
+    text-align: center;
+    
+    .footer-links {
+      margin-bottom: 10px;
+      
+      a {
+        color: var(--white);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        position: relative;
+        opacity: 0.9;
+        font-weight: 500;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background: var(--gold);
+          transition: width 0.3s ease;
+        }
+        
+        &:hover {
+          color: var(--gold);
+          opacity: 1;
+          
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+      
+      .separator {
+        color: var(--gold);
+        margin: 0 8px;
+        opacity: 0.7;
+      }
+    }
+    
+    .footer-copyright {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// -------------------------------------------------------------
+// ANIMATIONS SUPPLEMENTAIRES
+// -------------------------------------------------------------
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// -------------------------------------------------------------
+// RESPONSIVE
+// -------------------------------------------------------------
+@media (max-width: 992px) {
+  .luxury-card {
+    .form-section {
+      padding: 30px;
+    }
+    
+    .role-cards-container {
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .kaaba-section {
+      min-height: 400px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-card {
+    border-radius: 30px;
+    
+    .form-section {
+      padding: 25px;
+      
+      .main-title {
+        font-size: 2rem;
+      }
+      
+      .arabic-calligraphy {
+        font-size: 1.2rem;
+      }
+      
+      .subtitle {
+        max-width: 100%;
+      }
+      
+      .role-cards-container {
+        .role-card-luxury {
+          padding: 15px 10px;
+          
+          .card-icon {
+            width: 60px;
+            height: 60px;
+            
+            ion-icon {
+              font-size: 2.4rem;
+            }
+          }
+          
+          .card-content {
+            h3 {
+              font-size: 1rem;
+            }
+            
+            p {
+              font-size: 0.75rem;
+            }
+          }
+        }
+      }
+    }
+    
+    .kaaba-section {
+      min-height: 350px;
+      
+      .kaaba-container {
+        .kaaba-wrapper .kaaba-image {
+          max-height: 250px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .luxury-card {
+    .form-section {
+      padding: 20px;
+      
+      .role-cards-container {
+        .role-card-luxury {
+          .card-icon {
+            width: 50px;
+            height: 50px;
+            
+            ion-icon {
+              font-size: 2rem;
+            }
+          }
+          
+          .card-content {
+            h3 {
+              font-size: 0.9rem;
+            }
+            
+            p {
+              display: none;
+            }
+          }
+        }
+      }
+      
+      .btn-luxury-primary {
+        padding: 12px;
+        font-size: 1rem;
+      }
+      
+      .btn-luxury-secondary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .kaaba-section {
+      min-height: 300px;
+      
+      .kaaba-container {
+        .kaaba-wrapper .kaaba-image {
+          max-height: 200px;
+        }
+        
+        .verses-container {
+          .verse-arabic {
+            font-size: 1rem;
+          }
+          
+          .verse-translation {
+            font-size: 0.7rem;
+          }
+        }
+      }
+    }
+  }
+}

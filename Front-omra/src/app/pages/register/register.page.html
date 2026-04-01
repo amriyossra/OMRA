@@ -1,0 +1,701 @@
+<ion-header>
+  <ion-toolbar style="--background: #0A2F44;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" style="--color: #D4AF37;"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="d-flex align-items-center">
+        <ion-icon name="moon" class="me-2" style="color: #D4AF37;"></ion-icon>
+        <span style="color: #F5F5F5; font-weight: 500;">Omra<span style="color: #D4AF37;">Connect</span></span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Fond avec motif islamique amélioré -->
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+  <div class="floating-particles">
+    <div class="particle" style="--delay: 0s; --size: 4px; --left: 10%;"></div>
+    <div class="particle" style="--delay: 0.5s; --size: 6px; --left: 30%;"></div>
+    <div class="particle" style="--delay: 1s; --size: 3px; --left: 50%;"></div>
+    <div class="particle" style="--delay: 1.5s; --size: 5px; --left: 70%;"></div>
+    <div class="particle" style="--delay: 2s; --size: 4px; --left: 90%;"></div>
+  </div>
+  
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-md-11">
+        
+        <!-- Carte principale transparente -->
+        <div class="glass-card" [class]="'role-' + role">
+          <div class="card-shine"></div>
+          <div class="card-glow"></div>
+          
+          <!-- En-tête avec badge doré -->
+          <div class="card-header-luxury">
+            <div class="header-badge">
+              <span class="badge-gold">
+                <ion-icon [name]="getRoleIcon()"></ion-icon>
+                {{ getRoleLabel() }}
+              </span>
+            </div>
+            
+            <div class="header-icon">
+              <div class="icon-circle" [class]="role">
+                <ion-icon [name]="getRoleIcon()"></ion-icon>
+              </div>
+            </div>
+            
+            <h1 class="header-title">{{ getTitle() }}</h1>
+            <p class="header-subtitle">{{ getSubtitle() }}</p>
+            
+            <!-- Calligraphie arabe -->
+            <div class="arabic-calligraphy">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            
+            <!-- Formulaire PÈLERIN -->
+            <div *ngIf="role === 'pelerin'" class="form-section">
+              <div class="section-title">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="person-circle-outline"></ion-icon>
+                  Informations personnelles
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="person-outline"></ion-icon>
+                      Civilité
+                    </label>
+                    <div class="input-wrapper">
+                      <select [(ngModel)]="userData.civilite" name="civilite">
+                        <option value="Monsieur">Monsieur</option>
+                        <option value="Madame">Madame</option>
+                        <option value="Mademoiselle">Mademoiselle</option>
+                      </select>
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="star-outline"></ion-icon>
+                      Rôle
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text" value="Pèlerin" disabled>
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="text-outline"></ion-icon>
+                      Prénom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text" 
+                             [(ngModel)]="userData.prenom"
+                             name="prenom"
+                             placeholder="Votre prénom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="text-outline"></ion-icon>
+                      Nom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.nom"
+                             name="nom"
+                             placeholder="Votre nom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-title mt-5">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="location-outline"></ion-icon>
+                  Coordonnées
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Email
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email"
+                             name="email"
+                             placeholder="exemple@email.com">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Confirmer Email
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email_confirmation"
+                             name="email_confirmation"
+                             placeholder="exemple@email.com">
+                      <div class="input-glow"></div>
+                    </div>
+                    <div class="validation-message text-danger small mt-1" *ngIf="userData.email && userData.email_confirmation && userData.email !== userData.email_confirmation">
+                      <ion-icon name="close-circle"></ion-icon>
+                      Les emails ne correspondent pas
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="call-outline"></ion-icon>
+                      Téléphone
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="tel"
+                             [(ngModel)]="userData.telephone"
+                             name="telephone"
+                             placeholder="+216 XX XXX XXX">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="home-outline"></ion-icon>
+                      Ville
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.ville"
+                             name="ville"
+                             placeholder="Votre ville">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="flag-outline"></ion-icon>
+                      Pays
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.pays"
+                             name="pays"
+                             placeholder="Tunisie">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="input-group-luxury">
+                  <label>
+                    <ion-icon name="map-outline"></ion-icon>
+                    Adresse
+                  </label>
+                  <div class="input-wrapper">
+                    <input type="text"
+                           [(ngModel)]="userData.adresse"
+                           name="adresse"
+                           placeholder="Votre adresse complète">
+                    <div class="input-glow"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulaire AGENT -->
+            <div *ngIf="role === 'agent'" class="form-section">
+              <div class="section-title">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="briefcase-outline"></ion-icon>
+                  Informations professionnelles
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="person-outline"></ion-icon>
+                      Prénom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.prenom"
+                             name="prenom"
+                             placeholder="Votre prénom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="person-outline"></ion-icon>
+                      Nom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.nom"
+                             name="nom"
+                             placeholder="Votre nom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="star-outline"></ion-icon>
+                      Rôle
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text" value="Agent" disabled>
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="key-outline"></ion-icon>
+                      Code d'accès
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.access_code"
+                             name="access_code"
+                             placeholder="Code fourni par l'admin">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-title mt-5">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="business-outline"></ion-icon>
+                  Coordonnées professionnelles
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Email professionnel
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email"
+                             name="email"
+                             placeholder="professionnel@email.com">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Confirmer Email
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email_confirmation"
+                             name="email_confirmation"
+                             placeholder="professionnel@email.com">
+                      <div class="input-glow"></div>
+                    </div>
+                    <div class="validation-message text-danger small mt-1" *ngIf="userData.email && userData.email_confirmation && userData.email !== userData.email_confirmation">
+                      <ion-icon name="close-circle"></ion-icon>
+                      Les emails ne correspondent pas
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="call-outline"></ion-icon>
+                      Téléphone
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="tel"
+                             [(ngModel)]="userData.telephone"
+                             name="telephone"
+                             placeholder="+216 XX XXX XXX">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="business-outline"></ion-icon>
+                      Agence
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.agence"
+                             name="agence"
+                             placeholder="Nom de l'agence">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulaire ADMIN -->
+            <div *ngIf="role === 'admin'" class="form-section">
+              <div class="section-title">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                  Informations administratives
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="person-outline"></ion-icon>
+                      Prénom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.prenom"
+                             name="prenom"
+                             placeholder="Votre prénom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="person-outline"></ion-icon>
+                      Nom
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.nom"
+                             name="nom"
+                             placeholder="Votre nom">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="star-outline"></ion-icon>
+                      Rôle
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text" value="Administrateur" disabled>
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="key-outline"></ion-icon>
+                      Code admin
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="text"
+                             [(ngModel)]="userData.access_code"
+                             name="access_code"
+                             placeholder="Code admin secret">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-title mt-5">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="key-outline"></ion-icon>
+                  Accès administratif
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Email administratif
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email"
+                             name="email"
+                             placeholder="admin@omraconnect.com">
+                      <div class="input-glow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Confirmer Email
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email"
+                             [(ngModel)]="userData.email_confirmation"
+                             name="email_confirmation"
+                             placeholder="admin@omraconnect.com">
+                      <div class="input-glow"></div>
+                    </div>
+                    <div class="validation-message text-danger small mt-1" *ngIf="userData.email && userData.email_confirmation && userData.email !== userData.email_confirmation">
+                      <ion-icon name="close-circle"></ion-icon>
+                      Les emails ne correspondent pas
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="input-group-luxury">
+                  <label>
+                    <ion-icon name="call-outline"></ion-icon>
+                    Téléphone administratif
+                  </label>
+                  <div class="input-wrapper">
+                    <input type="tel"
+                           [(ngModel)]="userData.telephone"
+                           name="telephone"
+                           placeholder="+216 XX XXX XXX">
+                    <div class="input-glow"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Mot de passe commune -->
+            <div class="form-section mt-4">
+              <div class="section-title">
+                <span class="title-line"></span>
+                <h5>
+                  <ion-icon name="lock-closed-outline"></ion-icon>
+                  {{ getPasswordTitle() }}
+                </h5>
+                <span class="title-line"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="lock-closed-outline"></ion-icon>
+                      Mot de passe
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="password"
+                             [(ngModel)]="userData.password"
+                             name="password"
+                             [placeholder]="getPasswordPlaceholder()"
+                             (input)="checkPasswordStrength()">
+                      <div class="input-glow"></div>
+                    </div>
+                    
+                    <!-- Force du mot de passe -->
+                    <div class="password-strength" *ngIf="userData.password">
+                      <div class="strength-bars">
+                        <div class="bar" [class.active]="passwordStrength >= 1" [style.background]="getStrengthColor(1)"></div>
+                        <div class="bar" [class.active]="passwordStrength >= 2" [style.background]="getStrengthColor(2)"></div>
+                        <div class="bar" [class.active]="passwordStrength >= 3" [style.background]="getStrengthColor(3)"></div>
+                        <div class="bar" [class.active]="passwordStrength >= 4" [style.background]="getStrengthColor(4)"></div>
+                      </div>
+                      <span class="strength-text" [style.color]="getStrengthColor()">
+                        {{ getStrengthText() }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="lock-closed-outline"></ion-icon>
+                      Confirmation
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="password"
+                             [(ngModel)]="userData.password_confirmation"
+                             name="password_confirmation"
+                             placeholder="Confirmez votre mot de passe">
+                      <div class="input-glow"></div>
+                    </div>
+                    
+                    <!-- Indicateur de correspondance -->
+                    <div class="match-indicator" *ngIf="userData.password_confirmation">
+                      <div class="match-status" [class.match]="userData.password === userData.password_confirmation">
+                        <ion-icon [name]="userData.password === userData.password_confirmation ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                        <span>{{ userData.password === userData.password_confirmation ? 'Mots de passe identiques' : 'Mots de passe différents' }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Critères de mot de passe -->
+              <div class="password-criteria" *ngIf="userData.password">
+                <div class="criteria-item" [class.valid]="hasMinLength">
+                  <ion-icon [name]="hasMinLength ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                  <span>Au moins {{ getPasswordMinLength() }} caractères</span>
+                </div>
+                <div class="criteria-item" [class.valid]="hasUpperCase && hasLowerCase">
+                  <ion-icon [name]="(hasUpperCase && hasLowerCase) ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                  <span>Majuscules et minuscules</span>
+                </div>
+                <div class="criteria-item" [class.valid]="hasNumber">
+                  <ion-icon [name]="hasNumber ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                  <span>Au moins un chiffre</span>
+                </div>
+                <div class="criteria-item" [class.valid]="hasSpecialChar">
+                  <ion-icon [name]="hasSpecialChar ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+                  <span>Au moins un caractère spécial</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="button-container mt-5">
+              <button type="button"
+                      class="btn-register"
+                      [class]="'btn-' + role"
+                      (click)="register()"
+                      [disabled]="isLoading || !isFormValid()">
+                <span class="btn-content" *ngIf="!isLoading">
+                  <ion-icon [name]="getRoleIcon()"></ion-icon>
+                  <span>{{ getButtonText() }}</span>
+                </span>
+                <span class="btn-content loading" *ngIf="isLoading">
+                  <span class="spinner"></span>
+                  <span>Création en cours...</span>
+                </span>
+              </button>
+              <div class="btn-glow" [class]="'glow-' + role"></div>
+            </div>
+
+            <!-- Lien retour -->
+            <div class="text-center mt-4">
+              <a (click)="goToLogin()" class="back-link">
+                <ion-icon name="arrow-back-outline"></ion-icon>
+                <span>Retour à la connexion</span>
+              </a>
+            </div>
+
+            <!-- Message informatif -->
+            <div class="info-message mt-4" [class]="role">
+              <ion-icon name="information-circle-outline"></ion-icon>
+              <p>
+                En créant un compte, vous acceptez nos 
+                <a href="/terms">conditions d'utilisation</a> et notre 
+                <a href="/privacy">politique de confidentialité</a>.
+                <span *ngIf="role === 'agent' || role === 'admin'" class="fw-semibold">
+                  Votre compte devra être validé par un administrateur.
+                </span>
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-luxury mt-4">
+          <div class="footer-content">
+            <div class="footer-links">
+              <a href="/about">À propos</a>
+              <span class="separator">•</span>
+              <a href="/mentions-legales">Mentions légales</a>
+              <span class="separator">•</span>
+              <a href="/politique-confidentialite">Confidentialité</a>
+              <span class="separator">•</span>
+              <a href="/contact">Aide</a>
+            </div>
+            <div class="footer-copyright">
+              <span>© 2024 OmraConnect • Inscription sécurisée</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,500 @@
+<ion-content>
+  <div class="main-wrapper">
+    <app-header></app-header>
+
+    <!-- Hero Section (cachée quand une vidéo ou un article est sélectionné) -->
+    <section *ngIf="!selectedVideo && !selectedArticle" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge">
+          <ion-icon name="book-outline"></ion-icon>
+          Blog & Ressources
+        </span>
+        <h1 class="hero-title">Tout savoir sur la Omra</h1>
+        <p class="hero-subtitle">
+          Guides complets, conseils pratiques, témoignages et vidéos pour préparer votre voyage spirituel en toute sérénité
+        </p>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">{{ articles.length + videos.length }}</span>
+            <span class="stat-label">Articles & Vidéos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">15K+</span>
+            <span class="stat-label">Lecteurs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">4.8</span>
+            <span class="stat-label">Note moyenne</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lecteur Vidéo Amélioré -->
+    <div *ngIf="selectedVideo" class="video-player-container">
+      <div class="video-player-header">
+        <button class="back-btn" (click)="closeVideo()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          Retour aux vidéos
+        </button>
+        
+        <div class="video-category-badge" [style.background]="getCategoryColor(selectedVideo.category)">
+          <ion-icon [name]="getCategoryIcon(selectedVideo.category)"></ion-icon>
+          {{ selectedVideo.category }}
+        </div>
+      </div>
+      
+      <div class="video-player-wrapper">
+        <iframe 
+          [src]="getYouTubeEmbedUrl(selectedVideo.videoId)" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen
+          class="video-iframe">
+        </iframe>
+      </div>
+      
+      <div class="video-info-section">
+        <h1 class="video-player-title">{{ selectedVideo.title }}</h1>
+        
+        <div class="video-player-meta">
+          <div class="channel-info">
+            <div class="channel-avatar">
+              <img [src]="selectedVideo.channelIcon" [alt]="selectedVideo.channelName" onerror="this.src='assets/default-avatar.jpg'">
+            </div>
+            <div class="channel-details">
+              <span class="channel-name">{{ selectedVideo.channelName }}</span>
+              <span class="channel-subscribers">{{ selectedVideo.channelSubscribers }}</span>
+            </div>
+            <button class="subscribe-btn" (click)="subscribeChannel(selectedVideo.channelName)">
+              S'abonner
+            </button>
+          </div>
+          
+          <div class="video-stats">
+            <span class="stat">
+              <ion-icon name="eye-outline"></ion-icon>
+              {{ formatViews(selectedVideo.views) }} vues
+            </span>
+            <span class="stat">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ selectedVideo.date }}
+            </span>
+            <span class="stat">
+              <ion-icon name="time-outline"></ion-icon>
+              {{ selectedVideo.duration }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="video-description-box">
+          <p class="video-description">{{ selectedVideo.description }}</p>
+          
+          <div class="video-tags">
+            <span class="tag" *ngFor="let tag of selectedVideo.tags">#{{ tag }}</span>
+          </div>
+        </div>
+        
+        <div class="video-actions">
+          <div class="action-buttons">
+            <button class="action-btn" (click)="likeVideo(selectedVideo)">
+              <ion-icon name="heart-outline"></ion-icon>
+              <span>{{ formatNumber(selectedVideo.likes) }}</span>
+            </button>
+            <button class="action-btn" (click)="commentVideo(selectedVideo)">
+              <ion-icon name="chatbubble-outline"></ion-icon>
+              <span>{{ formatNumber(selectedVideo.comments) }}</span>
+            </button>
+            <button class="action-btn" (click)="shareVideo(selectedVideo)">
+              <ion-icon name="share-social-outline"></ion-icon>
+              <span>Partager</span>
+            </button>
+          </div>
+          <button class="youtube-btn" (click)="openInYouTube(selectedVideo.videoId)">
+            <ion-icon name="logo-youtube"></ion-icon>
+            Regarder sur YouTube
+          </button>
+        </div>
+        
+        <!-- Vidéos recommandées -->
+        <div class="recommended-videos">
+          <h3>Vidéos recommandées</h3>
+          <div class="recommended-grid">
+            <div *ngFor="let video of videos.slice(0, 3)" 
+                 class="recommended-card"
+                 (click)="playVideo(video)">
+              <div class="recommended-thumbnail">
+                <img [src]="video.thumbnail" [alt]="video.title">
+                <span class="duration">{{ video.duration }}</span>
+              </div>
+              <div class="recommended-info">
+                <h4>{{ video.title }}</h4>
+                <span class="channel">{{ video.channelName }}</span>
+                <span class="views">{{ formatViews(video.views) }} vues</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vue Détail Article Améliorée -->
+    <div *ngIf="selectedArticle && !selectedVideo" class="article-detail">
+      <!-- Navigation -->
+      <nav class="detail-nav">
+        <div class="nav-container">
+          <a (click)="goBack()" class="nav-link">
+            <ion-icon name="home-outline"></ion-icon>
+          </a>
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+          <span class="nav-current">{{ selectedArticle.title | slice:0:50 }}...</span>
+        </div>
+      </nav>
+
+      <article class="detail-article">
+        <div class="article-header">
+          <div class="article-header-image">
+            <img [src]="selectedArticle.image" [alt]="selectedArticle.title">
+            <div class="article-header-overlay"></div>
+            <div class="article-header-content">
+              <div class="article-category-badge" [style.background]="getCategoryColor(selectedArticle.category)">
+                <ion-icon [name]="getCategoryIcon(selectedArticle.category)"></ion-icon>
+                {{ selectedArticle.category }}
+              </div>
+              <h1 class="article-detail-title">{{ selectedArticle.title }}</h1>
+              
+              <div class="article-meta">
+                <div class="meta-left">
+                  <div class="author-info">
+                    <img [src]="selectedArticle.author.avatar" [alt]="selectedArticle.author.name" class="author-avatar" onerror="this.src='assets/default-avatar.jpg'">
+                    <div class="author-details">
+                      <span class="author-name">{{ selectedArticle.author.name }}</span>
+                      <span class="author-role">{{ selectedArticle.author.role }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta-right">
+                  <span class="meta-item">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    {{ selectedArticle.date }}
+                  </span>
+                  <span class="meta-item">
+                    <ion-icon name="time-outline"></ion-icon>
+                    {{ selectedArticle.readTime }}
+                  </span>
+                  <span class="meta-item">
+                    <ion-icon name="eye-outline"></ion-icon>
+                    {{ formatViews(selectedArticle.views) }} vues
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="article-content-wrapper">
+          <div class="article-sidebar">
+            <div class="sidebar-sticky">
+              <div class="table-of-contents">
+                <h4>Sommaire</h4>
+                <ul>
+                  <li><a href="#intro">Introduction</a></li>
+                  <li><a href="#preparatifs">Préparatifs</a></li>
+                  <li><a href="#etapes">Les étapes</a></li>
+                  <li><a href="#conseils">Conseils</a></li>
+                  <li><a href="#conclusion">Conclusion</a></li>
+                </ul>
+              </div>
+              
+              <div class="article-actions-sidebar">
+                <button class="sidebar-action" (click)="likeArticle(selectedArticle)">
+                  <ion-icon name="heart-outline"></ion-icon>
+                  <span>{{ formatNumber(selectedArticle.likes) }}</span>
+                </button>
+                <button class="sidebar-action" (click)="commentArticle(selectedArticle)">
+                  <ion-icon name="chatbubble-outline"></ion-icon>
+                  <span>{{ formatNumber(selectedArticle.comments) }}</span>
+                </button>
+                <button class="sidebar-action" (click)="shareArticle(selectedArticle)">
+                  <ion-icon name="share-social-outline"></ion-icon>
+                </button>
+              </div>
+              
+              <div class="article-tags-sidebar">
+                <h4>Tags</h4>
+                <div class="tags-container">
+                  <span class="tag" *ngFor="let tag of selectedArticle.tags">#{{ tag }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="article-main-content">
+            <div class="article-content" [innerHTML]="selectedArticle.content"></div>
+            
+            <div class="article-footer-actions">
+              <div class="footer-actions-left">
+                <button class="footer-action" (click)="likeArticle(selectedArticle)">
+                  <ion-icon name="heart-outline"></ion-icon>
+                  J'aime ({{ formatNumber(selectedArticle.likes) }})
+                </button>
+                <button class="footer-action" (click)="commentArticle(selectedArticle)">
+                  <ion-icon name="chatbubble-outline"></ion-icon>
+                  Commenter ({{ formatNumber(selectedArticle.comments) }})
+                </button>
+                <button class="footer-action" (click)="shareArticle(selectedArticle)">
+                  <ion-icon name="share-social-outline"></ion-icon>
+                  Partager
+                </button>
+              </div>
+              <div class="footer-actions-right">
+                <button class="back-to-blog" (click)="goBack()">
+                  <ion-icon name="arrow-back-outline"></ion-icon>
+                  Retour au blog
+                </button>
+              </div>
+            </div>
+            
+            <!-- Articles similaires -->
+            <div class="similar-articles">
+              <h3>Articles similaires</h3>
+              <div class="similar-grid">
+                <div *ngFor="let article of articles | slice:0:3" 
+                     class="similar-card"
+                     (click)="selectArticle(article)">
+                  <img [src]="article.image" [alt]="article.title">
+                  <div class="similar-info">
+                    <h4>{{ article.title }}</h4>
+                    <span class="similar-date">{{ article.date }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Vue Liste Améliorée -->
+    <ng-template [ngIf]="!selectedArticle && !selectedVideo">
+      <!-- Search & Filters améliorés -->
+      <section class="search-section">
+        <div class="search-card">
+          <div class="search-container">
+            <ion-icon name="search-outline" class="search-icon"></ion-icon>
+            <ion-input 
+              [(ngModel)]="searchQuery" 
+              placeholder="Rechercher un article ou une vidéo..."
+              class="search-input">
+            </ion-input>
+            <button *ngIf="searchQuery" class="clear-search" (click)="searchQuery = ''">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+
+          <div class="categories-container">
+            <button 
+              *ngFor="let cat of categories"
+              class="category-btn"
+              [class.active]="activeCategory === cat"
+              (click)="activeCategory = cat">
+              <ion-icon [name]="getCategoryIcon(cat)"></ion-icon>
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Articles à la une améliorés -->
+      <section *ngIf="activeCategory === 'Tous' && !searchQuery" class="featured-section">
+        <h2 class="section-title">
+          <ion-icon name="star"></ion-icon>
+          Articles à la une
+        </h2>
+
+        <div class="featured-grid">
+          <div *ngFor="let article of featuredArticles" 
+               class="featured-card"
+               (click)="selectArticle(article)">
+            <div class="featured-image-container">
+              <img [src]="article.image" [alt]="article.title" class="featured-image">
+              <div class="featured-overlay"></div>
+              <span class="featured-badge" [style.background]="getCategoryColor(article.category)">
+                <ion-icon [name]="getCategoryIcon(article.category)"></ion-icon>
+                {{ article.category }}
+              </span>
+              <h3 class="featured-title">{{ article.title }}</h3>
+              <div class="featured-meta-top">
+                <span class="featured-date">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ article.date }}
+                </span>
+                <span class="featured-read-time">
+                  <ion-icon name="time-outline"></ion-icon>
+                  {{ article.readTime }}
+                </span>
+              </div>
+            </div>
+            <div class="featured-content">
+              <p class="featured-excerpt">{{ article.excerpt }}</p>
+              <div class="featured-footer">
+                <div class="featured-author">
+                  <img [src]="article.author.avatar" [alt]="article.author.name" class="author-mini" onerror="this.src='assets/default-avatar.jpg'">
+                  <span>{{ article.author.name }}</span>
+                </div>
+                <div class="featured-stats">
+                  <span class="stat">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    {{ formatNumber(article.likes) }}
+                  </span>
+                  <span class="stat">
+                    <ion-icon name="chatbubble-outline"></ion-icon>
+                    {{ formatNumber(article.comments) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Vidéos améliorée -->
+      <section *ngIf="(activeCategory === 'Tous' || activeCategory === 'Vidéos' || filteredVideos.length > 0) && !searchQuery" class="videos-section">
+        <h2 class="section-title">
+          <ion-icon name="play"></ion-icon>
+          Vidéos sur la Omra
+          <span class="section-count">{{ videos.length }}</span>
+        </h2>
+
+        <div class="videos-grid">
+          <div *ngFor="let video of filteredVideos" 
+               class="video-card"
+               (click)="playVideo(video)">
+            <div class="video-thumbnail-container">
+              <img [src]="video.thumbnail" [alt]="video.title" class="video-thumbnail">
+              <div class="video-overlay">
+                <div class="play-button">
+                  <ion-icon name="play"></ion-icon>
+                </div>
+              </div>
+              <span class="video-duration">{{ video.duration }}</span>
+              <span class="video-category-badge-mini" [style.background]="getCategoryColor(video.category)">
+                {{ video.category }}
+              </span>
+            </div>
+            <div class="video-content">
+              <h3 class="video-title">{{ video.title }}</h3>
+              <div class="video-meta">
+                <span class="video-channel">
+                  <ion-icon name="person-circle-outline"></ion-icon>
+                  {{ video.channelName }}
+                </span>
+                <span class="video-views">
+                  <ion-icon name="eye-outline"></ion-icon>
+                  {{ formatViews(video.views) }}
+                </span>
+              </div>
+              <div class="video-stats-mini">
+                <span class="stat">
+                  <ion-icon name="heart-outline"></ion-icon>
+                  {{ formatNumber(video.likes) }}
+                </span>
+                <span class="stat">
+                  <ion-icon name="chatbubble-outline"></ion-icon>
+                  {{ formatNumber(video.comments) }}
+                </span>
+                <span class="stat">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ video.date }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="filteredVideos.length === 0" class="no-results">
+          <p>Aucune vidéo trouvée dans cette catégorie</p>
+        </div>
+      </section>
+
+      <!-- Tous les articles améliorés -->
+      <section class="articles-section">
+        <h2 class="section-title">
+          <ion-icon [name]="getCategoryIcon(activeCategory)"></ion-icon>
+          {{ activeCategory === 'Tous' ? 'Tous les articles' : activeCategory }}
+          <span class="section-count">({{ filteredArticles.length }})</span>
+        </h2>
+
+        <div *ngIf="filteredArticles.length === 0" class="empty-state">
+          <div class="empty-illustration">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+          <h3>Aucun article trouvé</h3>
+          <p>Désolé, aucun article ne correspond à votre recherche. Essayez avec d'autres mots-clés.</p>
+          <button class="reset-btn" (click)="resetFilters()">
+            <ion-icon name="refresh-outline"></ion-icon>
+            Réinitialiser les filtres
+          </button>
+        </div>
+
+        <div *ngIf="filteredArticles.length > 0" class="articles-grid">
+          <div *ngFor="let article of filteredArticles" 
+               class="article-card"
+               (click)="selectArticle(article)">
+            <div class="article-image-container">
+              <img [src]="article.image" [alt]="article.title" class="article-image">
+              <span class="article-category" [style.background]="getCategoryColor(article.category)">
+                <ion-icon [name]="getCategoryIcon(article.category)"></ion-icon>
+                {{ article.category }}
+              </span>
+              <span class="article-featured" *ngIf="article.featured">À la une</span>
+            </div>
+            <div class="article-content">
+              <h3 class="article-title">{{ article.title }}</h3>
+              <p class="article-excerpt">{{ article.excerpt }}</p>
+              <div class="article-meta-row">
+                <div class="meta-item">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ article.date }}
+                </div>
+                <div class="meta-item">
+                  <ion-icon name="time-outline"></ion-icon>
+                  {{ article.readTime }}
+                </div>
+              </div>
+              <div class="article-footer-row">
+                <div class="article-author-mini">
+                  <img [src]="article.author.avatar" [alt]="article.author.name" onerror="this.src='assets/default-avatar.jpg'">
+                  <span>{{ article.author.name }}</span>
+                </div>
+                <div class="article-stats">
+                  <span class="stat">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    {{ formatNumber(article.likes) }}
+                  </span>
+                  <span class="stat">
+                    <ion-icon name="chatbubble-outline"></ion-icon>
+                    {{ formatNumber(article.comments) }}
+                  </span>
+                  <span class="stat">
+                    <ion-icon name="eye-outline"></ion-icon>
+                    {{ formatViews(article.views) }}
+                  </span>
+                </div>
+              </div>
+              <button class="read-more-btn">
+                Lire l'article
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </ng-template>
+
+    <!-- Footer -->
+    <app-footer></app-footer>
+  </div>
+</ion-content>

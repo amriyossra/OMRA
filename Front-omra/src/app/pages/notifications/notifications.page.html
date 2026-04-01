@@ -1,0 +1,96 @@
+<!-- pages/notifications/notifications.page.html -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      Notifications
+      <span *ngIf="pilgrimId">{{ pilgrimName }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="!pilgrimId" (click)="composeNotification()" class="btn-outline-primary text-white">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button *ngIf="notifications.length > 0" (click)="markAllAsRead()">
+        <ion-icon name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Section d'envoi de message si pilgrimId est présent -->
+  <div *ngIf="pilgrimId" class="message-input-section">
+    <div class="input-group">
+      <textarea #messageInput class="form-control" rows="3" placeholder="Écrire un message à {{ pilgrimName }}..."></textarea>
+      <button class="btn btn-primary" (click)="sendMessageToPilgrim(messageInput.value); messageInput.value = ''">
+        <ion-icon name="send-outline"></ion-icon> Envoyer
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste des notifications -->
+  <div *ngIf="!loading && notifications.length === 0" class="empty-state">
+    <ion-icon name="notifications-off-outline"></ion-icon>
+    <h3>Aucune notification</h3>
+    <p>Vous n'avez pas encore de notifications.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Chargement des notifications...</p>
+  </div>
+
+  <div class="notifications-list" *ngIf="!loading && notifications.length > 0">
+    <div *ngFor="let notif of notifications" class="notification-item" [class.unread]="!notif.is_read">
+      <div class="notification-icon" [style.background]="getNotificationColor(notif.type)">
+        <ion-icon [name]="getNotificationIcon(notif.type)"></ion-icon>
+      </div>
+      <div class="notification-content">
+        <div class="notification-header">
+          <div class="sender-info">
+            <span *ngIf="notif.sender?.id === currentUserId && notif.sender_type === currentUserType" class="badge badge-outline">Moi</span>
+            <span *ngIf="notif.sender?.id !== currentUserId || notif.sender_type !== currentUserType" class="sender-name">
+              {{ notif.sender?.name || (notif.sender_type === 'agent' ? 'Agent' : 'Pèlerin') }}
+            </span>
+            <span class="notification-time">{{ formatDate(notif.created_at) }}</span>
+          </div>
+          <div class="notification-actions">
+            <button *ngIf="!notif.is_read && notif.sender?.id !== currentUserId" class="btn btn-sm btn-outline-success" (click)="markAsRead(notif.id)">
+              <ion-icon name="checkmark-outline"></ion-icon>
+            </button>
+            <button class="btn btn-sm btn-outline-primary" (click)="replyToNotification(notif)">
+              <ion-icon name="chatbubble-outline"></ion-icon>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteNotification(notif)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+        <div class="notification-message" [innerHTML]="formatMessage(notif.message)"></div>
+        <div class="notification-footer" *ngIf="notif.metadata">
+          <small class="text-muted">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            {{ notif.metadata | json }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton composer en bas (mobile) -->
+  <div class="fab-container" *ngIf="!pilgrimId">
+    <button class="fab-btn" (click)="composeNotification()">
+      <ion-icon name="create-outline"></ion-icon>
+    </button>
+  </div>
+
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refreshNotifications($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+</ion-content>

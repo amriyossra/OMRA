@@ -1,0 +1,542 @@
+// Variables
+$primary-dark: #0A2F44;
+$primary-gold: #D4AF37;
+$primary-gold-dark: #b4941c;
+$white: #ffffff;
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$success: #10b981;
+$error: #ef4444;
+$warning: #f59e0b;
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Fond islamique clair
+.islamic-pattern-bg-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #fef9e6 0%, #fff5e6 100%);
+  z-index: 0;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+.overlay-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.08), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.legal-content {
+  --background: transparent;
+  position: relative;
+  z-index: 2;
+  
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 120px 0 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    
+    @media (max-width: 768px) {
+      padding: 100px 16px 40px;
+      width: 100%;
+    }
+  }
+}
+
+// Header
+.legal-header {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeInUp 0.6s ease-out;
+  
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba($primary-gold, 0.1);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $primary-gold-dark;
+    margin-bottom: 20px;
+    
+    .badge-luxury {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: $primary-dark;
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+    
+    .gold {
+      color: $primary-gold;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $primary-gold, transparent);
+      }
+    }
+  }
+  
+  .quran-verse {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    padding: 15px 20px;
+    background: rgba($primary-gold, 0.05);
+    border-radius: 15px;
+    border-right: 3px solid $primary-gold;
+    
+    .verse-text-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: $primary-dark;
+      margin-bottom: 8px;
+    }
+    
+    .verse-text-french {
+      font-size: 0.8rem;
+      color: $gray-600;
+      font-style: italic;
+    }
+    
+    .verse-reference {
+      font-size: 0.7rem;
+      color: $primary-gold;
+      margin-top: 5px;
+    }
+  }
+  
+  .page-description {
+    color: $gray-600;
+    font-size: 0.9rem;
+    margin-top: 20px;
+  }
+}
+
+// Content wrapper
+.legal-content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+// Legal sections
+.legal-section {
+  margin-bottom: 40px;
+  animation: slideInRight 0.5s ease-out;
+  animation-fill-mode: both;
+  
+  @for $i from 1 through 15 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+  
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $primary-dark;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba($primary-gold, 0.3);
+    
+    ion-icon {
+      color: $primary-gold;
+      font-size: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      font-size: 1.25rem;
+      
+      ion-icon {
+        font-size: 1.25rem;
+      }
+    }
+  }
+  
+  .legal-card {
+    background: $white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+    
+    p {
+      color: $gray-700;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      
+      strong {
+        color: $primary-dark;
+      }
+    }
+    
+    ul, ol {
+      margin: 15px 0;
+      padding-left: 25px;
+      
+      li {
+        color: $gray-700;
+        line-height: 1.6;
+        margin-bottom: 8px;
+        
+        strong {
+          color: $primary-dark;
+        }
+      }
+    }
+    
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $primary-dark;
+      margin: 20px 0 10px 0;
+      
+      &:first-of-type {
+        margin-top: 0;
+      }
+    }
+    
+    .contact-info {
+      background: $gray-50;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      
+      p {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        
+        ion-icon {
+          color: $primary-gold;
+          font-size: 1.1rem;
+        }
+        
+        a {
+          color: $primary-dark;
+          text-decoration: none;
+          transition: color 0.3s ease;
+          
+          &:hover {
+            color: $primary-gold;
+          }
+        }
+      }
+    }
+    
+    .contact-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      
+      @media (max-width: 576px) {
+        flex-direction: column;
+      }
+      
+      .btn-contact {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        color: $primary-dark;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        
+        ion-icon {
+          font-size: 1.125rem;
+        }
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba($primary-gold, 0.3);
+        }
+      }
+    }
+    
+    // Styles spécifiques CGV
+    .price-table {
+      background: $gray-50;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 15px 0;
+      
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 20px;
+        border-bottom: 1px solid $gray-200;
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        .price-label {
+          font-weight: 600;
+          color: $primary-dark;
+        }
+        
+        .price-value {
+          color: $primary-gold;
+          font-weight: 700;
+        }
+      }
+    }
+    
+    .cancellation-timeline {
+      position: relative;
+      margin: 20px 0;
+      padding-left: 30px;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, $primary-gold, rgba($primary-gold, 0.3));
+      }
+      
+      .timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+        
+        &::before {
+          content: '';
+          position: absolute;
+          left: -26px;
+          top: 5px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: $primary-gold;
+          border: 2px solid $white;
+          box-shadow: 0 0 0 2px rgba($primary-gold, 0.3);
+        }
+        
+        .timeline-period {
+          font-weight: 700;
+          color: $primary-dark;
+          margin-bottom: 5px;
+        }
+        
+        .timeline-refund {
+          color: $gray-600;
+          font-size: 0.9rem;
+          
+          &.full {
+            color: $success;
+          }
+          
+          &.partial {
+            color: $warning;
+          }
+          
+          &.none {
+            color: $error;
+          }
+        }
+      }
+    }
+    
+    .payment-schedule {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 20px 0;
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+      
+      .schedule-item {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        background: $gray-50;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          background: rgba($primary-gold, 0.05);
+        }
+        
+        .schedule-percent {
+          font-size: 1.5rem;
+          font-weight: 800;
+          color: $primary-gold;
+          margin-bottom: 5px;
+        }
+        
+        .schedule-date {
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: $primary-dark;
+          margin-bottom: 5px;
+        }
+        
+        .schedule-desc {
+          font-size: 0.75rem;
+          color: $gray-500;
+        }
+      }
+    }
+    
+    .insurance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba($success, 0.1);
+      border-radius: 50px;
+      color: $success;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 10px 0;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+    
+    .warning-box {
+      background: rgba($error, 0.05);
+      border-left: 3px solid $error;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 15px 0;
+      
+      ion-icon {
+        color: $error;
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+      
+      p {
+        margin: 0;
+        display: inline-block;
+        width: calc(100% - 30px);
+      }
+    }
+  }
+}
+
+// Animation pour les éléments de paiement
+.payment-schedule .schedule-item {
+  animation: slideInLeft 0.5s ease-out;
+  animation-fill-mode: both;
+  
+  @for $i from 1 through 3 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .legal-section .legal-card {
+    padding: 20px;
+  }
+  
+  .payment-schedule .schedule-item {
+    .schedule-percent {
+      font-size: 1.25rem;
+    }
+  }
+}

@@ -1,0 +1,275 @@
+<app-header></app-header>
+
+<ion-content class="profile-content">
+  <!-- Fond islamique -->
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+
+  <div class="container">
+    <!-- En-tête du profil -->
+    <div class="profile-header text-center">
+      <div class="welcome-badge">
+        <div class="badge-luxury">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <span>Mon Profil</span>
+        </div>
+      </div>
+
+      <div class="avatar-wrapper">
+        <div class="avatar-frame">
+          <img [src]="'https://ui-avatars.com/api/?name=' + (user.prenom || 'U') + '+' + (user.nom || 'U') + '&background=8B4513&color=fff&size=128&bold=true'"
+               alt="Avatar" class="avatar-img">
+          <div class="avatar-status"></div>
+        </div>
+      </div>
+      
+      <h2 class="profile-name">{{ user.prenom || 'Pèlerin' }} {{ user.nom || 'Omra' }}</h2>
+      
+      <div class="profile-info">
+        <div class="info-chip">
+          <ion-icon name="mail-outline"></ion-icon>
+          <span>{{ user.email || 'Non renseigné' }}</span>
+        </div>
+        <div class="info-chip">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>{{ user.telephone || 'Non renseigné' }}</span>
+        </div>
+      </div>
+      
+      <div class="role-badge" [class]="user.role">
+        <ion-icon name="person-badge-outline"></ion-icon>
+        <span>{{ user.role === 'admin' ? 'Administrateur' : user.role === 'agent' ? 'Agent' : 'Pèlerin' }}</span>
+      </div>
+
+      <div class="quran-verse">
+        <div class="verse-text-arabic">﴿ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</div>
+        <div class="verse-text-french">"Et dis : Seigneur, fais-leur miséricorde comme ils m'ont élevé tout petit"</div>
+        <div class="verse-reference">Sourate Al-Isra, verset 24</div>
+      </div>
+    </div>
+
+    <!-- Mode édition ou affichage -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="profile-card">
+          <div class="card-header-custom">
+            <div class="header-icon">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+            <h3 class="header-title">
+              {{ isEditing ? 'Modifier mon profil' : 'Mes informations personnelles' }}
+            </h3>
+          </div>
+
+          <div class="card-body-custom">
+            <!-- MODE AFFICHAGE -->
+            <div *ngIf="!isEditing">
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <span>Civilité</span>
+                  </div>
+                  <div class="info-value">{{ getCiviliteDisplay(user.civilite) }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="text-outline"></ion-icon>
+                    <span>Prénom</span>
+                  </div>
+                  <div class="info-value">{{ user.prenom || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="text-outline"></ion-icon>
+                    <span>Nom</span>
+                  </div>
+                  <div class="info-value">{{ user.nom || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <span>Email</span>
+                  </div>
+                  <div class="info-value">{{ user.email || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>Téléphone</span>
+                  </div>
+                  <div class="info-value">{{ user.telephone || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item full-width">
+                  <div class="info-label">
+                    <ion-icon name="home-outline"></ion-icon>
+                    <span>Adresse</span>
+                  </div>
+                  <div class="info-value">{{ user.adresse || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <span>Ville</span>
+                  </div>
+                  <div class="info-value">{{ user.ville || 'Non renseigné' }}</div>
+                </div>
+                
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="flag-outline"></ion-icon>
+                    <span>Pays</span>
+                  </div>
+                  <div class="info-value">{{ user.pays || 'Tunisie' }}</div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <span>Code Postal</span>
+                  </div>
+                  <div class="info-value">{{ user.code_postal || 'Non renseigné' }}</div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-label">
+                    <ion-icon name="flag-outline"></ion-icon>
+                    <span>Nationalité</span>
+                  </div>
+                  <div class="info-value">{{ user.nationalite || 'Non renseigné' }}</div>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn-edit" (click)="enableEdit()">
+                  <ion-icon name="create-outline"></ion-icon>
+                  <span>Modifier mon profil</span>
+                </button>
+                <button class="btn-logout" (click)="logout()">
+                  <ion-icon name="log-out-outline"></ion-icon>
+                  <span>Déconnexion</span>
+                </button>
+              </div>
+              
+              <button class="btn-delete" (click)="deleteAccount()">
+                <ion-icon name="trash-outline"></ion-icon>
+                <span>Supprimer mon compte</span>
+              </button>
+            </div>
+
+            <!-- MODE ÉDITION -->
+            <div *ngIf="isEditing">
+              <form (ngSubmit)="updateProfile()" #profileForm="ngForm">
+                <div class="form-grid">
+                  <div class="input-group-custom">
+                    <label>Civilité</label>
+                    <select [(ngModel)]="user.civilite" name="civilite">
+                      <option value="M.">Monsieur</option>
+                      <option value="Mme">Madame</option>
+                      <option value="Mlle">Mademoiselle</option>
+                    </select>
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Prénom <span class="required">*</span></label>
+                    <input type="text" [(ngModel)]="user.prenom" name="prenom" required>
+                    <div class="error-hint" *ngIf="profileForm.submitted && !user.prenom">
+                      Prénom requis
+                    </div>
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Nom <span class="required">*</span></label>
+                    <input type="text" [(ngModel)]="user.nom" name="nom" required>
+                    <div class="error-hint" *ngIf="profileForm.submitted && !user.nom">
+                      Nom requis
+                    </div>
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" [(ngModel)]="user.email" name="email" required email>
+                    <div class="error-hint" *ngIf="profileForm.submitted && !user.email">
+                      Email requis
+                    </div>
+                    <div class="error-hint" *ngIf="profileForm.submitted && user.email && !isValidEmail(user.email)">
+                      Email invalide
+                    </div>
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Téléphone</label>
+                    <input type="tel" [(ngModel)]="user.telephone" name="telephone">
+                  </div>
+                  
+                  <div class="input-group-custom full-width">
+                    <label>Adresse</label>
+                    <input type="text" [(ngModel)]="user.adresse" name="adresse">
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Ville</label>
+                    <input type="text" [(ngModel)]="user.ville" name="ville">
+                  </div>
+                  
+                  <div class="input-group-custom">
+                    <label>Pays</label>
+                    <input type="text" [(ngModel)]="user.pays" name="pays">
+                  </div>
+
+                  <div class="input-group-custom">
+                    <label>Code Postal</label>
+                    <input type="text" [(ngModel)]="user.code_postal" name="code_postal">
+                  </div>
+
+                  <div class="input-group-custom">
+                    <label>Nationalité</label>
+                    <select [(ngModel)]="user.nationalite" name="nationalite">
+                      <option value="Tunisienne">Tunisienne</option>
+                      <option value="Française">Française</option>
+                      <option value="Algérienne">Algérienne</option>
+                      <option value="Marocaine">Marocaine</option>
+                      <option value="Libyenne">Libyenne</option>
+                      <option value="Sénégalaise">Sénégalaise</option>
+                      <option value="Mauritanienne">Mauritanienne</option>
+                      <option value="Autre">Autre</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn-cancel" (click)="cancelEdit()">
+                    <ion-icon name="close-outline"></ion-icon>
+                    <span>Annuler</span>
+                  </button>
+                  <button type="submit" class="btn-save" [disabled]="!profileForm.form.valid">
+                    <ion-icon name="save-outline"></ion-icon>
+                    <span>Sauvegarder</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verset de clôture -->
+    <div class="footer-verse">
+      <div class="verse-content">
+        <i class="bi bi-quote"></i>
+        <div class="verse-text-arabic">﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴾</div>
+        <div class="verse-text-french">"Et quiconque craint Allah, Il lui accorde une issue favorable"</div>
+        <div class="verse-reference">Sourate At-Talaq, verset 2</div>
+      </div>
+    </div>
+  </div>
+  
+  <app-footer></app-footer>
+</ion-content>

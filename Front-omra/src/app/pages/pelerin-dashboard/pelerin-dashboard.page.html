@@ -1,0 +1,513 @@
+
+ <ion-content class="pelerin-content">
+  <!-- Fond avec motif islamique -->
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+
+  <!-- Bouton retour à l'accueil -->
+  <div class="container py-3">
+    <button class="btn-back-luxury" routerLink="/home">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+  </div>
+
+  <!-- Section Bienvenue Luxury -->
+  <div class="welcome-section-luxury">
+    <div class="container">
+      <div class="welcome-badge">
+        <i class="bi bi-moon-stars"></i>
+        <span>Bienvenue dans votre espace spirituel</span>
+      </div>
+      <h1>
+        <span class="title-word">Bienvenue</span>
+        <span class="title-word accent">{{user.name}}</span>
+      </h1>
+      <div class="arabic-calligraphy">
+        مرحبا بكم في رحلتكم الروحية
+      </div>
+      <p>Gérez vos réservations Omra en toute sérénité</p>
+    </div>
+  </div>
+
+  <!-- SECTION MES RÉSERVATIONS -->
+  <div class="container">
+    <div class="luxury-card">
+      <div class="card-shine"></div>
+      <div class="card-content">
+        <div class="reservations-section">
+          <div class="section-header-luxury">
+            <div class="header-left">
+              <h2>
+                <i class="bi bi-calendar-check header-icon"></i>
+                Mes réservations
+              </h2>
+              <p>Suivez l'évolution de vos demandes en temps réel</p>
+            </div>
+            <div class="header-right">
+              <span class="total-badge-luxury">
+                <i class="bi bi-bookmark-star"></i>
+                {{filteredReservations.length}} réservation(s)
+              </span>
+            </div>
+          </div>
+
+          <!-- Filtres Luxury -->
+          <div class="reservation-filters-luxury">
+            <button class="filter-btn-luxury" [class.active]="reservationFilter === 'tous'" (click)="onFilterChange('tous')">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+              Toutes
+              <span class="count">{{mesReservations.length}}</span>
+            </button>
+            <button class="filter-btn-luxury" [class.active]="reservationFilter === 'en_attente'" (click)="onFilterChange('en_attente')">
+              <i class="bi bi-hourglass-split"></i>
+              En attente
+              <span class="count">{{getReservationsCountByStatus('en_attente')}}</span>
+            </button>
+            <button class="filter-btn-luxury" [class.active]="reservationFilter === 'confirmee'" (click)="onFilterChange('confirmee')">
+              <i class="bi bi-check-circle"></i>
+              Confirmées
+              <span class="count">{{getReservationsCountByStatus('confirmee')}}</span>
+            </button>
+            <button class="filter-btn-luxury" [class.active]="reservationFilter === 'traitee'" (click)="onFilterChange('traitee')">
+              <i class="bi bi-clock-history"></i>
+              Traitées
+              <span class="count">{{getReservationsCountByStatus('traitee')}}</span>
+            </button>
+            <button class="filter-btn-luxury" [class.active]="reservationFilter === 'annulee'" (click)="onFilterChange('annulee')">
+              <i class="bi bi-x-circle"></i>
+              Annulées
+              <span class="count">{{getReservationsCountByStatus('annulee')}}</span>
+            </button>
+          </div>
+
+          <!-- Tableau des réservations -->
+          <div class="table-responsive">
+            <table class="reservations-table" *ngIf="!loadingReservations">
+              <thead>
+                <tr>
+                  <th>Réservation #</th>
+                  <th>Pack</th>
+                  <th>Statut</th>
+                  <th>Personnes</th>
+                  <th>Prix (TND)</th>
+                  <th>Actions</th>
+                 </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let res of paginatedReservations">
+                  <td class="res-code">
+                    <span class="res-badge">#{{ res.code_reservation || res.id }}</span>
+                  </td>
+                  <td class="pack-name">
+                    {{ res.pack_titre }}
+                    <span *ngIf="res.type === 'personnalisee'" class="custom-badge">Sur mesure</span>
+                    <span *ngIf="res.pack_category === 'ramadan'" class="custom-badge ramadan-badge">Ramadan</span>
+                  </td>
+                  <td>
+                    <span class="status-badge" [ngClass]="getStatutClass(res.statut)">
+                      {{getStatutLabel(res.statut)}}
+                    </span>
+                  </td>
+                  <td class="text-center" style="color: #1e2a3a !important; font-weight: 600 !important; background: transparent !important;">
+  {{ res.nombre_personnes !== undefined && res.nombre_personnes !== null ? res.nombre_personnes : '—' }}
+</td>
+                  <td class="price">{{ (res.prix_total || 0) | number }} TND</td>
+                  <td class="actions">
+                    <button class="btn-details" (click)="viewReservationDetails(res)">
+                      <i class="bi bi-eye"></i> Voir détails
+                    </button>
+                    <button class="btn-pay"
+        (click)="requestPayment(res.id)"
+        [disabled]="!isPaymentAllowed(res)">
+  <i class="bi bi-credit-card"></i>
+  {{ paymentRequesting[res.id] ? 'Envoi...' : 'Payer maintenant' }}
+</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Loading -->
+          <div class="loading-reservations-luxury" *ngIf="loadingReservations">
+            <div class="spinner-luxury"></div>
+            <p>Chargement de vos réservations...</p>
+          </div>
+
+          <!-- Aucune réservation -->
+          <div class="no-reservations-luxury" *ngIf="!loadingReservations && filteredReservations.length === 0">
+            <div class="empty-illustration">
+              <i class="bi bi-calendar-x"></i>
+            </div>
+            <h3>Aucune réservation</h3>
+            <p>Vous n'avez pas encore de réservations avec ce statut.</p>
+            <button class="btn-browse-luxury" (click)="reservationFilter = 'tous'; onFilterChange('tous')">
+              <i class="bi bi-eye"></i> Voir toutes mes réservations
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-luxury" *ngIf="!loadingReservations && filteredReservations.length > 0">
+            <span>Afficher</span>
+            <select class="page-size-select" [(ngModel)]="pageSize" (change)="changePageSize()">
+              <option>10</option>
+              <option>25</option>
+              <option>50</option>
+            </select>
+            <div class="pagination-controls">
+              <button [disabled]="currentPage === 1" (click)="prevPage()">«</button>
+              <span>{{ currentPage }} à {{ totalPages }} sur {{ filteredReservations.length }}</span>
+              <button [disabled]="currentPage === totalPages" (click)="nextPage()">»</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Section Profil et Documents -->
+  <div class="container">
+    <div class="profile-section-luxury">
+      <h2>Mon Profil Spirituel</h2>
+      <div class="profile-actions-luxury">
+        <button class="btn-profile-luxury" (click)="editProfile()" [disabled]="!canModifyProfile()">
+          <i class="bi bi-pencil-square"></i>
+          Modifier Mes Infos
+        </button>
+        <button class="btn-profile-luxury" (click)="openUploadModal()" [disabled]="!canUploadDocuments()">
+          <i class="bi bi-file-earmark-arrow-up"></i>
+          Uploader Mes Documents
+        </button>
+      </div>
+      <div class="info-message-luxury" *ngIf="!canModifyProfile()">
+        <i class="bi bi-info-circle"></i>
+        <span>La modification n'est pas possible car votre réservation est en cours de traitement ou déjà confirmée.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION DOCUMENTS -->
+  <!-- SECTION UPLOAD DOCUMENTS -->
+<div class="documents-section-luxury" *ngIf="showDocuments">
+  <div class="section-title-luxury">
+    <ion-icon name="document-attach-outline"></ion-icon>
+    <h3>Documents à fournir</h3>
+    <p class="text-warning">⚠️ L'agent vous a demandé de fournir des documents manquants</p>
+  </div>
+
+  <div *ngIf="currentReservationUploadId || currentDemandeUploadId" class="upload-info-banner">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    <span>Vous êtes en train de télécharger les documents demandés pour la {{ currentReservationUploadId ? 'réservation' : 'demande' }} #{{ currentReservationUploadId || currentDemandeUploadId }}.</span>
+  </div>
+
+  <!-- Boucle sur les documents dynamiques (uniquement ceux demandés par l'agent) -->
+  <div *ngFor="let doc of dynamicRequiredDocuments" class="document-upload-item">
+    <div class="doc-header">
+      <div class="doc-icon"><ion-icon [name]="getDocIcon(doc.type)"></ion-icon></div>
+      <div class="doc-info">
+        <div class="doc-name">{{ doc.label }} <span *ngIf="doc.required" class="required">*</span></div>
+        <div class="doc-desc">Formats acceptés: {{ doc.accept }} (max {{ doc.maxSize / (1024*1024) }}Mo)</div>
+      </div>
+      <div class="doc-status" *ngIf="uploadedFiles[doc.type]?.uploaded">
+        <ion-icon name="checkmark-circle-outline" class="success"></ion-icon> Téléchargé
+      </div>
+    </div>
+    <div class="doc-actions">
+      <input type="file" [accept]="doc.accept" (change)="onFileSelected($event, doc.type)" style="display: none;" #fileInput>
+      <button class="btn-upload" (click)="fileInput.click()" [disabled]="uploadedFiles[doc.type]?.uploaded">
+        <ion-icon name="cloud-upload-outline"></ion-icon> {{ uploadedFiles[doc.type] ? 'Remplacer' : 'Choisir un fichier' }}
+      </button>
+      <div *ngIf="uploadProgress[doc.type] > 0 && uploadProgress[doc.type] < 100" class="progress-bar">
+        <div class="progress-fill" [style.width.%]="uploadProgress[doc.type]"></div>
+      </div>
+      <div *ngIf="uploadErrors[doc.type]" class="error-message">{{ uploadErrors[doc.type] }}</div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn-submit" (click)="uploadAllDocuments()" [disabled]="!allRequiredDocumentsUploaded()">
+      <ion-icon name="cloud-upload-outline"></ion-icon> Envoyer les documents
+    </button>
+  </div>
+
+
+      <!-- Message si upload désactivé -->
+      <div class="info-message-luxury" *ngIf="!canUploadDocuments() && hasReservationWithStatus()">
+        <i class="bi bi-lock"></i>
+        <span>L'upload de documents n'est pas possible car votre réservation est {{getReservationStatusMessage()}}.</span>
+      </div>
+
+      <!-- Récapitulatif des statuts -->
+      <div class="documents-summary-luxury">
+        <div class="summary-item" [class.completed]="uploadedFiles['passeport']?.uploaded">
+          <span class="summary-dot"></span>
+          <span>Passeport</span>
+          <span class="summary-status">{{uploadedFiles['passeport']?.uploaded ? '✓' : 'En attente'}}</span>
+        </div>
+        <div class="summary-item" [class.completed]="uploadedFiles['photo']?.uploaded">
+          <span class="summary-dot"></span>
+          <span>Photo</span>
+          <span class="summary-status">{{uploadedFiles['photo']?.uploaded ? '✓' : 'En attente'}}</span>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- MODAL DÉTAILS RÉSERVATION LUXURY -->
+  <ion-modal [isOpen]="showReservationDetailsModal" (didDismiss)="closeReservationDetailsModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ selectedReservation?.pack_titre || 'Détails de la réservation' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeReservationDetailsModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div *ngIf="selectedReservation" class="modal-content-custom">
+          <!-- Header avec image -->
+          <div class="detail-header-luxury">
+            <div class="detail-image">
+              <img [src]="getPackImage(selectedReservation)" alt="Pack image" (error)="handleImageError($event)">
+            </div>
+            <div class="detail-overlay">
+              <div class="detail-status" [ngClass]="getStatutClass(selectedReservation.statut)">
+                {{getStatutLabel(selectedReservation.statut)}}
+              </div>
+              <div class="detail-price" *ngIf="selectedReservation.prix_total">
+                <span class="amount">{{selectedReservation.prix_total | number}} TND</span>
+                <span class="period">/ personne</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informations principales -->
+          <div class="detail-info-grid-luxury">
+            <div class="info-card" *ngIf="selectedReservation.date_depart">
+              <i class="bi bi-calendar-check"></i>
+              <div>
+                <span class="label">Départ</span>
+                <span class="value">{{ formatDate(selectedReservation.date_depart) }}</span>
+              </div>
+            </div>
+            <div class="info-card" *ngIf="selectedReservation.date_retour">
+              <i class="bi bi-calendar-x"></i>
+              <div>
+                <span class="label">Retour</span>
+                <span class="value">{{ formatDate(selectedReservation.date_retour) }}</span>
+              </div>
+            </div>
+            <div class="info-card">
+              <i class="bi bi-people"></i>
+              <div>
+                <span class="label">Personnes</span>
+                <span class="value">{{ selectedReservation.nombre_personnes || 1 }}</span>
+              </div>
+            </div>
+            <div class="info-card" *ngIf="selectedReservation.nombre_chambres">
+              <i class="bi bi-door-open"></i>
+              <div>
+                <span class="label">Chambres</span>
+                <span class="value">{{ selectedReservation.nombre_chambres }}</span>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Badge pour demande personnalisée -->
+          <div class="personnalisee-detail-badge-luxury" *ngIf="selectedReservation.type === 'personnalisee'">
+            <i class="bi bi-star-fill"></i>
+            <span>Demande personnalisée - En attente de traitement par un agent</span>
+          </div>
+
+          <!-- Badge Ramadan -->
+          <div class="ramadan-detail-badge-luxury" *ngIf="selectedReservation.pack_category === 'ramadan'">
+            <i class="bi bi-moon-stars"></i>
+            <span>Pack Spécial Ramadan - Nuit du Destin incluse</span>
+          </div>
+
+          <!-- Description -->
+          <div class="detail-section-luxury">
+            <h3>Description</h3>
+            <p>{{ selectedReservation.demandes_speciales || selectedReservation.pack_description || 'Aucune description disponible.' }}</p>
+          </div>
+
+          <!-- Services inclus pour les demandes personnalisées -->
+          <div class="detail-section-luxury" *ngIf="selectedReservation.type === 'personnalisee' && hasOptions(selectedReservation)">
+            <h3>Options sélectionnées</h3>
+            <div class="options-grid-luxury">
+              <div class="option-item" *ngIf="selectedReservation.assurance">
+                <i class="bi bi-shield-check"></i>
+                <span>Assurance voyage</span>
+              </div>
+              <div class="option-item" *ngIf="selectedReservation.visa">
+                <i class="bi bi-passport"></i>
+                <span>Service visa</span>
+              </div>
+              <div class="option-item" *ngIf="selectedReservation.transport_local">
+                <i class="bi bi-bus-front"></i>
+                <span>Transport local</span>
+              </div>
+              <div class="option-item" *ngIf="selectedReservation.guide_prive">
+                <i class="bi bi-person-walking"></i>
+                <span>Guide privé</span>
+              </div>
+              <div class="option-item" *ngIf="selectedReservation.repas_inclus">
+                <i class="bi bi-egg-fried"></i>
+                <span>Repas inclus</span>
+              </div>
+              <div class="option-item" *ngIf="selectedReservation.zamzam">
+                <i class="bi bi-droplet"></i>
+                <span>Eau Zamzam</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hébergement pour demandes personnalisées -->
+          <div class="detail-section-luxury" *ngIf="selectedReservation.type === 'personnalisee' && (selectedReservation.hotel_makkah || selectedReservation.hotel_medina)">
+            <h3>Hébergement souhaité</h3>
+            <div class="hotel-details">
+              <div *ngIf="selectedReservation.hotel_makkah">
+                <strong>La Mecque:</strong> {{getHotelLabel(selectedReservation.hotel_makkah)}}
+              </div>
+              <div *ngIf="selectedReservation.hotel_medina">
+                <strong>Médine:</strong> {{getHotelLabel(selectedReservation.hotel_medina)}}
+              </div>
+              <div *ngIf="selectedReservation.type_chambre">
+                <strong>Type de chambre:</strong> {{getChambreLabel(selectedReservation.type_chambre)}}
+              </div>
+            </div>
+          </div>
+
+          <!-- Détails du voyage -->
+          <div class="detail-section-luxury travel-details" *ngIf="selectedReservation.numero_vol_depart || selectedReservation.lieu_rendez_vous">
+            <h3><i class="bi bi-airplane"></i> Détails du voyage</h3>
+
+            <div *ngIf="selectedReservation.numero_vol_depart" class="flight-details">
+              <div class="detail-card">
+                <div class="detail-icon"><i class="bi bi-airplane-fill"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">Vol aller</span>
+                  <span class="detail-value">{{ selectedReservation.numero_vol_depart }}</span>
+                  <span class="detail-sub" *ngIf="selectedReservation.heure_depart">Départ: {{ selectedReservation.heure_depart }}</span>
+                  <span class="detail-sub" *ngIf="selectedReservation.terminal_depart">Terminal: {{ selectedReservation.terminal_depart }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedReservation.numero_vol_retour" class="detail-card">
+              <div class="detail-icon"><i class="bi bi-airplane-fill"></i></div>
+              <div class="detail-content">
+                <span class="detail-label">Vol retour</span>
+                <span class="detail-value">{{ selectedReservation.numero_vol_retour }}</span>
+                <span class="detail-sub" *ngIf="selectedReservation.heure_retour">Départ: {{ selectedReservation.heure_retour }}</span>
+                <span class="detail-sub" *ngIf="selectedReservation.terminal_retour">Terminal: {{ selectedReservation.terminal_retour }}</span>
+              </div>
+            </div>
+
+            <div *ngIf="selectedReservation.lieu_rendez_vous" class="detail-card">
+              <div class="detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="detail-content">
+                <span class="detail-label">Rendez-vous</span>
+                <span class="detail-value">{{ selectedReservation.lieu_rendez_vous }}</span>
+                <span class="detail-sub" *ngIf="selectedReservation.heure_rendez_vous">Heure: {{ selectedReservation.heure_rendez_vous }}</span>
+              </div>
+            </div>
+          </div>
+
+      <div class="detail-section-luxury payment-details">
+  <h3><i class="bi bi-credit-card"></i> Informations de paiement</h3>
+  <div class="payment-info">
+    <div class="payment-row highlight">
+      <span>💰 Montant Total</span>
+      <strong class="text-primary">{{ (selectedReservation.prix_total ?? 0) | number }} TND</strong>
+    </div>
+    <div class="payment-row">
+      <span>💳 Mode de paiement</span>
+      <strong>Carte Bancaire (Stripe)</strong>
+    </div>
+    <div class="payment-row">
+      <span>✅ Statut du paiement</span>
+      <strong [ngClass]="{'text-success': selectedReservation.payment_status === 'completed', 'text-warning': selectedReservation.payment_status !== 'completed'}">
+        {{ selectedReservation.payment_status === 'completed' ? 'Payé' : 'Non payé' }}
+      </strong>
+    </div>
+    <div class="payment-note" *ngIf="selectedReservation.statut === 'confirmee' && selectedReservation.payment_status !== 'completed'">
+      <i class="bi bi-shield-lock"></i>
+      <span>Paiement 100% sécurisé via Stripe.</span>
+    </div>
+  </div>
+</div>
+          <!-- Contact d'urgence -->
+          <div class="detail-section-luxury emergency-contact" *ngIf="selectedReservation.contact_urgence_nom">
+            <h3><i class="bi bi-telephone"></i> Contact d'urgence</h3>
+            <div class="contact-info">
+              <div><strong>Nom:</strong> {{ selectedReservation.contact_urgence_nom }}</div>
+              <div><strong>Téléphone:</strong> {{ selectedReservation.contact_urgence_telephone }}</div>
+            </div>
+          </div>
+
+          <!-- Demandes spéciales -->
+          <div class="detail-section-luxury" *ngIf="selectedReservation.demandes_speciales">
+            <h3>Demandes spéciales</h3>
+            <div class="special-request-luxury">
+              <i class="bi bi-chat"></i>
+              <p>{{ selectedReservation.demandes_speciales }}</p>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="detail-section-luxury" *ngIf="selectedReservation.notes_pelerin">
+            <h3>Mes notes</h3>
+            <div class="notes-display-luxury">
+              <i class="bi bi-journal-text"></i>
+              <p>{{ selectedReservation.notes_pelerin }}</p>
+            </div>
+          </div>
+
+          <!-- Code réservation -->
+          <div class="detail-section-luxury" *ngIf="selectedReservation.code_reservation">
+            <h3>Référence</h3>
+            <div class="code-reservation">
+              <i class="bi bi-upc-scan"></i>
+              <span>Code: {{ selectedReservation.code_reservation }}</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="detail-actions-luxury">
+            <button class="btn-close-luxury" (click)="closeReservationDetailsModal()">
+              <i class="bi bi-x-lg"></i>
+              Fermer
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="!selectedReservation" class="loading-pack-luxury">
+          <div class="spinner-luxury"></div>
+          <p>Chargement des détails...</p>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Footer -->
+  <div class="footer-luxury">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a routerLink="/about">À propos</a>
+        <span class="separator">•</span>
+        <a routerLink="/contact">Contact</a>
+        <span class="separator">•</span>
+        <a routerLink="/privacy">Confidentialité</a>
+      </div>
+      <div class="footer-copyright">
+        © 2026 OmraTravel - Tous droits réservés
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,2152 @@
+:host {
+  --primary-dark: #0A2F44;
+  --primary-gold: #D4AF37;
+  --primary-light: #F5F5F5;
+  --success-color: #2ecc71;
+  --danger-color: #e74c3c;
+  --warning-color: #f39c12;
+  --info-color: #3498db;
+}
+
+/* ============ FOND AVEC MOTIF ISLAMIQUE ============ */
+.islamic-pattern-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(10, 47, 68, 0.97) 0%, rgba(10, 47, 68, 0.95) 100%),
+              url('/assets/islamic-pattern.svg') repeat;
+  background-size: 400px 400px;
+  z-index: -1;
+}
+
+.overlay-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============ CONTENU PRINCIPAL ============ */
+.pelerin-content {
+  --background: transparent;
+  position: relative;
+
+  &::part(scroll) {
+    padding: 0;
+  }
+}
+
+/* ============ BOUTON RETOUR LUXURY ============ */
+.btn-back-luxury {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+  i {
+    font-size: 1.2rem;
+    color: var(--primary-gold);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateX(-5px);
+
+    i {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* ============ SECTION BIENVENUE LUXURY ============ */
+.welcome-section-luxury {
+  margin: 20px auto;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    margin-bottom: 20px;
+
+    i {
+      color: var(--primary-gold);
+    }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+    .title-word {
+      display: inline-block;
+      margin: 0 5px;
+
+      &.accent {
+        color: var(--primary-gold);
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+      }
+    }
+  }
+
+  .arabic-calligraphy {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--primary-gold);
+    margin: 15px 0;
+    opacity: 0.9;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* ============ CARTE PRINCIPALE LUXURY ============ */
+.luxury-card {
+  position: relative;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  margin: 30px 0;
+  transition: all 0.5s ease;
+
+  .card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 70%
+    );
+    animation: shine 8s infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+  }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  20% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* ============ SECTION RÉSERVATIONS ============ */
+.reservations-section {
+  .section-header-luxury {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .header-left {
+      h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .header-icon {
+          color: var(--primary-gold);
+          font-size: 2rem;
+        }
+      }
+
+      p {
+        color: #666;
+        font-size: 1rem;
+      }
+    }
+
+    .header-right {
+      .total-badge-luxury {
+        background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+        color: var(--primary-dark);
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+      }
+    }
+  }
+}
+
+/* ============ FILTRES LUXURY ============ */
+.reservation-filters-luxury {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+
+  .filter-btn-luxury {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    i {
+      font-size: 1.2rem;
+      color: var(--primary-gold);
+    }
+
+    .count {
+      background: #f0f0f0;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    &:hover {
+      border-color: var(--primary-gold);
+      background: rgba(212, 175, 55, 0.05);
+      transform: translateY(-2px);
+    }
+
+    &.active {
+      background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+      border-color: transparent;
+      color: var(--primary-dark);
+
+      i {
+        color: var(--primary-dark);
+      }
+
+      .count {
+        background: rgba(10, 47, 68, 0.1);
+      }
+    }
+  }
+}
+
+/* ============ GRILLE DES RÉSERVATIONS ============ */
+.reservations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ CARTE DE RÉSERVATION LUXURY ============ */
+.reservation-card-luxury {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  animation: fadeInUp 0.6s ease forwards;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-gold), transparent);
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+
+  .card-header-luxury {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+
+    .pack-info {
+      h3 {
+        color: var(--primary-dark);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .pack-id {
+        color: #999;
+        font-size: 0.85rem;
+      }
+    }
+
+    .pack-category-luxury {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+
+      &.category-eco {
+        background: rgba(46, 204, 113, 0.1);
+        color: #27ae60;
+      }
+      &.category-confort {
+        background: rgba(52, 152, 219, 0.1);
+        color: #2980b9;
+      }
+      &.category-premium {
+        background: rgba(155, 89, 182, 0.1);
+        color: #8e44ad;
+      }
+      &.category-ramadan {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--primary-gold);
+      }
+    }
+  }
+
+  .card-body-luxury {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    .info-item-luxury {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      i {
+        font-size: 1.2rem;
+        color: var(--primary-gold);
+      }
+
+      .info-content {
+        display: flex;
+        flex-direction: column;
+
+        .info-label {
+          font-size: 0.8rem;
+          color: #999;
+          margin-bottom: 2px;
+        }
+
+        .info-value {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: var(--primary-dark);
+        }
+      }
+
+      &.highlight {
+        grid-column: span 2;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), transparent);
+        padding: 12px;
+        border-radius: 12px;
+
+        .info-value {
+          color: var(--primary-gold);
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+
+  .card-footer-luxury {
+    padding: 0 20px 20px;
+
+    .btn-details-luxury {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-radius: 50px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: var(--primary-gold);
+        background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+        color: var(--primary-dark);
+
+        i {
+          transform: translateX(5px);
+        }
+      }
+
+      i {
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+}
+
+/* ============ CARTE SPÉCIALE RAMADAN LUXURY ============ */
+.reservation-card-ramadan-luxury {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+  transition: all 0.4s ease;
+  border: 1px solid var(--primary-gold);
+  animation: fadeInUp 0.6s ease forwards;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), transparent);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+
+  .ramadan-badge-luxury {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+    color: var(--primary-dark);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+
+    i {
+      font-size: 1rem;
+      animation: twinkle 2s infinite;
+    }
+  }
+
+  .card-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(10, 47, 68, 0.8));
+    }
+
+    .status-chip-luxury {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+      z-index: 5;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+      &.en_attente { background: var(--warning-color); }
+      &.confirmee { background: var(--success-color); }
+      &.annulee { background: var(--danger-color); }
+    }
+  }
+
+  .card-content {
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+
+    .card-header-ramadan {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+
+      .pack-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 5px;
+      }
+
+      .pack-category-ramadan {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--primary-gold);
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 500;
+
+        i {
+          font-size: 0.9rem;
+        }
+      }
+
+      .pack-price {
+        text-align: right;
+
+        .price {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: var(--primary-gold);
+          line-height: 1;
+        }
+
+        .period {
+          font-size: 0.8rem;
+          color: #999;
+          display: block;
+        }
+      }
+    }
+
+    .dates-ramadan-luxury {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 15px;
+
+      .date-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        background: rgba(212, 175, 55, 0.03);
+        border-radius: 12px;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+
+        i {
+          font-size: 1rem;
+          color: var(--primary-gold);
+        }
+
+        .label {
+          font-size: 0.7rem;
+          color: #999;
+          display: block;
+        }
+
+        .value {
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: var(--primary-dark);
+        }
+      }
+    }
+
+    .info-ramadan-luxury {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 15px;
+
+      .info-chip {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        color: var(--primary-dark);
+
+        i {
+          color: var(--primary-gold);
+        }
+      }
+    }
+
+    .options-ramadan-luxury {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+
+      .option-tag {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-dark);
+        box-shadow: 0 5px 10px rgba(212, 175, 55, 0.2);
+
+        i {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .card-footer-ramadan-luxury {
+      .btn-details-ramadan-luxury {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+        border: none;
+        border-radius: 50px;
+        color: var(--primary-dark);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.3);
+          transform: translate(-50%, -50%);
+          transition: width 0.6s, height 0.6s;
+        }
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+
+          &::before {
+            width: 300px;
+            height: 300px;
+          }
+
+          i {
+            transform: translateX(5px);
+          }
+        }
+
+        i {
+          transition: transform 0.3s ease;
+          position: relative;
+          z-index: 2;
+        }
+      }
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(212, 175, 55, 0.25);
+
+    .card-image img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* ============ BADGE DE STATUT ============ */
+.status-badge-luxury {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &.en_attente {
+    background: rgba(243, 156, 18, 0.1);
+    color: #d35400;
+  }
+  &.confirmee {
+    background: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+  }
+  &.annulee {
+    background: rgba(231, 76, 60, 0.1);
+    color: #c0392b;
+  }
+}
+
+/* ============ SECTION PROFIL LUXURY ============ */
+.profile-section-luxury {
+  background: white;
+  border-radius: 30px;
+  padding: 30px;
+  margin: 30px 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-gold), transparent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-gold), transparent);
+      border-radius: 3px;
+    }
+  }
+
+  .profile-actions-luxury {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-profile-luxury {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--primary-dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      i {
+        color: var(--primary-gold);
+        font-size: 1.2rem;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: var(--primary-gold);
+        background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+        color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* ============ SECTION UPLOAD DOCUMENTS (MODERN) ============ */
+.documents-section-luxury {
+  background: white;
+  border-radius: 28px;
+  padding: 30px;
+  margin: 30px 0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-title-luxury {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    ion-icon {
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .text-warning {
+      font-size: 0.9rem;
+      background: rgba(243, 156, 18, 0.1);
+      padding: 4px 12px;
+      border-radius: 30px;
+      color: #e67e22;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 12px;
+    }
+  }
+
+  .upload-info-banner {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(10, 47, 68, 0.05));
+    border-left: 4px solid var(--primary-gold);
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+
+    ion-icon {
+      font-size: 1.2rem;
+      color: var(--primary-gold);
+    }
+  }
+
+  .document-upload-item {
+    background: #fafbfc;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      border-color: rgba(212, 175, 55, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+
+      .doc-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        ion-icon {
+          font-size: 1.5rem;
+          color: var(--primary-gold);
+        }
+      }
+
+      .doc-info {
+        flex: 1;
+
+        .doc-name {
+          font-weight: 700;
+          font-size: 1rem;
+          color: var(--primary-dark);
+          margin-bottom: 4px;
+
+          .required {
+            color: #e74c3c;
+            margin-left: 5px;
+          }
+        }
+
+        .doc-desc {
+          font-size: 0.75rem;
+          color: #7f8c8d;
+        }
+      }
+
+      .doc-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: #27ae60;
+
+        ion-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+
+    .doc-actions {
+      .btn-upload {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border: 1px solid #dee2e6;
+        border-radius: 40px;
+        padding: 10px 24px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--primary-dark);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover:not(:disabled) {
+          background: var(--primary-gold);
+          border-color: var(--primary-gold);
+          color: white;
+          transform: translateY(-1px);
+          box-shadow: 0 5px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: default;
+        }
+
+        ion-icon {
+          font-size: 1rem;
+        }
+      }
+
+      .progress-bar {
+        margin-top: 12px;
+        height: 6px;
+        background: #e9ecef;
+        border-radius: 10px;
+        overflow: hidden;
+
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--primary-gold), #c9a823);
+          border-radius: 10px;
+          width: 0%;
+          transition: width 0.3s ease;
+        }
+      }
+
+      .error-message {
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: #e74c3c;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+    }
+  }
+
+  .form-actions {
+    margin-top: 25px;
+    text-align: center;
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      ion-icon {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .documents-summary-luxury {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 20px;
+    justify-content: space-between;
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #4a5568;
+
+      .summary-dot {
+        width: 10px;
+        height: 10px;
+        background: #cbd5e0;
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+
+      &.completed {
+        .summary-dot {
+          background: #27ae60;
+          box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+        .summary-status {
+          color: #27ae60;
+          font-weight: 500;
+        }
+      }
+
+      .summary-status {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .documents-section-luxury {
+    padding: 20px;
+
+    .document-upload-item {
+      padding: 15px;
+    }
+
+    .doc-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .doc-status {
+      align-self: flex-start;
+    }
+
+    .btn-upload {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .documents-summary-luxury {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+}
+
+/* ============ ANIMATION SUR L'UPLOAD HIGHLIGHT ============ */
+.upload-section-highlight {
+  animation: highlightBorder 2s ease-in-out;
+  border: 2px solid #ffd700;
+  border-radius: 28px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes highlightBorder {
+  0% {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  50% {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  100% {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+}
+/* ============ MESSAGE D'INFORMATION ============ */
+.info-message-luxury {
+  background: rgba(212, 175, 55, 0.05);
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  border-left: 4px solid var(--primary-gold);
+
+  i {
+    font-size: 1.2rem;
+    color: var(--primary-gold);
+  }
+}
+
+/* ============ LOADING ============ */
+.loading-reservations-luxury {
+  text-align: center;
+  padding: 50px;
+
+  .spinner-luxury {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(212, 175, 55, 0.1);
+    border-top: 3px solid var(--primary-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+  }
+
+  p {
+    color: var(--primary-dark);
+    font-size: 1rem;
+  }
+}
+
+/* ============ EMPTY STATE ============ */
+.no-reservations-luxury {
+  text-align: center;
+  padding: 60px 20px;
+
+  .empty-illustration {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+      font-size: 4rem;
+      color: var(--primary-gold);
+    }
+  }
+
+  h3 {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 25px;
+  }
+
+  .btn-browse-luxury {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+    border: none;
+    border-radius: 50px;
+    color: var(--primary-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+    }
+  }
+}
+
+/* ============ MODAL LUXURY ============ */
+ion-modal {
+  --border-radius: 30px;
+  --background: white;
+  --max-width: 900px;
+  --width: 95%;
+  --max-height: 90vh;
+  --box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+
+  &::part(backdrop) {
+    background: rgba(10, 47, 68, 0.8);
+    backdrop-filter: blur(5px);
+  }
+
+  ion-header ion-toolbar {
+    --background: white;
+    --border-width: 0;
+    --padding-top: 20px;
+    --padding-bottom: 20px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+
+  ion-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-align: center;
+  }
+
+  .modal-content-custom {
+    padding: 0 24px 32px;
+    background: white;
+    overflow-y: auto;
+    max-height: calc(90vh - 80px);
+  }
+
+  /* En-tête avec image */
+  .detail-header-luxury {
+    position: relative;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+
+    .detail-image {
+      width: 100%;
+      height: 100%;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .detail-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px;
+      background: linear-gradient(transparent, rgba(10, 47, 68, 0.95));
+
+      .detail-status {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 15px;
+
+        &.en_attente { background: var(--warning-color); }
+        &.confirmee { background: var(--success-color); }
+        &.annulee { background: var(--danger-color); }
+      }
+
+      .detail-price {
+        .amount {
+          font-size: 2rem;
+          font-weight: 700;
+          color: var(--primary-gold);
+        }
+
+        .period {
+          font-size: 0.9rem;
+          color: rgba(255, 255, 255, 0.8);
+          margin-left: 5px;
+        }
+      }
+    }
+  }
+
+  /* Grille d'informations */
+  .detail-info-grid-luxury {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+
+      i {
+        font-size: 1.3rem;
+        color: var(--primary-gold);
+      }
+
+      .label {
+        font-size: 0.8rem;
+        color: #999;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .value {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+      }
+    }
+  }
+
+  /* Badge Ramadan dans modal */
+  .ramadan-detail-badge-luxury {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid var(--primary-gold);
+
+    i {
+      font-size: 1.5rem;
+      color: var(--primary-gold);
+      animation: twinkle 2s infinite;
+    }
+
+    span {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+  }
+
+  /* Sections */
+  .detail-section-luxury {
+    margin-bottom: 30px;
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 20px;
+      padding-left: 15px;
+      border-left: 4px solid var(--primary-gold);
+    }
+
+    p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+  }
+
+  /* Services */
+  .services-list-luxury {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateX(5px);
+        border-color: var(--primary-gold);
+      }
+
+      i {
+        font-size: 1.2rem;
+        color: var(--success-color);
+      }
+
+      span {
+        color: var(--primary-dark);
+        font-weight: 500;
+      }
+    }
+  }
+
+  /* Options */
+  .options-grid-luxury {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+
+      i {
+        font-size: 1.2rem;
+        color: var(--primary-gold);
+      }
+
+      span {
+        color: var(--primary-dark);
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  /* Paiement */
+  .payment-section-luxury {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 20px;
+
+    .payment-details {
+      .payment-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &.total {
+          background: rgba(212, 175, 55, 0.1);
+          padding: 16px;
+          border-radius: 12px;
+          margin-top: 10px;
+
+          .text-warning {
+            color: var(--primary-gold);
+          }
+        }
+
+        strong {
+          color: var(--primary-dark);
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  /* Demandes spéciales */
+  .special-request-luxury,
+  .notes-display-luxury {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-gold);
+
+    i {
+      font-size: 1.3rem;
+      color: var(--primary-gold);
+      margin-top: 2px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--primary-dark);
+      line-height: 1.5;
+    }
+  }
+
+  /* Actions */
+  .detail-actions-luxury {
+    margin-top: 30px;
+
+    .btn-close-luxury {
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-radius: 50px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: var(--primary-gold);
+        background: rgba(212, 175, 55, 0.05);
+      }
+    }
+  }
+
+  /* Loading */
+  .loading-pack-luxury {
+    text-align: center;
+    padding: 50px;
+
+    .spinner-luxury {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(212, 175, 55, 0.1);
+      border-top: 3px solid var(--primary-gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    p {
+      color: #666;
+    }
+  }
+}
+
+/* ============ FOOTER LUXURY ============ */
+.footer-luxury {
+  margin-top: 50px;
+  color: white;
+  text-align: center;
+
+  .footer-content {
+    padding: 20px;
+
+    .footer-links {
+      margin-bottom: 10px;
+
+      a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: var(--primary-gold);
+        }
+      }
+
+      .separator {
+        margin: 0 10px;
+        opacity: 0.5;
+      }
+    }
+
+    .footer-copyright {
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+  }
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .welcome-section-luxury {
+    padding: 30px 20px;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .reservation-filters-luxury {
+    .filter-btn-luxury {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .detail-info-grid-luxury {
+    grid-template-columns: 1fr;
+  }
+
+  .options-grid-luxury {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-btn-luxury {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .document-row-luxury .upload-area-luxury {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .upload-label {
+      width: 100%;
+
+      .btn-choose-luxury {
+        width: 100%;
+        text-align: center;
+      }
+
+      .file-status {
+        max-width: 100%;
+      }
+    }
+
+    .upload-success-luxury {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .dates-ramadan-luxury {
+    grid-template-columns: 1fr;
+  }
+
+  .info-ramadan-luxury {
+    flex-direction: column;
+  }
+  // ============ STYLES POUR LES NOTIFICATIONS ============
+
+.notification-icon {
+    position: relative;
+    cursor: pointer;
+    padding: 8px;
+    font-size: 1.5rem;
+    color: #fff;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: scale(1.05);
+        color: #ffd700;
+    }
+
+    .badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: linear-gradient(135deg, #ff4757, #e84118);
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        min-width: 18px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        animation: pulse 1.5s infinite;
+    }
+}
+
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    margin: 0 10px;
+
+    .notification-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: linear-gradient(135deg, #ff4757, #e84118);
+        color: white;
+        border-radius: 50%;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-weight: bold;
+        min-width: 18px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        animation: pulse 1.5s infinite;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+// Style pour la section d'upload
+.upload-section-highlight {
+    animation: highlightBorder 2s ease-in-out;
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes highlightBorder {
+    0% {
+        border-color: transparent;
+        box-shadow: none;
+    }
+    50% {
+        border-color: #ffd700;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+    100% {
+        border-color: #ffd700;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+}
+}
+.reservations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  overflow: hidden;
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  th {
+    background: rgba(0,0,0,0.2);
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+  }
+
+  td {
+    color: rgba(255,255,255,0.9);
+    vertical-align: middle;
+  }
+
+  .res-code .res-badge {
+    background: rgba(212,175,55,0.2);
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #D4AF37;
+  }
+
+  .pack-name {
+    font-weight: 500;
+    .custom-badge {
+      background: rgba(139,92,246,0.2);
+      color: #a855f7;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      margin-left: 0.5rem;
+    }
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    &.en_attente {
+      background: rgba(245,158,11,0.2);
+      color: #f59e0b;
+    }
+    &.confirmee {
+      background: rgba(16,185,129,0.2);
+      color: #10b981;
+    }
+    &.traitee {
+      background: rgba(59,130,246,0.2);
+      color: #3b82f6;
+    }
+    &.annulee {
+      background: rgba(239,68,68,0.2);
+      color: #ef4444;
+    }
+  }
+
+  .price {
+    font-weight: 600;
+    color: #D4AF37;
+  }
+
+  .actions {
+    white-space: nowrap;
+    button {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      &:hover {
+        background: rgba(212,175,55,0.2);
+        color: #D4AF37;
+      }
+      &.btn-pay {
+        background: rgba(16,185,129,0.2);
+        color: #10b981;
+        margin-left: 0.5rem;
+        &:hover {
+          background: #10b981;
+          color: white;
+        }
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+/* ============ TABLE DES RÉSERVATIONS – STYLE CLAIR & PRO ============ */
+.table-responsive {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f6;
+}
+
+.reservations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1e2a3a; /* texte sombre */
+
+  th, td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  th {
+    background: #f8fafc;
+    color: #0a5c36;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+  }
+
+  td {
+    background: white;
+    vertical-align: middle;
+  }
+
+  .res-code .res-badge {
+    background: #fef9e6;
+    padding: 0.25rem 0.75rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b48c2c;
+    display: inline-block;
+    font-family: monospace;
+  }
+
+  .pack-name {
+    font-weight: 600;
+    color: #1e2a3a;
+    .custom-badge {
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      margin-left: 0.5rem;
+      white-space: nowrap;
+      &.ramadan-badge {
+        background: #fef3c7;
+        color: #b48c2c;
+      }
+    }
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    &.en_attente {
+      background: #fffbeb;
+      color: #b45309;
+    }
+    &.confirmee {
+      background: #ecfdf5;
+      color: #047857;
+    }
+    &.traitee {
+      background: #eff6ff;
+      color: #1e40af;
+    }
+    &.annulee {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+  }
+
+  .price {
+    font-weight: 700;
+    color: #0a5c36;
+    font-size: 0.95rem;
+  }
+
+  .actions {
+    white-space: nowrap;
+    button {
+      background: transparent;
+      border: none;
+      color: #4b5563;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0.35rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+
+      i {
+        font-size: 0.9rem;
+      }
+
+      &:hover {
+        background: #f3f4f6;
+        color: #0a5c36;
+      }
+
+      &.btn-pay {
+        background: #ecfdf5;
+        color: #047857;
+        &:hover {
+          background: #10b981;
+          color: white;
+        }
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+/* ============ PAGINATION CLAIRE ============ */
+.pagination-luxury {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #1e2a3a;
+
+  .page-size-select {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 0.4rem 0.8rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    color: #1e2a3a;
+    cursor: pointer;
+    outline: none;
+    &:focus {
+      border-color: #0a5c36;
+    }
+  }
+
+  .pagination-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    button {
+      background: #f1f5f9;
+      border: none;
+      color: #334155;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        background: #0a5c36;
+        color: white;
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    span {
+      background: #f8fafc;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+    }
+  }
+}
+.text-center {
+  text-align: center !important;
+  color: #1e2a3a !important;
+  font-weight: 600 !important;
+  background-color: transparent !important;
+}
+.text-success {
+  color: #28a745;
+}
+.text-warning {
+  color: #ffc107;
+}
+.btn-pay {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

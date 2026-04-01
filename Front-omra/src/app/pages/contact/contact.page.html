@@ -1,0 +1,354 @@
+<app-header></app-header>
+
+<ion-content class="contact-content">
+  <!-- Fond islamique -->
+  <div class="islamic-pattern-bg-light"></div>
+  <div class="overlay-glow"></div>
+
+  <div class="container">
+    <!-- Header avec verset -->
+    <div class="contact-header">
+      <div class="welcome-badge">
+        <div class="badge-luxury">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+          <span>Contactez-nous</span>
+        </div>
+      </div>
+
+      <h1 class="page-title">
+        Nous <span class="gold">Contacter</span>
+      </h1>
+
+      <div class="quran-verse">
+        <div class="verse-text-arabic">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</div>
+        <div class="verse-text-french">"Et dis : Seigneur, augmente mes connaissances"</div>
+        <div class="verse-reference">Sourate Ta-Ha, verset 114</div>
+      </div>
+
+      <p class="page-description">
+        Une question ? N'hésitez pas à nous écrire.<br>
+        Notre équipe vous répondra dans les plus brefs délais.
+      </p>
+    </div>
+
+    <!-- Onglets -->
+    <div class="contact-tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'form'" (click)="activeTab = 'form'">
+        <ion-icon name="send-outline"></ion-icon>
+        <span>Nouveau message</span>
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'messages'" (click)="activeTab = 'messages'">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <span>Mes messages</span>
+        <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+      </button>
+    </div>
+
+    <!-- Formulaire de contact -->
+    <div class="contact-grid" *ngIf="activeTab === 'form'">
+      <!-- Contact Information -->
+      <div class="contact-info-section">
+        <div class="info-cards">
+          <div class="info-card" *ngFor="let info of contactInfo; let i = index" 
+               [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="card-icon">
+              <ion-icon [name]="info.icon"></ion-icon>
+            </div>
+            <div class="card-content">
+              <h3>{{ info.title }}</h3>
+              <p class="card-value">{{ info.value }}</p>
+              <p class="card-desc">{{ info.desc }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horaires d'ouverture -->
+        <div class="opening-hours">
+          <div class="hours-header">
+            <ion-icon name="time-outline"></ion-icon>
+            <h4>Horaires d'ouverture</h4>
+          </div>
+          <div class="hours-list">
+            <div class="hour-item">
+              <span>Lundi - Vendredi</span>
+              <span class="hour-time">09:00 - 18:00</span>
+            </div>
+            <div class="hour-item">
+              <span>Samedi</span>
+              <span class="hour-time">09:00 - 14:00</span>
+            </div>
+            <div class="hour-item">
+              <span>Dimanche</span>
+              <span class="hour-time">Fermé</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support 24/7 -->
+        <div class="support-card">
+          <div class="support-icon">
+            <ion-icon name="headset-outline"></ion-icon>
+          </div>
+          <div class="support-content">
+            <h4>Assistance 24h/24, 7j/7</h4>
+            <p>Notre équipe est disponible à tout moment pour les urgences</p>
+            <div class="support-numbers">
+              <a href="tel:+21627835936" class="support-number">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>+216 27 835 936</span>
+              </a>
+              <a href="https://wa.me/21627835936" target="_blank" class="support-number whatsapp">
+                <ion-icon name="logo-whatsapp"></ion-icon>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-section">
+        <div class="form-card">
+          <div class="form-header">
+            <div class="form-icon">
+              <ion-icon name="send-outline"></ion-icon>
+            </div>
+            <h2>Envoyer un message</h2>
+            <p>Nous vous répondrons dans les meilleurs délais</p>
+          </div>
+
+          <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+            <div class="form-row">
+              <div class="input-group-luxury">
+                <label>Prénom <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="text" 
+                         name="prenom"
+                         [(ngModel)]="form.prenom"
+                         placeholder="Votre prénom"
+                         required>
+                </div>
+                <div class="validation-message" *ngIf="contactForm.submitted && !form.prenom">
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                  <span>Prénom requis</span>
+                </div>
+              </div>
+
+              <div class="input-group-luxury">
+                <label>Nom <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input type="text" 
+                         name="nom"
+                         [(ngModel)]="form.nom"
+                         placeholder="Votre nom"
+                         required>
+                </div>
+                <div class="validation-message" *ngIf="contactForm.submitted && !form.nom">
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                  <span>Nom requis</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-group-luxury">
+              <label>Email <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="email" 
+                       name="email"
+                       [(ngModel)]="form.email"
+                       placeholder="votre@email.com"
+                       required
+                       email>
+              </div>
+              <div class="validation-message" *ngIf="contactForm.submitted && !form.email">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <span>Email requis</span>
+              </div>
+              <div class="validation-message" *ngIf="contactForm.submitted && form.email && !isValidEmail(form.email)">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <span>Email invalide</span>
+              </div>
+            </div>
+
+            <div class="input-group-luxury">
+              <label>Sujet <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="text" 
+                       name="sujet"
+                       [(ngModel)]="form.sujet"
+                       placeholder="Sujet de votre message"
+                       required>
+              </div>
+              <div class="validation-message" *ngIf="contactForm.submitted && !form.sujet">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <span>Sujet requis</span>
+              </div>
+            </div>
+
+            <div class="input-group-luxury">
+              <label>Message <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <textarea name="message"
+                          [(ngModel)]="form.message"
+                          rows="5"
+                          placeholder="Votre message..."
+                          required></textarea>
+              </div>
+              <div class="validation-message" *ngIf="contactForm.submitted && !form.message">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                <span>Message requis</span>
+              </div>
+              <div class="char-counter" *ngIf="form.message">
+                {{ form.message.length }}/1000
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-luxury-primary" [disabled]="isSubmitting">
+                <div class="btn-content">
+                  <ion-icon name="send-outline"></ion-icon>
+                  <span>{{ isSubmitting ? 'Envoi en cours...' : 'Envoyer le message' }}</span>
+                </div>
+                <div class="btn-glow"></div>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Messages -->
+    <div class="messages-section" *ngIf="activeTab === 'messages'">
+      <!-- Liste des conversations -->
+      <div class="messages-card">
+        <div class="messages-header">
+          <div class="messages-header-icon">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+          </div>
+          <div>
+            <h2>Mes conversations</h2>
+            <p>Échangez avec notre équipe d'agents</p>
+          </div>
+        </div>
+
+        <div class="conversations-list" *ngIf="!loadingMessages">
+          <div class="conversation-item" 
+               *ngFor="let conv of conversations" 
+               [class.active]="selectedConversation?.other_user_id === conv.other_user_id"
+               (click)="selectConversation(conv)">
+            <div class="conv-avatar">
+              <img [src]="getAvatarUrl(conv.user?.name)" alt="Avatar">
+              <span class="online-status"></span>
+            </div>
+            <div class="conv-info">
+              <div class="conv-header">
+                <h4>{{ conv.user?.name || 'Agent' }}</h4>
+                <span class="conv-time">{{ conv.last_message_date_formatted }}</span>
+              </div>
+              <p class="conv-preview">{{ (conv.last_message | slice:0:50) }}{{ (conv.last_message && conv.last_message.length > 50) ? '...' : '' }}</p>
+            </div>
+            <div class="conv-badge" *ngIf="conv.unread_count && conv.unread_count > 0">
+              <span class="unread-count">{{ conv.unread_count }}</span>
+            </div>
+          </div>
+
+          <div class="empty-conversations" *ngIf="conversations.length === 0">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <p>Aucune conversation</p>
+            <span>Envoyez un message pour commencer à discuter</span>
+          </div>
+        </div>
+
+        <div class="loading-conversations" *ngIf="loadingMessages">
+          <div class="spinner"></div>
+          <p>Chargement...</p>
+        </div>
+      </div>
+
+      <!-- Zone de chat -->
+      <div class="chat-card" *ngIf="selectedConversation">
+        <div class="chat-header">
+          <div class="chat-user-info">
+            <div class="chat-avatar">
+              <img [src]="getAvatarUrl(selectedConversation.user?.name)" alt="Avatar">
+            </div>
+            <div>
+              <h3>{{ selectedConversation.user?.name || 'Agent' }}</h3>
+              <p class="user-role">Agent OmraTravel</p>
+            </div>
+          </div>
+          <button class="btn-close-chat" (click)="selectedConversation = null">
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+
+        <div class="chat-messages" #chatMessages>
+          <div class="message-item" 
+               *ngFor="let msg of currentMessages" 
+               [class.sent]="msg.sender_id === currentUserId"
+               [class.received]="msg.sender_id !== currentUserId">
+            <div class="message-bubble">
+              <div class="message-header">
+                <span class="message-sender">
+                  <ion-icon name="person-circle-outline" *ngIf="msg.sender_id === currentUserId"></ion-icon>
+                  <ion-icon name="business-outline" *ngIf="msg.sender_id !== currentUserId"></ion-icon>
+                  {{ msg.sender_id === currentUserId ? 'Moi' : 'Agent' }}
+                </span>
+                <span class="message-time">{{ formatMessageDate(msg.created_at) }}</span>
+              </div>
+              <p class="message-text">{{ msg.message }}</p>
+              <div class="message-status" *ngIf="msg.sender_id === currentUserId">
+                <ion-icon name="checkmark-done-outline" [class.read]="msg.is_read"></ion-icon>
+                <span>{{ msg.is_read ? 'Lu' : 'Envoyé' }}</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="currentMessages.length === 0" class="no-messages">
+            <ion-icon name="chatbubble-outline"></ion-icon>
+            <p>Aucun message</p>
+            <span>Envoyez un message pour commencer la conversation</span>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <textarea 
+              [(ngModel)]="newMessage"
+              placeholder="Écrivez votre message..."
+              rows="1"
+              (keydown.enter)="sendMessage($event)"
+              (input)="autoResize($event)"></textarea>
+            <button class="btn-send" (click)="sendMessage()" [disabled]="!newMessage || !newMessage.trim()">
+              <ion-icon name="send-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte Google Maps -->
+    <div class="map-section">
+      <div class="map-card">
+        <div class="map-header">
+          <ion-icon name="map-outline"></ion-icon>
+          <h3>Notre emplacement</h3>
+        </div>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3193.680405540748!2d10.181409!3d36.806495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd336e9c6d9b0d%3A0x2b3f5b6c8d9e0f1a!2sTunis%2C%20Tunisie!5e0!3m2!1sfr!2stn!4v1700000000000!5m2!1sfr!2stn" 
+            width="100%" 
+            height="300" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton retour en haut -->
+  <button class="back-to-top" (click)="scrollToTop()" [class.visible]="showBackToTop">
+    <ion-icon name="arrow-up-outline"></ion-icon>
+  </button>
+</ion-content>

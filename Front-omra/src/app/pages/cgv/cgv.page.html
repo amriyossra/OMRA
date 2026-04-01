@@ -1,0 +1,215 @@
+<app-header></app-header>
+
+<ion-content class="legal-content">
+  <div class="islamic-pattern-bg-light"></div>
+  <div class="overlay-glow"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="legal-header">
+      <div class="welcome-badge">
+        <div class="badge-luxury">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <span>Conditions contractuelles</span>
+        </div>
+      </div>
+      <h1 class="page-title">Conditions Générales <span class="gold">de Vente</span></h1>
+      <div class="quran-verse">
+        <div class="verse-text-arabic">﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ ﴾</div>
+        <div class="verse-text-french">"Ô les croyants ! Remplissez fidèlement vos engagements"</div>
+        <div class="verse-reference">Sourate Al-Ma'idah, verset 1</div>
+      </div>
+      <p class="page-description">Dernière mise à jour : {{ currentDate | date:'dd MMMM yyyy' }}</p>
+    </div>
+
+    <div class="legal-content-wrapper">
+      <!-- Préambule -->
+      <div class="legal-section">
+        <h2><ion-icon name="information-circle-outline"></ion-icon> Préambule</h2>
+        <div class="legal-card">
+          <p>Les présentes Conditions Générales de Vente (CGV) régissent les relations contractuelles entre la société Hajj & Omra Connect (ci-après "le Vendeur") et toute personne physique ou morale (ci-après "le Client") souhaitant effectuer un achat sur le site hajj-omraconnect.com.</p>
+          <p>En passant commande, le Client déclare avoir pris connaissance et accepter sans réserve les présentes CGV.</p>
+        </div>
+      </div>
+
+      <!-- Objet -->
+      <div class="legal-section">
+        <h2><ion-icon name="cube-outline"></ion-icon> Objet</h2>
+        <div class="legal-card">
+          <p>Les présentes CGV ont pour objet de définir les droits et obligations des parties dans le cadre de la vente en ligne de prestations de voyages spirituels (Omra et Hajj) proposées par Hajj & Omra Connect.</p>
+        </div>
+      </div>
+
+      <!-- Produits et services -->
+      <div class="legal-section">
+        <h2><ion-icon name="apps-outline"></ion-icon> Produits et services</h2>
+        <div class="legal-card">
+          <p>Hajj & Omra Connect propose différents packs de voyage pour l'Omra et le Hajj :</p>
+          <ul>
+            <li><strong>Pack Essentiel</strong> : Hébergement 3*, transport sur place, guide francophone, assistance 24/7</li>
+            <li><strong>Pack Confort</strong> : Hébergement 4* privatif, transport VIP, guide dédié, demi-pension, visites incluses</li>
+            <li><strong>Pack Premium</strong> : Hébergement 5* vue Haram, transport limousine, guide personnel, pension complète, excursions privées</li>
+          </ul>
+          <p>Chaque pack est décrit en détail sur le site avec ses caractéristiques spécifiques, ses inclusions et exclusions.</p>
+        </div>
+      </div>
+
+      <!-- Commande -->
+      <div class="legal-section">
+        <h2><ion-icon name="cart-outline"></ion-icon> Commande</h2>
+        <div class="legal-card">
+          <p><strong>Étapes de la commande :</strong></p>
+          <ol>
+            <li>Sélection du pack et des options</li>
+            <li>Remplissage du formulaire de réservation</li>
+            <li>Validation des informations</li>
+            <li>Paiement de l'acompte</li>
+            <li>Réception de la confirmation par email</li>
+          </ol>
+          <p>La commande est considérée comme ferme après réception du paiement de l'acompte et validation par nos services.</p>
+        </div>
+      </div>
+
+      <!-- Prix et paiement -->
+      <div class="legal-section">
+        <h2><ion-icon name="cash-outline"></ion-icon> Prix et paiement</h2>
+        <div class="legal-card">
+          <p><strong>Prix :</strong> Les prix sont indiqués en euros (€) toutes taxes comprises. Les prix peuvent varier selon la saison et la disponibilité. Le prix final est celui indiqué au moment de la réservation.</p>
+          
+          <p><strong>Paiement :</strong></p>
+          <ul>
+            <li><strong>Acompte :</strong> 30% du montant total à la réservation</li>
+            <li><strong>Solde :</strong> 70% restant à payer 30 jours avant le départ</li>
+          </ul>
+          
+          <p><strong>Modes de paiement acceptés :</strong></p>
+          <ul>
+            <li>Carte bancaire (Visa, MasterCard)</li>
+            <li>Virement bancaire</li>
+            <li>Chèque (France métropolitaine)</li>
+            <li>Espèces (en agence)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modalités de paiement -->
+      <div class="legal-section">
+        <h2><ion-icon name="calendar-outline"></ion-icon> Modalités de paiement échelonné</h2>
+        <div class="legal-card">
+          <p>Nous proposons un paiement en plusieurs fois sans frais :</p>
+          <ul>
+            <li><strong>Réservation :</strong> 30% du montant total</li>
+            <li><strong>J-60 :</strong> 30% du montant total</li>
+            <li><strong>J-30 :</strong> 40% restant</li>
+          </ul>
+          <p>En cas de non-paiement à une échéance, la réservation pourra être annulée avec application des frais d'annulation correspondants.</p>
+        </div>
+      </div>
+
+      <!-- Documents nécessaires -->
+      <div class="legal-section">
+        <h2><ion-icon name="document-text-outline"></ion-icon> Documents nécessaires</h2>
+        <div class="legal-card">
+          <p>Le Client est responsable de la validité de ses documents :</p>
+          <ul>
+            <li>Passeport valide au moins 6 mois après la date de retour</li>
+            <li>Visa Omra (obtenu par nos soins)</li>
+            <li>Certificat de vaccination contre la méningite</li>
+            <li>Certificat de vaccination COVID-19 (selon réglementation en vigueur)</li>
+          </ul>
+          <p>Tout refus d'embarquement ou d'entrée sur le territoire saoudien lié à des documents non conformes ne pourra être imputé au Vendeur.</p>
+        </div>
+      </div>
+
+      <!-- Assurance -->
+      <div class="legal-section">
+        <h2><ion-icon name="shield-checkmark-outline"></ion-icon> Assurance</h2>
+        <div class="legal-card">
+          <p>Une assurance voyage est incluse dans tous nos packs, couvrant :</p>
+          <ul>
+            <li>Frais médicaux et hospitalisation (jusqu'à 50 000€)</li>
+            <li>Rapatriement sanitaire</li>
+            <li>Annulation (dans les conditions prévues)</li>
+            <li>Retard de vol</li>
+            <li>Perte de bagages</li>
+          </ul>
+          <p>Des garanties supplémentaires peuvent être souscrites en option.</p>
+        </div>
+      </div>
+
+      <!-- Annulation et remboursement -->
+      <div class="legal-section">
+        <h2><ion-icon name="close-circle-outline"></ion-icon> Annulation et remboursement</h2>
+        <div class="legal-card">
+          <p><strong>Annulation par le Client :</strong></p>
+          <ul>
+            <li><strong>Plus de 60 jours avant le départ :</strong> remboursement intégral (frais de dossier déduits : 100€)</li>
+            <li><strong>Entre 60 et 30 jours avant le départ :</strong> remboursement de 70% du montant total</li>
+            <li><strong>Entre 30 et 15 jours avant le départ :</strong> remboursement de 50% du montant total</li>
+            <li><strong>Moins de 15 jours avant le départ :</strong> aucun remboursement</li>
+          </ul>
+          
+          <p><strong>Annulation par le Vendeur :</strong></p>
+          <p>En cas d'annulation pour cause de force majeure ou de non-atteinte du nombre minimum de participants, le Client sera remboursé intégralement dans les 14 jours.</p>
+        </div>
+      </div>
+
+      <!-- Modification -->
+      <div class="legal-section">
+        <h2><ion-icon name="create-outline"></ion-icon> Modification de la réservation</h2>
+        <div class="legal-card">
+          <p>Les modifications sont possibles jusqu'à 30 jours avant le départ :</p>
+          <ul>
+            <li><strong>Modification de date :</strong> 50€ de frais (sous réserve de disponibilité)</li>
+            <li><strong>Changement de pack :</strong> différence de prix + 50€ de frais</li>
+            <li><strong>Modification des coordonnées :</strong> gratuite</li>
+          </ul>
+          <p>Passé ce délai, aucune modification ne sera acceptée.</p>
+        </div>
+      </div>
+
+      <!-- Responsabilité -->
+      <div class="legal-section">
+        <h2><ion-icon name="alert-circle-outline"></ion-icon> Responsabilité</h2>
+        <div class="legal-card">
+          <p>Hajj & Omra Connect agit en tant qu'organisateur de voyages. Notre responsabilité est engagée conformément aux dispositions du Code du Tourisme. Nous ne pouvons être tenus responsables des cas de force majeure, des décisions des autorités saoudiennes, ou des comportements des prestataires indépendants.</p>
+        </div>
+      </div>
+
+      <!-- Réclamation -->
+      <div class="legal-section">
+        <h2><ion-icon name="chatbubbles-outline"></ion-icon> Réclamation</h2>
+        <div class="legal-card">
+          <p>Toute réclamation doit être adressée par écrit à Hajj & Omra Connect dans un délai maximal de 30 jours après la fin du voyage. Nous nous engageons à répondre sous 15 jours ouvrés.</p>
+          <p>En cas de litige persistant, le Client peut recourir à une procédure de médiation ou saisir les tribunaux compétents de Tunis.</p>
+        </div>
+      </div>
+
+      <!-- Droit applicable -->
+      <div class="legal-section">
+        <h2><ion-icon name="scale-outline"></ion-icon> Droit applicable</h2>
+        <div class="legal-card">
+          <p>Les présentes CGV sont régies par le droit tunisien. Tout litige relatif à leur interprétation ou exécution relève de la compétence exclusive des tribunaux de Tunis.</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="legal-section">
+        <h2><ion-icon name="chatbubbles-outline"></ion-icon> Contact</h2>
+        <div class="legal-card">
+          <p>Pour toute question relative aux présentes CGV :</p>
+          <div class="contact-buttons">
+            <a [routerLink]="['/contact']" class="btn-contact">
+              <ion-icon name="mail-outline"></ion-icon>
+              Formulaire de contact
+            </a>
+            <a href="tel:+21627835936" class="btn-contact">
+              <ion-icon name="call-outline"></ion-icon>
+              +216 27 835 936
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

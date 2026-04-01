@@ -1,0 +1,246 @@
+<ion-header>
+  <ion-toolbar style="--background: #0A2F44;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" style="--color: #D4AF37;"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="d-flex align-items-center">
+        <ion-icon name="moon" class="me-2" style="color: #D4AF37;"></ion-icon>
+        <span style="color: #F5F5F5; font-weight: 500;">Omra<span style="color: #D4AF37;">Connect</span></span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Fond avec motif islamique -->
+  <div class="islamic-pattern-bg"></div>
+  
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        
+        <!-- Carte principale avec design luxueux -->
+        <div class="luxury-card">
+          <div class="row g-0">
+            
+            <!-- ========== PARTIE GAUCHE - Formulaire (Fond Blanc) ========== -->
+            <div class="col-lg-6">
+              <div class="form-section">
+                
+                <!-- Badge de bienvenue -->
+                <div class="welcome-badge">
+                  <span class="badge-luxury">
+                    <ion-icon name="star"></ion-icon>
+                    Espace Privé
+                  </span>
+                </div>
+                
+                <!-- Titre avec calligraphie -->
+                <div class="title-section">
+                  <h1 class="main-title">Bienvenue</h1>
+                  <div class="arabic-calligraphy">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                  <p class="subtitle">Accédez à votre espace personnel pour vivre une expérience spirituelle unique</p>
+                </div>
+                
+                <!-- Sélection du rôle -->
+                <div class="role-selection">
+                  <div class="role-label">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <span>Je me connecte en tant que</span>
+                  </div>
+                  
+                  <div class="role-cards-container">
+                    <!-- Pèlerin -->
+                    <div class="role-card-luxury" 
+                         [class.active]="role === 'pelerin'"
+                         (click)="selectRole('pelerin')">
+                      <div class="card-glow"></div>
+                      <div class="card-icon pelerin-icon">
+                        <ion-icon name="leaf"></ion-icon>
+                      </div>
+                      <div class="card-content">
+                        <h3>Pèlerin</h3>
+                        <p>Voyageur spirituel</p>
+                      </div>
+                      <div class="card-check" *ngIf="role === 'pelerin'">
+                        <ion-icon name="checkmark-circle"></ion-icon>
+                      </div>
+                    </div>
+                    
+                    <!-- Agent -->
+                    <div class="role-card-luxury" 
+                         [class.active]="role === 'agent'"
+                         (click)="selectRole('agent')">
+                      <div class="card-glow"></div>
+                      <div class="card-icon agent-icon">
+                        <ion-icon name="briefcase"></ion-icon>
+                      </div>
+                      <div class="card-content">
+                        <h3>Agent</h3>
+                        <p>Guide & accompagnateur</p>
+                      </div>
+                      <div class="card-check" *ngIf="role === 'agent'">
+                        <ion-icon name="checkmark-circle"></ion-icon>
+                      </div>
+                    </div>
+                    
+                    <!-- Admin -->
+                    <div class="role-card-luxury" 
+                         [class.active]="role === 'admin'"
+                         (click)="selectRole('admin')">
+                      <div class="card-glow"></div>
+                      <div class="card-icon admin-icon">
+                        <ion-icon name="shield"></ion-icon>
+                      </div>
+                      <div class="card-content">
+                        <h3>Admin</h3>
+                        <p>Gestion & supervision</p>
+                      </div>
+                      <div class="card-check" *ngIf="role === 'admin'">
+                        <ion-icon name="checkmark-circle"></ion-icon>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Formulaire de connexion -->
+                <form (ngSubmit)="login()" #loginForm="ngForm" class="login-form">
+                  
+                  <!-- Champ Email -->
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="mail-outline"></ion-icon>
+                      Email
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="email" 
+                             [(ngModel)]="email" 
+                             name="email" 
+                             placeholder="votre@email.com" 
+                             required>
+                    </div>
+                  </div>
+                  
+                  <!-- Champ Mot de passe -->
+                  <div class="input-group-luxury">
+                    <label>
+                      <ion-icon name="lock-closed-outline"></ion-icon>
+                      Mot de passe
+                    </label>
+                    <div class="input-wrapper">
+                      <input type="password" 
+                             [(ngModel)]="password" 
+                             name="password" 
+                             placeholder="••••••••" 
+                             required>
+                    </div>
+                    <a (click)="goToForgotPassword()" class="forgot-link" style="cursor: pointer;">
+  <ion-icon name="help-circle-outline"></ion-icon>
+  Mot de passe oublié ?
+</a>
+                  </div>
+                  
+                  <!-- Bouton Connexion -->
+                  <button type="submit" class="btn-luxury-primary" [disabled]="isLoading">
+                    <span *ngIf="!isLoading">
+                      <ion-icon name="log-in-outline"></ion-icon>
+                      Se connecter
+                    </span>
+                    <span *ngIf="isLoading" class="loading-spinner">
+                      <span class="spinner"></span>
+                      Connexion...
+                    </span>
+                  </button>
+                  
+                  <!-- Séparateur décoratif -->
+                  <div class="divider-luxury">
+                    <span class="line"></span>
+                    <span class="ornament">✦</span>
+                    <span class="line"></span>
+                  </div>
+                  
+                  <!-- Lien inscription -->
+                  <div class="register-section">
+                    <p class="register-text">Première visite ?</p>
+                    <a [href]="'/register?role=' + role" class="btn-luxury-secondary">
+                      <ion-icon [name]="getRoleIcon()"></ion-icon>
+                      <span>Créer un compte</span>
+                    </a>
+                  </div>
+                </form>
+              </div>
+            </div>
+            
+            <!-- ========== PARTIE DROITE - Image Kaaba ========== -->
+            <div class="col-lg-6">
+              <div class="kaaba-section">
+                
+                <!-- Overlay avec motif islamique -->
+                <div class="islamic-overlay"></div>
+                
+                <!-- Effet de lumière -->
+                <div class="light-effect"></div>
+                
+                <!-- Conteneur Kaaba -->
+                <div class="kaaba-container">
+                  
+                  <!-- Halo lumineux -->
+                  <div class="halo-effect"></div>
+                  
+                  <!-- Image Kaaba principale -->
+                  <div class="kaaba-wrapper">
+                    <img src=".\assets\Mecca .jpg" alt="Kaaba - La Mecque" class="kaaba-image">
+                    
+                    <!-- Effet de particules autour de la Kaaba -->
+                    <div class="particles">
+                      <div class="particle" style="--delay: 0s; --size: 4px;"></div>
+                      <div class="particle" style="--delay: 0.5s; --size: 6px;"></div>
+                      <div class="particle" style="--delay: 1s; --size: 3px;"></div>
+                      <div class="particle" style="--delay: 1.5s; --size: 5px;"></div>
+                      <div class="particle" style="--delay: 2s; --size: 4px;"></div>
+                      <div class="particle" style="--delay: 2.5s; --size: 7px;"></div>
+                      <div class="particle" style="--delay: 3s; --size: 4px;"></div>
+                      <div class="particle" style="--delay: 3.5s; --size: 5px;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Versets en calligraphie -->
+                  <div class="verses-container">
+                    <div class="verse-arabic">وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ</div>
+                    <div class="verse-translation">"Et c'est un devoir envers Allah pour les hommes d'accomplir le pèlerinage de la Maison"</div>
+                  </div>
+                  
+                  <!-- Ornements décoratifs -->
+                  <div class="ornaments">
+                    <div class="ornament-top"></div>
+                    <div class="ornament-bottom"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Footer luxueux -->
+        <div class="footer-luxury">
+          <div class="footer-content">
+            <div class="footer-links">
+              <a href="/about">À propos</a>
+              <span class="separator">•</span>
+              <a href="/mentions-legales">Mentions légales</a>
+              <span class="separator">•</span>
+              <a href="/politique-confidentialite">Confidentialité</a>
+              <span class="separator">•</span>
+              <a href="/contact">Contact</a>
+            </div>
+            <div class="footer-copyright">
+              <span>© 2024 OmraConnect • Un voyage vers la spiritualité</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</ion-content>

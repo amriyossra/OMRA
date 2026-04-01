@@ -1,0 +1,785 @@
+<app-header></app-header>
+
+<ion-content class="omra-personnalise-content">
+  <!-- Fond islamique premium -->
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+  <div class="overlay-stars"></div>
+
+  <!-- Verset Coranique avec calligraphie -->
+  <div class="ayat-section">
+    <div class="ayat-decoration">
+      <span class="decoration-left">﴿</span>
+      <div class="ayat-content">
+        <div class="ayat-arabic">
+          وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا
+        </div>
+        <div class="ayat-translation">
+          "Et c'est un devoir envers Allah pour les gens qui ont les moyens, d'aller faire le pèlerinage de la Maison."
+        </div>
+        <div class="ayat-reference">Sourate Al-Imran, verset 97</div>
+      </div>
+      <span class="decoration-right">﴾</span>
+    </div>
+  </div>
+
+  <div class="container py-4">
+    <!-- Hero Section avec effet de lumière -->
+    <div class="hero-section text-center">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <ion-icon name="star"></ion-icon>
+          <span>Voyage spirituel sur mesure</span>
+        </div>
+        <h1>
+          <span class="title-word">Omra</span>
+          <span class="title-word accent">Personnalisée</span>
+        </h1>
+        <p>Créez votre voyage spirituel unique, adapté à vos besoins, vos dates et votre budget</p>
+        <div class="hero-badges">
+          <span class="hero-badge"><ion-icon name="checkmark-circle"></ion-icon> Flexibilité totale</span>
+          <span class="hero-badge"><ion-icon name="checkmark-circle"></ion-icon> 100% personnalisable</span>
+          <span class="hero-badge"><ion-icon name="checkmark-circle"></ion-icon> Accompagnement expert</span>
+          <span class="hero-badge"><ion-icon name="checkmark-circle"></ion-icon> Assistance 24h/24</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire avec progression -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-10">
+        <div class="luxury-card">
+          <div class="card-shine"></div>
+          <div class="card-border-glow"></div>
+          
+          <!-- En-tête de la carte -->
+          <div class="card-header-luxury">
+            <div class="header-icon">
+              <ion-icon name="compass-outline"></ion-icon>
+            </div>
+            <div class="header-text">
+              <h3>Composez votre Omra idéale</h3>
+              <p>Remplissez les étapes ci-dessous pour obtenir des offres personnalisées</p>
+            </div>
+            <div class="header-mascot">
+              <ion-icon name="moon"></ion-icon>
+            </div>
+          </div>
+
+          <div class="card-body p-4 p-lg-5">
+            
+            <!-- Barre de progression premium -->
+            <div class="progress-steps">
+              <div class="step" [class.completed]="currentStep > 1" [class.active]="currentStep === 1">
+                <div class="step-icon">
+                  <ion-icon name="person-outline"></ion-icon>
+                </div>
+                <div class="step-content">
+                  <span class="step-number">01</span>
+                  <span class="step-label">Informations</span>
+                </div>
+              </div>
+              <div class="step-line" [class.completed]="currentStep > 1"></div>
+              
+              <div class="step" [class.completed]="currentStep > 2" [class.active]="currentStep === 2">
+                <div class="step-icon">
+                  <ion-icon name="bed-outline"></ion-icon>
+                </div>
+                <div class="step-content">
+                  <span class="step-number">02</span>
+                  <span class="step-label">Hébergement</span>
+                </div>
+              </div>
+              <div class="step-line" [class.completed]="currentStep > 2"></div>
+              
+              <div class="step" [class.completed]="currentStep > 3" [class.active]="currentStep === 3">
+                <div class="step-icon">
+                  <ion-icon name="star-outline"></ion-icon>
+                </div>
+                <div class="step-content">
+                  <span class="step-number">03</span>
+                  <span class="step-label">Services</span>
+                </div>
+              </div>
+              <div class="step-line" [class.completed]="currentStep > 3"></div>
+              
+              <div class="step" [class.completed]="currentStep > 4" [class.active]="currentStep === 4">
+                <div class="step-icon">
+                  <ion-icon name="cash-outline"></ion-icon>
+                </div>
+                <div class="step-content">
+                  <span class="step-number">04</span>
+                  <span class="step-label">Budget</span>
+                </div>
+              </div>
+              <div class="step-line" [class.completed]="currentStep > 4"></div>
+              
+              <div class="step" [class.active]="currentStep === 5">
+                <div class="step-icon">
+                  <ion-icon name="checkmark-done-outline"></ion-icon>
+                </div>
+                <div class="step-content">
+                  <span class="step-number">05</span>
+                  <span class="step-label">Validation</span>
+                </div>
+              </div>
+            </div>
+
+            <form [formGroup]="omraForm" (ngSubmit)="submitForm()">
+              
+              <!-- Étape 1: Informations de base -->
+              <div class="form-step animate__animated animate__fadeIn" *ngIf="currentStep === 1">
+                <div class="step-header">
+                  <div class="step-badge">
+                    <ion-icon name="information-circle-outline"></ion-icon>
+                    <span>Étape 1/5</span>
+                  </div>
+                  <h4>Informations de base</h4>
+                  <p>Commençons par les informations essentielles de votre voyage</p>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="people-outline"></ion-icon>
+                        Nombre de personnes *
+                      </label>
+                      <div class="input-wrapper">
+                        <button type="button" class="input-btn" (click)="updatePersonnes(-1)">
+                          <ion-icon name="remove-outline"></ion-icon>
+                        </button>
+                        <input type="number" class="form-control" formControlName="nombrePersonnes" min="1" max="20">
+                        <button type="button" class="input-btn" (click)="updatePersonnes(1)">
+                          <ion-icon name="add-outline"></ion-icon>
+                        </button>
+                      </div>
+                      <div class="input-hint">
+                        <ion-icon name="information-circle-outline"></ion-icon>
+                        Jusqu'à 20 personnes par réservation
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="calendar-outline"></ion-icon>
+                        Durée du séjour (jours) *
+                      </label>
+                      <div class="input-wrapper">
+                        <button type="button" class="input-btn" (click)="updateDuree(-1)">
+                          <ion-icon name="remove-outline"></ion-icon>
+                        </button>
+                        <input type="number" class="form-control" formControlName="duree" min="7" max="30">
+                        <button type="button" class="input-btn" (click)="updateDuree(1)">
+                          <ion-icon name="add-outline"></ion-icon>
+                        </button>
+                      </div>
+                      <div class="input-hint">
+                        <ion-icon name="information-circle-outline"></ion-icon>
+                        Séjour minimum 7 jours, maximum 30 jours
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="airplane-outline"></ion-icon>
+                        Date de départ *
+                      </label>
+                      <input type="date" class="form-control" formControlName="dateDepart" [min]="today">
+                      <div class="input-hint">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                        Choisissez votre date de départ souhaitée
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="location-outline"></ion-icon>
+                        Ville de départ *
+                      </label>
+                      <select class="form-select" formControlName="villeDepart">
+                        <option value="">Sélectionnez votre ville</option>
+                        <option value="tunis">Tunis</option>
+                        <option value="sfax">Sfax</option>
+                        <option value="sousse">Sousse</option>
+                        <option value="monastir">Monastir</option>
+                        <option value="nabeul">Nabeul</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn-next" (click)="nextStep()">
+                    Étape suivante
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Étape 2: Hébergement détaillé -->
+              <div class="form-step animate__animated animate__fadeIn" *ngIf="currentStep === 2">
+                <div class="step-header">
+                  <div class="step-badge">
+                    <ion-icon name="bed-outline"></ion-icon>
+                    <span>Étape 2/5</span>
+                  </div>
+                  <h4>Hébergement</h4>
+                  <p>Choisissez vos hôtels selon vos préférences et votre budget</p>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="location-outline"></ion-icon>
+                        Hôtel à La Mecque
+                      </label>
+                      <select class="form-select" formControlName="hotelMakkah">
+                        <option value="standard">⭐ Standard (500m-1km)</option>
+                        <option value="confort">⭐⭐ Confort (300-500m)</option>
+                        <option value="premium">⭐⭐⭐ Premium (moins de 300m)</option>
+                        <option value="luxe">⭐⭐⭐⭐ Luxe (moins de 100m)</option>
+                      </select>
+                      <div class="input-hint">
+                        <ion-icon name="navigate-outline"></ion-icon>
+                        Distance approximative du Masjid Al-Haram
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="location-outline"></ion-icon>
+                        Hôtel à Médine
+                      </label>
+                      <select class="form-select" formControlName="hotelMedina">
+                        <option value="standard">⭐ Standard (500m-1km)</option>
+                        <option value="confort">⭐⭐ Confort (300-500m)</option>
+                        <option value="premium">⭐⭐⭐ Premium (moins de 300m)</option>
+                        <option value="luxe">⭐⭐⭐⭐ Luxe (moins de 100m)</option>
+                      </select>
+                      <div class="input-hint">
+                        <ion-icon name="navigate-outline"></ion-icon>
+                        Distance approximative du Masjid Al-Nabawi
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="bed-outline"></ion-icon>
+                        Type de chambre *
+                      </label>
+                      <select class="form-select" formControlName="typeChambre">
+                        <option value="simple">Chambre simple (1 personne)</option>
+                        <option value="double">Chambre double (2 personnes)</option>
+                        <option value="triple">Chambre triple (3 personnes)</option>
+                        <option value="quadruple">Chambre quadruple (4 personnes)</option>
+                        <option value="suite">Suite familiale (4-6 personnes)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="eye-outline"></ion-icon>
+                        Vue préférée
+                      </label>
+                      <select class="form-select" formControlName="vue">
+                        <option value="standard">Standard (cour intérieure)</option>
+                        <option value="ville">Vue sur la ville</option>
+                        <option value="haram">Vue sur le Haram</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="checkbox-luxury">
+                      <input type="checkbox" formControlName="chambresCommunicantes" id="chambresCommunicantes">
+                      <label for="chambresCommunicantes">
+                        <ion-icon name="git-compare-outline"></ion-icon>
+                        Chambres communicantes (pour familles)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn-prev" (click)="prevStep()">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    Étape précédente
+                  </button>
+                  <button type="button" class="btn-next" (click)="nextStep()">
+                    Étape suivante
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Étape 3: Services supplémentaires -->
+              <div class="form-step animate__animated animate__fadeIn" *ngIf="currentStep === 3">
+                <div class="step-header">
+                  <div class="step-badge">
+                    <ion-icon name="star-outline"></ion-icon>
+                    <span>Étape 3/5</span>
+                  </div>
+                  <h4>Services supplémentaires</h4>
+                  <p>Personnalisez votre voyage avec nos services optionnels</p>
+                  <div class="selected-count-badge" *ngIf="getSelectedServicesCount() > 0">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                    {{ getSelectedServicesCount() }} service(s) sélectionné(s)
+                  </div>
+                </div>
+
+                <!-- Services grid premium -->
+                <div class="services-grid-premium">
+                  <div class="service-card-premium" [class.selected]="omraForm.get('visa')?.value" (click)="toggleService('visa')">
+                    <div class="card-icon"><ion-icon name="document-text-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Visa Omra</h4>
+                      <p>Inclus dans le forfait</p>
+                      <span class="price">Offert</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+
+                  <div class="service-card-premium" [class.selected]="omraForm.get('assurance')?.value" (click)="toggleService('assurance')">
+                    <div class="card-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Assurance voyage</h4>
+                      <p>Rapatriement, soins médicaux</p>
+                      <span class="price">+250 TND/pers</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+
+                  <div class="service-card-premium" [class.selected]="omraForm.get('transport')?.value" (click)="toggleService('transport')">
+                    <div class="card-icon"><ion-icon name="bus-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Transport local</h4>
+                      <p>Navettes aéroport/hôtel + circuits</p>
+                      <span class="price">+300 TND/pers</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+
+                  <div class="service-card-premium" [class.selected]="omraForm.get('guide')?.value" (click)="toggleService('guide')">
+                    <div class="card-icon"><ion-icon name="person-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Guide privé</h4>
+                      <p>Francophone, accompagnement personnalisé</p>
+                      <span class="price">+500 TND/pers</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+
+                  <div class="service-card-premium" [class.selected]="omraForm.get('repas')?.value" (click)="toggleService('repas')">
+                    <div class="card-icon"><ion-icon name="restaurant-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Repas inclus</h4>
+                      <p>Petit-déjeuner et dîner</p>
+                      <span class="price">+400 TND/pers</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+
+                  <div class="service-card-premium" [class.selected]="omraForm.get('zamzam')?.value" (click)="toggleService('zamzam')">
+                    <div class="card-icon"><ion-icon name="water-outline"></ion-icon></div>
+                    <div class="card-info">
+                      <h4>Eau Zamzam</h4>
+                      <p>5 litres par personne</p>
+                      <span class="price">+100 TND/pers</span>
+                    </div>
+                    <div class="card-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                  </div>
+                </div>
+
+                <!-- Services optionnels premium -->
+                <div class="optional-services-premium">
+                  <div class="optional-header">
+                    <ion-icon name="options-outline"></ion-icon>
+                    <h5>Services à la carte</h5>
+                    <span class="badge-optional">Optionnels</span>
+                  </div>
+                  
+                  <div class="optional-grid">
+                    <div class="optional-card" [class.selected]="omraForm.get('simCard')?.value" (click)="toggleService('simCard')">
+                      <div class="optional-icon"><ion-icon name="wifi-outline"></ion-icon></div>
+                      <div class="optional-details">
+                        <div class="optional-title">
+                          <span>Carte SIM locale</span>
+                          <span class="optional-price">+50 TND</span>
+                        </div>
+                        <p>Appels et internet local (20 Go)</p>
+                        <div class="optional-tags">
+                          <span>5G/4G</span>
+                          <span>Appels illimités</span>
+                        </div>
+                      </div>
+                      <div class="optional-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                    </div>
+
+                    <div class="optional-card" [class.selected]="omraForm.get('accompagnateur')?.value" (click)="toggleService('accompagnateur')">
+                      <div class="optional-icon"><ion-icon name="people-outline"></ion-icon></div>
+                      <div class="optional-details">
+                        <div class="optional-title">
+                          <span>Accompagnateur dédié</span>
+                          <span class="optional-price">+800 TND</span>
+                        </div>
+                        <p>Assistance personnalisée 24h/24</p>
+                        <div class="optional-tags">
+                          <span>Francophone</span>
+                          <span>Disponible 24h</span>
+                        </div>
+                      </div>
+                      <div class="optional-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                    </div>
+
+                    <div class="optional-card" [class.selected]="omraForm.get('visites')?.value" (click)="toggleService('visites')">
+                      <div class="optional-icon"><ion-icon name="map-outline"></ion-icon></div>
+                      <div class="optional-details">
+                        <div class="optional-title">
+                          <span>Visites guidées</span>
+                          <span class="optional-price">+200 TND</span>
+                        </div>
+                        <p>Découverte des lieux saints</p>
+                        <div class="optional-tags">
+                          <span>Guide local</span>
+                          <span>Circuits privés</span>
+                        </div>
+                      </div>
+                      <div class="optional-check"><ion-icon name="checkmark-circle"></ion-icon></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn-prev" (click)="prevStep()">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    Étape précédente
+                  </button>
+                  <button type="button" class="btn-next" (click)="nextStep()">
+                    Étape suivante
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Étape 4: Budget -->
+              <div class="form-step animate__animated animate__fadeIn" *ngIf="currentStep === 4">
+                <div class="step-header">
+                  <div class="step-badge">
+                    <ion-icon name="cash-outline"></ion-icon>
+                    <span>Étape 4/5</span>
+                  </div>
+                  <h4>Budget</h4>
+                  <p>Définissez votre budget pour un voyage adapté à vos moyens</p>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="trending-down-outline"></ion-icon>
+                        Budget minimum (TND)
+                      </label>
+                      <div class="input-wrapper">
+                        <span class="currency">TND</span>
+                        <input type="number" class="form-control" formControlName="budgetMin" placeholder="3000">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="input-group-luxury">
+                      <label>
+                        <ion-icon name="trending-up-outline"></ion-icon>
+                        Budget maximum (TND)
+                      </label>
+                      <div class="input-wrapper">
+                        <span class="currency">TND</span>
+                        <input type="number" class="form-control" formControlName="budgetMax" placeholder="8000">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="estimation-premium">
+                      <div class="estimation-header">
+                        <ion-icon name="calculator-outline"></ion-icon>
+                        <h6>Estimation de votre voyage</h6>
+                      </div>
+                      <div class="estimation-details">
+                        <div class="estimation-row">
+                          <span>Base (hébergement + transport)</span>
+                          <strong>{{ getBasePrice() | number }} TND</strong>
+                        </div>
+                        <div class="estimation-row" *ngIf="getServicesPrice() > 0">
+                          <span>Services supplémentaires</span>
+                          <strong class="text-gold">+ {{ getServicesPrice() | number }} TND</strong>
+                        </div>
+                        <div class="estimation-divider"></div>
+                        <div class="estimation-row total">
+                          <span>Estimation totale par personne</span>
+                          <strong class="text-gold">{{ getEstimatedPrice() | number }} TND</strong>
+                        </div>
+                      </div>
+                      <div class="estimation-note">
+                        <ion-icon name="information-circle-outline"></ion-icon>
+                        Estimation basée sur vos critères. Le prix final peut varier selon les disponibilités.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn-prev" (click)="prevStep()">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    Étape précédente
+                  </button>
+                  <button type="button" class="btn-next" (click)="nextStep()">
+                    Étape suivante
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Étape 5: Validation -->
+              <div class="form-step animate__animated animate__fadeIn" *ngIf="currentStep === 5">
+                <div class="step-header">
+                  <div class="step-badge">
+                    <ion-icon name="checkmark-done-outline"></ion-icon>
+                    <span>Étape 5/5</span>
+                  </div>
+                  <h4>Récapitulatif et validation</h4>
+                  <p>Vérifiez votre demande avant de soumettre</p>
+                </div>
+
+                <div class="resume-premium">
+                  <div class="resume-section">
+                    <div class="resume-title">
+                      <ion-icon name="person-outline"></ion-icon>
+                      <span>Informations du voyage</span>
+                    </div>
+                    <div class="resume-grid">
+                      <div><span>Personnes :</span><strong>{{ omraForm.get('nombrePersonnes')?.value }}</strong></div>
+                      <div><span>Durée :</span><strong>{{ omraForm.get('duree')?.value }} jours</strong></div>
+                      <div><span>Départ :</span><strong>{{ omraForm.get('dateDepart')?.value | date:'dd/MM/yyyy' }}</strong></div>
+                      <div><span>Ville :</span><strong>{{ getVilleLabel(omraForm.get('villeDepart')?.value) }}</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-title">
+                      <ion-icon name="bed-outline"></ion-icon>
+                      <span>Hébergement</span>
+                    </div>
+                    <div class="resume-grid">
+                      <div><span>La Mecque :</span><strong>{{ getHotelLabel(omraForm.get('hotelMakkah')?.value) }}</strong></div>
+                      <div><span>Médine :</span><strong>{{ getHotelLabel(omraForm.get('hotelMedina')?.value) }}</strong></div>
+                      <div><span>Chambre :</span><strong>{{ getChambreLabel(omraForm.get('typeChambre')?.value) }}</strong></div>
+                      <div><span>Vue :</span><strong>{{ getVueLabel(omraForm.get('vue')?.value) }}</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="resume-section" *ngIf="getSelectedServicesNames()">
+                    <div class="resume-title">
+                      <ion-icon name="star-outline"></ion-icon>
+                      <span>Services sélectionnés</span>
+                    </div>
+                    <div class="resume-services">
+                      <span class="service-tag" *ngFor="let service of getSelectedServicesNames().split(', ')">
+                        {{ service }}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-title">
+                      <ion-icon name="cash-outline"></ion-icon>
+                      <span>Budget estimé</span>
+                    </div>
+                    <div class="resume-total">
+                      <span>Total par personne</span>
+                      <strong class="text-gold">{{ getEstimatedPrice() | number }} TND</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="input-group-luxury mt-4">
+                  <label>
+                    <ion-icon name="chatbubble-outline"></ion-icon>
+                    Demandes spéciales
+                  </label>
+                  <textarea class="form-control" formControlName="demandes" rows="3"
+                            placeholder="Précisez vos besoins particuliers (restrictions alimentaires, mobilité réduite, chambres au RDC, etc.)"></textarea>
+                </div>
+
+                <div class="contact-premium mt-4">
+                  <div class="contact-title">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>Pour vous contacter</span>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" formControlName="telephone" placeholder="Téléphone *">
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control" formControlName="emailContact" placeholder="Email *">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn-prev" (click)="prevStep()">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    Retour
+                  </button>
+                  <button type="submit" class="btn-submit" [disabled]="omraForm.invalid || isLoading">
+                    <span *ngIf="!isLoading">
+                      <ion-icon name="search-outline"></ion-icon>
+                      Rechercher des packs
+                    </span>
+                    <span *ngIf="isLoading">
+                      <ion-spinner name="dots"></ion-spinner>
+                      Recherche...
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="alert alert-danger mt-4 text-center" *ngIf="errorMessage" role="alert">
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                {{ errorMessage }}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Résultats -->
+    <div class="results-section" *ngIf="showResults">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2>Packs disponibles selon vos critères</h2>
+
+          <div *ngIf="packsTrouves && packsTrouves.length > 0; else noPacks">
+            <p class="results-count">{{ packsTrouves.length }} pack(s) correspond(ent) à vos critères</p>
+
+            <div class="packs-grid-premium">
+              <div *ngFor="let pack of packsTrouves" class="pack-card-premium">
+                <div class="pack-badge" [ngClass]="pack.category">
+                  {{ getCategoryLabel(pack.category) }}
+                </div>
+                <div class="pack-content">
+                  <h3>{{ pack.titre }}</h3>
+                  <p>{{ pack.description | slice:0:100 }}...</p>
+                  
+                  <div class="pack-meta">
+                    <span><ion-icon name="calendar-outline"></ion-icon> {{ pack.duree }} jours</span>
+                    <span><ion-icon name="cash-outline"></ion-icon> {{ pack.prix | number }} TND/pers</span>
+                  </div>
+                  
+                  <div class="pack-services">
+                    <span class="service-badge" *ngFor="let service of getServicesList(pack.services)">
+                      {{ service }}
+                    </span>
+                  </div>
+                  
+                  <button class="btn-reserve" (click)="reserverPack(pack.id)">
+                    Réserver ce pack
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-request">
+              <p>Ces packs ne vous conviennent pas ?</p>
+              <button class="btn-custom" (click)="envoyerDemandePersonnalisee()">
+                <ion-icon name="create-outline"></ion-icon>
+                Envoyer une demande personnalisée
+              </button>
+            </div>
+          </div>
+
+          <ng-template #noPacks>
+            <div class="empty-results">
+              <ion-icon name="sad-outline"></ion-icon>
+              <h3>Aucun pack ne correspond à vos critères</h3>
+              <p>Nous n'avons pas trouvé de pack correspondant exactement à vos besoins.</p>
+              <button class="btn-custom" (click)="envoyerDemandePersonnalisee()">
+                <ion-icon name="create-outline"></ion-icon>
+                Envoyer une demande personnalisée
+              </button>
+              <button class="btn-link" (click)="cacherResultats()">
+                Modifier mes critères
+              </button>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="confirmation-section" *ngIf="showConfirmation">
+      <div class="confirmation-card">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <h4>Demande envoyée avec succès !</h4>
+        <p>Un agent vous contactera dans les plus brefs délais.</p>
+      </div>
+    </div>
+
+    <!-- Info banner -->
+    <div class="info-banner" *ngIf="packsTrouves && packsTrouves.length > 0 && packsTrouves[0]?.isDemo">
+      <div class="info-banner-content">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <div>
+          <strong>Information :</strong> Affichage des packs de démonstration. 
+          Les vrais packs apparaîtront une fois créés par l'agent.
+        </div>
+      </div>
+    </div>
+
+    <!-- Avantages -->
+    <div class="avantages-section">
+      <div class="container">
+        <h2>Pourquoi choisir l'Omra Personnalisée ?</h2>
+        <div class="avantages-grid">
+          <div class="avantage-card">
+            <div class="avantage-icon"><ion-icon name="calendar-outline"></ion-icon></div>
+            <h5>Flexibilité totale</h5>
+            <p>Choisissez vos dates selon vos disponibilités</p>
+          </div>
+          <div class="avantage-card">
+            <div class="avantage-icon"><ion-icon name="bed-outline"></ion-icon></div>
+            <h5>Hébergement sur mesure</h5>
+            <p>Sélectionnez l'hôtel qui correspond à vos critères</p>
+          </div>
+          <div class="avantage-card">
+            <div class="avantage-icon"><ion-icon name="cash-outline"></ion-icon></div>
+            <h5>Budget maîtrisé</h5>
+            <p>Adaptez les services à votre budget</p>
+          </div>
+          <div class="avantage-card">
+            <div class="avantage-icon"><ion-icon name="people-outline"></ion-icon></div>
+            <h5>Accompagnement personnalisé</h5>
+            <p>Un agent dédié pour vous conseiller</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</ion-content>

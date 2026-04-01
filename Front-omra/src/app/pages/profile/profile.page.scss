@@ -1,0 +1,609 @@
+// Variables - Thème Marron/Doré
+$primary-brown: #8B4513;
+$primary-brown-dark: #5D2E0E;
+$primary-brown-light: #A0522D;
+$accent-gold: #DAA520;
+$accent-gold-dark: #B8860B;
+$white: #ffffff;
+$gray-50: #fef9e6;
+$gray-100: #f5f0e6;
+$gray-200: #e8e2d4;
+$gray-300: #d9d0be;
+$gray-400: #b8aa8c;
+$gray-500: #8b7a5c;
+$gray-600: #6b5a3e;
+$gray-700: #4a3e2a;
+$success: #2ecc71;
+$error: #e74c3c;
+$warning: #f39c12;
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Fond islamique marron
+.islamic-pattern-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #faf6ed 0%, #f5efe3 100%);
+  z-index: 0;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23DAA520' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+.overlay-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(218, 165, 32, 0.08), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.profile-content {
+  --background: transparent;
+  position: relative;
+  z-index: 2;
+  
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 120px 0 60px;
+  }
+}
+
+// Profile Header
+.profile-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease-out;
+  
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba($accent-gold, 0.15);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $accent-gold-dark;
+    margin-bottom: 20px;
+    
+    .badge-luxury {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .avatar-wrapper {
+    margin-bottom: 20px;
+    
+    .avatar-frame {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto;
+      
+      .avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid $accent-gold;
+        box-shadow: 0 8px 24px rgba($primary-brown, 0.2);
+      }
+      
+      .avatar-status {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        width: 20px;
+        height: 20px;
+        background: $success;
+        border: 2px solid $white;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+    }
+  }
+  
+  .profile-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $primary-brown;
+    margin-bottom: 16px;
+  }
+  
+  .profile-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    
+    .info-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba($primary-brown, 0.08);
+      border-radius: 50px;
+      font-size: 0.875rem;
+      color: $gray-600;
+      
+      ion-icon {
+        font-size: 1rem;
+        color: $accent-gold;
+      }
+    }
+  }
+  
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    
+    &.pelerin {
+      background: rgba($accent-gold, 0.15);
+      color: $accent-gold-dark;
+    }
+    
+    &.agent {
+      background: rgba(46, 204, 113, 0.15);
+      color: #27ae60;
+    }
+    
+    &.admin {
+      background: rgba(231, 76, 60, 0.15);
+      color: #c0392b;
+    }
+  }
+  
+  .quran-verse {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    background: rgba($accent-gold, 0.08);
+    border-radius: 16px;
+    border-right: 3px solid $accent-gold;
+    
+    .verse-text-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 0.95rem;
+      color: $primary-brown;
+      margin-bottom: 8px;
+    }
+    
+    .verse-text-french {
+      font-size: 0.75rem;
+      color: $gray-500;
+      font-style: italic;
+    }
+    
+    .verse-reference {
+      font-size: 0.7rem;
+      color: $accent-gold;
+      margin-top: 5px;
+    }
+  }
+}
+
+// Profile Card
+.profile-card {
+  background: $white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  animation: scaleIn 0.5s ease-out;
+  
+  .card-header-custom {
+    background: linear-gradient(135deg, $primary-brown, $primary-brown-dark);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .header-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba($accent-gold, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      ion-icon {
+        font-size: 1.25rem;
+        color: $accent-gold;
+      }
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $white;
+      margin: 0;
+    }
+  }
+  
+  .card-body-custom {
+    padding: 30px;
+  }
+}
+
+// Info Grid
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+  
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-item {
+    background: $gray-100;
+    border-radius: 16px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba($primary-brown, 0.1);
+    }
+    
+    &.full-width {
+      grid-column: span 2;
+      
+      @media (max-width: 576px) {
+        grid-column: span 1;
+      }
+    }
+    
+    .info-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      
+      ion-icon {
+        font-size: 1rem;
+        color: $accent-gold;
+      }
+      
+      span {
+        font-size: 0.75rem;
+        color: $gray-500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+    
+    .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $primary-brown;
+      padding-left: 28px;
+    }
+  }
+}
+
+// Action Buttons
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
+  
+  .btn-edit, .btn-logout {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    ion-icon {
+      font-size: 1.125rem;
+    }
+  }
+  
+  .btn-edit {
+    background: linear-gradient(135deg, $accent-gold, $accent-gold-dark);
+    color: $white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($accent-gold, 0.3);
+    }
+  }
+  
+  .btn-logout {
+    background: $gray-100;
+    color: $error;
+    
+    &:hover {
+      background: rgba($error, 0.1);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.btn-delete {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  color: $error;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  ion-icon {
+    font-size: 1rem;
+  }
+  
+  &:hover {
+    background: rgba($error, 0.05);
+    border-radius: 12px;
+  }
+}
+
+// Form Styles
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+  
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+  }
+  
+  .input-group-custom {
+    &.full-width {
+      grid-column: span 2;
+      
+      @media (max-width: 576px) {
+        grid-column: span 1;
+      }
+    }
+    
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: $primary-brown;
+      
+      .required {
+        color: $error;
+      }
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid $gray-200;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      transition: all 0.3s ease;
+      background: $white;
+      
+      &:focus {
+        border-color: $accent-gold;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba($accent-gold, 0.1);
+      }
+      
+      &.ng-invalid.ng-touched {
+        border-color: $error;
+      }
+    }
+    
+    .error-hint {
+      font-size: 0.7rem;
+      color: $error;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
+  
+  .btn-cancel, .btn-save {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    ion-icon {
+      font-size: 1.125rem;
+    }
+  }
+  
+  .btn-cancel {
+    background: $gray-100;
+    color: $gray-600;
+    
+    &:hover {
+      background: $gray-200;
+    }
+  }
+  
+  .btn-save {
+    background: linear-gradient(135deg, $accent-gold, $accent-gold-dark);
+    color: $white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($accent-gold, 0.3);
+    }
+  }
+}
+
+// Footer Verse
+.footer-verse {
+  margin-top: 40px;
+  padding: 20px;
+  background: rgba($accent-gold, 0.05);
+  border-radius: 16px;
+  border-right: 3px solid $accent-gold;
+  
+  .verse-content {
+    text-align: center;
+    position: relative;
+    
+    i {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 1.5rem;
+      color: rgba($accent-gold, 0.3);
+    }
+    
+    .verse-text-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: $primary-brown;
+      margin-bottom: 8px;
+    }
+    
+    .verse-text-french {
+      font-size: 0.8rem;
+      color: $gray-600;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+    
+    .verse-reference {
+      font-size: 0.7rem;
+      color: $accent-gold;
+    }
+  }
+}
+
+// Animations
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .profile-content .container {
+    padding: 100px 16px 40px;
+  }
+  
+  .profile-header {
+    .profile-name {
+      font-size: 1.5rem;
+    }
+    
+    .quran-verse {
+      .verse-text-arabic {
+        font-size: 0.85rem;
+      }
+    }
+  }
+  
+  .profile-card .card-body-custom {
+    padding: 20px;
+  }
+  
+  .info-grid {
+    gap: 12px;
+  }
+}

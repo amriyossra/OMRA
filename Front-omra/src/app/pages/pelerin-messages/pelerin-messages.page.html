@@ -1,0 +1,139 @@
+<ion-content class="messages-content">
+  <div class="islamic-pattern-bg"></div>
+  <div class="overlay-glow"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="header-content">
+        <button class="btn-back" routerLink="/home">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          <span>Retour</span>
+        </button>
+        <div class="title-section">
+          <div class="title-icon">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+          </div>
+          <h1>Mes messages</h1>
+          <p>Échangez avec votre agent OmraTravel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="messages-layout">
+      <!-- Liste des conversations -->
+      <div class="conversations-sidebar" [class.mobile-hidden]="selectedConversation && isMobile">
+        <div class="sidebar-header">
+          <h3>Conversations</h3>
+        </div>
+
+        <div class="conversations-list" *ngIf="!loadingConversations">
+          <div class="conversation-item" 
+               *ngFor="let conv of conversations" 
+               [class.active]="selectedConversation?.other_user_id === conv.other_user_id"
+               (click)="selectConversation(conv)">
+            <div class="conv-avatar">
+              <img [src]="getAvatarUrl(conv.user?.name)" alt="Avatar">
+            </div>
+            <div class="conv-info">
+              <div class="conv-header">
+                <h4>{{ conv.user?.name || 'Agent' }}</h4>
+                <span class="conv-time">{{ conv.last_message_date_formatted }}</span>
+              </div>
+              <p class="conv-preview">{{ (conv.last_message | slice:0:50) }}{{ (conv.last_message && conv.last_message.length > 50) ? '...' : '' }}</p>
+            </div>
+            <div class="conv-badge" *ngIf="conv.unread_count && conv.unread_count > 0">
+              <span class="unread-count">{{ conv.unread_count }}</span>
+            </div>
+          </div>
+
+          <div class="empty-conversations" *ngIf="conversations.length === 0">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <p>Aucune conversation</p>
+            <span>Envoyez un message pour commencer</span>
+          </div>
+        </div>
+
+        <div class="loading-conversations" *ngIf="loadingConversations">
+          <div class="spinner"></div>
+          <p>Chargement...</p>
+        </div>
+      </div>
+
+      <!-- Zone de chat -->
+      <div class="chat-area" [class.mobile-visible]="selectedConversation && isMobile">
+        <div *ngIf="selectedConversation; else noConversation">
+          <div class="chat-header">
+            <button class="btn-mobile-back" (click)="closeChat()" *ngIf="isMobile">
+              <ion-icon name="arrow-back-outline"></ion-icon>
+            </button>
+            <div class="chat-user-info">
+              <div class="chat-avatar">
+                <img [src]="getAvatarUrl(selectedConversation.user?.name)" alt="Avatar">
+              </div>
+              <div>
+                <h3>{{ selectedConversation.user?.name || 'Agent' }}</h3>
+                <p class="user-role">Agent OmraTravel</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages" #chatMessages>
+            <div class="messages-list">
+              <!-- PELERIN: Messages envoyés par le pèlerin = à droite, reçus de l'agent = à gauche -->
+              <div class="message-item" 
+                   *ngFor="let msg of currentMessages" 
+                   [class.sent]="msg.sender_id === currentUserId"
+                   [class.received]="msg.sender_id !== currentUserId">
+                <div class="message-bubble">
+                  <div class="message-header">
+                    <span class="message-sender">
+                      <ion-icon name="person-circle-outline" *ngIf="msg.sender_id === currentUserId"></ion-icon>
+                      <ion-icon name="business-outline" *ngIf="msg.sender_id !== currentUserId"></ion-icon>
+                      <span *ngIf="msg.sender_id === currentUserId">Moi</span>
+                      <span *ngIf="msg.sender_id !== currentUserId">Agent</span>
+                    </span>
+                    <span class="message-time">{{ formatMessageDate(msg.created_at) }}</span>
+                  </div>
+                  <p class="message-text">{{ msg.message }}</p>
+                  <div class="message-status" *ngIf="msg.sender_id === currentUserId">
+                    <ion-icon name="checkmark-done-outline" [class.read]="msg.is_read"></ion-icon>
+                    <span>{{ msg.is_read ? 'Lu' : 'Envoyé' }}</span>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="currentMessages.length === 0" class="no-messages">
+                <ion-icon name="chatbubble-outline"></ion-icon>
+                <p>Aucun message</p>
+                <span>Envoyez un message pour commencer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="input-wrapper">
+              <textarea 
+                [(ngModel)]="newMessage"
+                placeholder="Écrivez votre message..."
+                rows="1"
+                (keydown.enter)="sendMessage($event)"
+                (input)="autoResize($event)"></textarea>
+              <button class="btn-send" (click)="sendMessage()" [disabled]="!newMessage || !newMessage.trim()">
+                <ion-icon name="send-outline"></ion-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noConversation>
+          <div class="no-conversation-selected">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <h3>Aucune conversation sélectionnée</h3>
+            <p>Sélectionnez une conversation pour commencer</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</ion-content>

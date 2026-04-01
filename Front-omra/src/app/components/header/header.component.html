@@ -1,0 +1,152 @@
+<header class="header-section" [class.scrolled]="isScrolled">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <!-- Logo avec effet islamique -->
+      <a class="navbar-brand" routerLink="/home">
+        <div class="logo-wrapper">
+          <span class="logo-icon">
+            <i class="bi bi-star-fill"></i>
+          </span>
+          <span class="logo-text">
+            <span class="logo-primary">Omra</span>
+            <span class="logo-accent">Travel</span>
+          </span>
+        </div>
+        <div class="logo-underline"></div>
+      </a>
+
+      <!-- Bouton mobile amélioré -->
+      <button class="navbar-toggler" type="button" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+      </button>
+
+      <!-- Menu principal -->
+      <div class="navbar-collapse" [class.show]="isMobileMenuOpen" id="navbarMain">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeMobileMenu()">
+              <i class="bi bi-house-door"></i>
+              <span>Accueil</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">
+              <i class="bi bi-info-circle"></i>
+              <span>À propos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/omra-personnalise" routerLinkActive="active" (click)="closeMobileMenu()">
+              <i class="bi bi-calendar-heart"></i>
+              <span>Omra Personnalisée</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/blog" routerLinkActive="active" (click)="closeMobileMenu()">
+              <i class="bi bi-newspaper"></i>
+              <span>Blog</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">
+              <i class="bi bi-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Zone utilisateur -->
+        <div class="user-area">
+          <!-- Non connecté -->
+          <div class="auth-buttons" *ngIf="!isLoggedIn">
+            <a class="btn-login" routerLink="/login" (click)="closeMobileMenu()">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Connexion</span>
+            </a>
+            <a class="btn-register" routerLink="/register" (click)="closeMobileMenu()">
+              <i class="bi bi-person-plus"></i>
+              <span>Inscription</span>
+            </a>
+          </div>
+
+          <!-- Connecté - Dropdown -->
+          <div class="dropdown-container" *ngIf="isLoggedIn">
+            <button class="user-menu-btn" (click)="toggleDropdown($event)">
+              <div class="user-avatar">
+                <img [src]="userAvatar" alt="Avatar">
+                <span class="avatar-status"></span>
+              </div>
+              <span class="user-name">{{ userName }}</span>
+              <i class="bi" [class.bi-chevron-down]="!isDropdownOpen" [class.bi-chevron-up]="isDropdownOpen"></i>
+            </button>
+
+            <!-- Dropdown menu -->
+            <div class="dropdown-menu-custom" [class.show]="isDropdownOpen">
+              <div class="dropdown-header">
+                <div class="user-info">
+                  <div class="user-avatar-large">
+                    <img [src]="userAvatar" alt="Avatar">
+                  </div>
+                  <div class="user-details">
+                    <div class="user-name-large">{{ userName }}</div>
+                    <div class="user-email">{{ userEmail }}</div>
+                    <div class="user-role">
+                      <span class="role-badge" [class]="userRole">
+                        {{ userRole === 'admin' ? 'Administrateur' : userRole === 'agent' ? 'Agent Certifié' : 'Pèlerin' }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="dropdown-divider"></div>
+              
+              <a class="dropdown-item" (click)="openProfile()">
+                <i class="bi bi-person-circle"></i>
+                <span>Mon Profil</span>
+              </a>
+              
+              <!-- Lien Mes Réservations selon le rôle -->
+              <a class="dropdown-item" [routerLink]="getReservationsLink()" (click)="closeDropdownAndMenu()">
+                <i class="bi bi-calendar-check"></i>
+                <span>Mes Réservations</span>
+                <span class="reservation-badge" *ngIf="reservationsCount > 0">{{ reservationsCount }}</span>
+              </a>
+              
+              <a class="dropdown-item" routerLink="/favoris" (click)="closeDropdownAndMenu()">
+                <i class="bi bi-heart"></i>
+                <span>Mes Favoris</span>
+              </a>
+              
+              <!-- Messages pour tous les utilisateurs connectés -->
+              <a class="dropdown-item messages" (click)="openMessages()">
+                <i class="bi bi-chat-dots"></i>
+                <span>Messages</span>
+                <span class="message-badge" *ngIf="unreadMessagesCount > 0">{{ unreadMessagesCount }}</span>
+              </a>
+              
+              <!-- Notifications -->
+              <a class="dropdown-item notifications" (click)="openNotifications()">
+                <i class="bi bi-bell"></i>
+                <span>Notifications</span>
+                <span class="notification-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+              </a>
+              
+              <div class="dropdown-divider"></div>
+              
+              <a class="dropdown-item logout" (click)="logout()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Déconnexion</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Effet de bordure dorée -->
+  <div class="header-border"></div>
+</header>

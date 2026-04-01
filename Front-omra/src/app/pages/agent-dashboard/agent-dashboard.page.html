@@ -1,0 +1,955 @@
+<ion-content class="dashboard-content">
+  <ion-header>
+    <ion-toolbar class="main-header">
+      <div class="header-container">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <ion-icon name="cube"></ion-icon>
+          </div>
+          <div class="brand">
+            <h1>Omra<span>Travel</span></h1>
+          </div>
+        </div>
+        <div class="user-actions">
+          <button class="btn-create-pack" (click)="openCreatePack()">
+            <ion-icon name="add-circle"></ion-icon>
+            <span>Nouveau Pack</span>
+          </button>
+          <div class="notification-bell" (click)="viewNotifications()">
+            <ion-icon name="notifications-outline"></ion-icon>
+            <span class="notification-count" *ngIf="unreadNotificationsCount > 0">{{ unreadNotificationsCount }}</span>
+            <div class="action-tooltip">Notifications</div>
+          </div>
+          <div class="action-icon messages-icon" (click)="openMessages()">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <span class="action-badge" *ngIf="unreadMessagesCount > 0">{{ unreadMessagesCount }}</span>
+            <div class="action-tooltip">Messages</div>
+          </div>
+          <div class="profile-button" (click)="openProfileModal()">
+            <div class="avatar">
+              <img [src]="userAvatar" alt="Agent" onerror="this.src='https://ui-avatars.com/api/?name=Agent&background=0A5C36&color=fff&size=128'">
+              <span class="status online"></span>
+            </div>
+            <div class="user-info">
+              <span class="greeting">Bonjour,</span>
+              <div class="name">
+                {{ userName }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    <div class="welcome-header">
+      <div class="welcome-message">
+        <h1>Bonjour, <span>{{ userName }}</span> 👋</h1>
+        <p>Bienvenue sur votre tableau de bord agent</p>
+      </div>
+      <div class="current-date">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>{{ currentDate | date:'EEEE d MMMM yyyy' }}</span>
+        <ion-icon name="time-outline"></ion-icon>
+        <span>{{ currentDate | date:'HH:mm' }}</span>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Vue d'ensemble</h2>
+        <p class="section-subtitle">Vos indicateurs clés de performance</p>
+      </div>
+      <span class="date-range">{{ currentDate | date:'MMMM yyyy' }}</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background: linear-gradient(145deg, #2c3e50, #34495e);">
+          <ion-icon name="cube"></ion-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Total Packs</span>
+          <div class="kpi-value">{{ stats.totalPacks || 0 }}</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend" [class.positive]="stats.packsChange > 0" [class.negative]="stats.packsChange < 0">
+              <ion-icon [name]="stats.packsChange > 0 ? 'trending-up' : 'trending-down'"></ion-icon>
+              {{ stats.packsChange > 0 ? '+' : '' }}{{ stats.packsChange || 0 }}%
+            </span>
+            <span class="kpi-sub">{{ getActivePacks() }} actifs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card" (click)="openPilgrimsModal()" style="cursor: pointer;">
+        <div class="kpi-icon" style="background: linear-gradient(145deg, #27ae60, #2ecc71);">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Total Pèlerins</span>
+          <div class="kpi-value">{{ stats.totalPilgrims || 0 }}</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend positive">
+              <ion-icon name="trending-up"></ion-icon>
+              +{{ stats.pilgrimsChange || 0 }}%
+            </span>
+            <span class="kpi-sub">{{ unreadNotificationsCount }} non lues</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card" (click)="openPendingReservations()" style="cursor: pointer;">
+        <div class="kpi-icon" style="background: linear-gradient(145deg, #f39c12, #e67e22);">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">En attente</span>
+          <div class="kpi-value">{{ pendingReservations.length || 0 }}</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend" [class.positive]="stats.pendingChange > 0" [class.negative]="stats.pendingChange < 0">
+              <ion-icon [name]="stats.pendingChange > 0 ? 'trending-up' : 'trending-down'"></ion-icon>
+              {{ stats.pendingChange > 0 ? '+' : '' }}{{ stats.pendingChange || 0 }}%
+            </span>
+            <span class="kpi-sub">{{ getUrgentRequests() }} urgentes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card" (click)="openDemandesPersonnalisees()" style="cursor: pointer;">
+        <div class="kpi-icon" style="background: linear-gradient(145deg, #8e44ad, #9b59b6);">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Sur mesure</span>
+          <div class="kpi-value">{{ demandesPersonnalisees.length || 0 }}</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend">
+              <ion-icon name="time"></ion-icon>
+              En attente
+            </span>
+            <span class="kpi-sub">À traiter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon" style="background: linear-gradient(145deg, #e74c3c, #c0392b);">
+          <ion-icon name="cash"></ion-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Revenus mensuels</span>
+          <div class="kpi-value">{{ stats.monthlyRevenue || 0 | number:'1.0-0' }} TND</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend positive">
+              <ion-icon name="trending-up"></ion-icon>
+              +{{ stats.revenueChange || 0 }}%
+            </span>
+            <span class="kpi-sub">{{ getAveragePrice() | number:'1.0-0' }} TND/pack</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Mes Packs Omra</h2>
+        <p class="section-subtitle">Gérez vos offres de voyages spirituels</p>
+      </div>
+      <div class="section-actions">
+        <div class="search-box">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="text" placeholder="Rechercher un pack..." [(ngModel)]="searchQuery" (input)="onSearchChange()">
+        </div>
+        <button class="btn-create" (click)="openCreatePack()">
+          <ion-icon name="add"></ion-icon>
+          <span>Nouveau</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <div class="filter-chip" [class.active]="statusFilter === ''" (click)="statusFilter = ''; onStatusChange()">
+          Tous <span class="chip-count">{{ packs.length }}</span>
+        </div>
+        <div class="filter-chip" [class.active]="statusFilter === 'active'" (click)="statusFilter = 'active'; onStatusChange()">
+          Actifs <span class="chip-count">{{ getActivePacks() }}</span>
+        </div>
+        <div class="filter-chip" [class.active]="statusFilter === 'inactive'" (click)="statusFilter = 'inactive'; onStatusChange()">
+          Inactifs <span class="chip-count">{{ packs.length - getActivePacks() }}</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-chip" [class.active]="categoryFilter === ''" (click)="categoryFilter = ''; onCategoryChange()">Tous</div>
+        <div class="filter-chip" [class.active]="categoryFilter === 'eco'" (click)="categoryFilter = 'eco'; onCategoryChange()">Éco</div>
+        <div class="filter-chip" [class.active]="categoryFilter === 'confort'" (click)="categoryFilter = 'confort'; onCategoryChange()">Confort</div>
+        <div class="filter-chip" [class.active]="categoryFilter === 'premium'" (click)="categoryFilter = 'premium'; onCategoryChange()">Premium</div>
+        <div class="filter-chip" [class.active]="categoryFilter === 'ramadan'" (click)="categoryFilter = 'ramadan'; onCategoryChange()">Ramadan</div>
+      </div>
+      <div class="sort">
+        <label>Trier par :</label>
+        <select [(ngModel)]="sortBy" (change)="onSortChange()">
+          <option value="newest">Plus récents</option>
+          <option value="oldest">Plus anciens</option>
+          <option value="price-high">Prix élevé</option>
+          <option value="price-low">Prix bas</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="packs-grid" *ngIf="filteredPacks.length > 0">
+      <div class="pack-card" *ngFor="let pack of filteredPacks">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <ion-icon name="airplane"></ion-icon>
+          </div>
+          <div class="pack-status" [class.active]="pack.disponible" [class.inactive]="!pack.disponible">
+            {{ pack.disponible ? 'Actif' : 'Inactif' }}
+          </div>
+          <div class="pack-category" [ngClass]="'category-' + pack.category">
+            {{ pack.category | titlecase }}
+          </div>
+        </div>
+        <div class="pack-body">
+          <h3 class="pack-title">{{ pack.titre }}</h3>
+          <p class="pack-description">{{ (pack.description || '') | slice:0:80 }}...</p>
+          <div class="pack-features">
+            <span><ion-icon name="calendar-outline"></ion-icon> {{ pack.duree }} jours</span>
+            <span><ion-icon name="bed-outline"></ion-icon> {{ pack.hotel }}</span>
+            <span><ion-icon name="airplane-outline"></ion-icon> {{ pack.transport }}</span>
+          </div>
+          <div class="pack-price">
+            <span class="amount">{{ pack.prix | number }} TND</span>
+            <span class="period">/ personne</span>
+          </div>
+        </div>
+        <div class="pack-footer">
+          <div class="pack-stats">
+            <span><ion-icon name="people-outline"></ion-icon> {{ pack.reservations || 0 }} réservations</span>
+          </div>
+          <div class="pack-actions">
+            <button class="btn-icon" (click)="viewPack(pack)" title="Voir détails"><ion-icon name="eye-outline"></ion-icon></button>
+            <button class="btn-icon" (click)="editPack(pack)" title="Modifier"><ion-icon name="create-outline"></ion-icon></button>
+            <button class="btn-icon" (click)="deletePack(pack)" title="Supprimer"><ion-icon name="trash-outline"></ion-icon></button>
+          </div>
+        </div>
+        <div class="pack-date">
+          <ion-icon name="time-outline"></ion-icon> Créé le {{ formatDate(pack.created_at) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredPacks.length === 0">
+      <div class="empty-illustration">
+        <ion-icon name="cube-outline"></ion-icon>
+      </div>
+      <h3>Aucun pack créé</h3>
+      <p>Commencez par créer votre premier pack Omra.</p>
+      <button class="btn-create-empty" (click)="openCreatePack()">
+        <ion-icon name="add-circle"></ion-icon> Créer mon premier pack
+      </button>
+    </div>
+  </div>
+
+  <ion-card class="groups-section">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="people-circle-outline" class="title-icon"></ion-icon>
+        Mes Groupes
+      </ion-card-title>
+      <ion-card-subtitle>Gérez les groupes de pèlerins et suivez leur remplissage</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" color="primary" (click)="openCreateGroupeModal()" class="create-group-btn">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Créer un groupe
+      </ion-button>
+      <div class="groups-grid">
+        <ion-card *ngFor="let groupe of groupes" class="group-card" [ngClass]="{'full': groupe.statut === 'complet'}">
+          <ion-card-header>
+            <div class="card-header-top">
+              <ion-card-title>{{ groupe.nom_groupe }}</ion-card-title>
+              <ion-badge [color]="getStatusColor(groupe.statut)" class="status-badge">
+                {{ getStatutLabel(groupe.statut) }}
+              </ion-badge>
+            </div>
+            <ion-card-subtitle>
+              <ion-text color="medium">{{ groupe.pack?.titre || 'Pack non défini' }}</ion-text>
+            </ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="info-row">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>Départ : {{ formatDate(groupe.date_depart) || 'À définir' }}</span>
+            </div>
+            <div class="info-row">
+              <ion-icon name="people-circle-outline"></ion-icon>
+              <span>Pèlerins : {{ groupe.nb_pelerins_actuels || 0 }} / {{ groupe.nb_max_pelerins }}</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="(groupe.nb_pelerins_actuels / groupe.nb_max_pelerins) * 100"></div>
+            </div>
+          </ion-card-content>
+          <ion-row class="card-actions">
+            <ion-col>
+              <ion-button fill="clear" size="small" (click)="viewGroupeDetails(groupe)">
+                <ion-icon name="eye-outline" slot="start"></ion-icon>
+                Détails
+              </ion-button>
+            </ion-col>
+            <ion-col>
+              <ion-button fill="clear" size="small" color="warning" (click)="editGroupe(groupe)">
+                <ion-icon name="create-outline" slot="start"></ion-icon>
+                Modifier
+              </ion-button>
+            </ion-col>
+            <ion-col>
+              <ion-button fill="clear" size="small" color="danger" (click)="deleteGroupe(groupe)">
+                <ion-icon name="trash-outline" slot="start"></ion-icon>
+                Supprimer
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-card>
+        <div *ngIf="groupes.length === 0" class="empty-state">
+          <ion-icon name="folder-open-outline"></ion-icon>
+          <p>Aucun groupe pour le moment</p>
+          <ion-button fill="clear" (click)="openCreateGroupeModal()">Créer votre premier groupe</ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="custom-modal" *ngIf="showGroupModal">
+    <div class="custom-modal-overlay" (click)="showGroupModal = false"></div>
+    <div class="custom-modal-content group-modal" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h2 class="modal-title">{{ editingGroupe ? 'Modifier le groupe' : 'Créer un nouveau groupe' }}</h2>
+        <button class="close-btn" (click)="showGroupModal = false">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="custom-modal-body">
+        <form [formGroup]="groupForm" (ngSubmit)="saveGroupe()">
+          <div class="form-group">
+            <label>Nom du groupe <span class="required">*</span></label>
+            <input type="text" formControlName="nom_groupe" placeholder="Ex: Groupe A, Groupe VIP...">
+          </div>
+          <div class="form-group">
+            <label>Pack associé <span class="required">*</span></label>
+            <select formControlName="pack_id">
+              <option value="">-- Sélectionnez un pack --</option>
+              <option *ngFor="let pack of packs" [value]="pack.id">{{ pack.titre }} ({{ pack.prix }} TND)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date de départ</label>
+            <input type="date" formControlName="date_depart">
+          </div>
+          <div class="form-group">
+            <label>Nombre maximum de pèlerins</label>
+            <input type="number" formControlName="nb_max_pelerins" min="1" max="100">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" (click)="showGroupModal = false">Annuler</button>
+            <button type="submit" class="btn-submit" [disabled]="groupForm.invalid">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" *ngIf="showGroupeDetailsModal">
+    <div class="custom-modal-overlay" (click)="closeGroupeDetailsModal()"></div>
+    <div class="custom-modal-content groupe-details-modal" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div class="modal-header-content">
+          <div class="header-icon">
+            <ion-icon name="people-circle-outline"></ion-icon>
+          </div>
+          <div>
+            <h2 class="modal-title">Détails du groupe</h2>
+            <p class="modal-subtitle">{{ selectedGroupe?.nom_groupe }}</p>
+          </div>
+        </div>
+        <button class="close-btn" (click)="closeGroupeDetailsModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="info-cards-grid">
+          <div class="info-card">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <div>
+              <span class="label">Date de départ</span>
+              <strong>{{ formatDate(selectedGroupe?.date_depart) || 'À définir' }}</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <ion-icon name="cube-outline"></ion-icon>
+            <div>
+              <span class="label">Pack associé</span>
+              <strong>{{ selectedGroupe?.pack?.titre || 'Non défini' }}</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <ion-icon name="people-outline"></ion-icon>
+            <div>
+              <span class="label">Capacité</span>
+              <strong>{{ selectedGroupe?.nb_pelerins_actuels || 0 }} / {{ selectedGroupe?.nb_max_pelerins }}</strong>
+            </div>
+          </div>
+          <div class="info-card">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <div>
+              <span class="label">Statut</span>
+              <ion-badge [color]="getStatusColor(selectedGroupe?.statut)" class="status-badge">
+                {{ getStatutLabel(selectedGroupe?.statut) }}
+              </ion-badge>
+            </div>
+          </div>
+        </div>
+        <div class="progress-section" *ngIf="selectedGroupe?.nb_max_pelerins">
+          <div class="progress-header">
+            <span>Taux de remplissage</span>
+            <span class="percent">{{ ((selectedGroupe.nb_pelerins_actuels / selectedGroupe.nb_max_pelerins) * 100) | number:'1.0-0' }}%</span>
+          </div>
+          <div class="progress-bar-large">
+            <div class="progress-fill" [style.width.%]="(selectedGroupe.nb_pelerins_actuels / selectedGroupe.nb_max_pelerins) * 100"></div>
+          </div>
+        </div>
+        <div class="reservations-section" *ngIf="selectedGroupe?.reservations?.length">
+          <h3>
+            <ion-icon name="list-outline"></ion-icon>
+            Réservations du groupe ({{ selectedGroupe.reservations.length }})
+          </h3>
+          <div class="reservations-list">
+            <div class="reservation-item" *ngFor="let res of selectedGroupe.reservations">
+              <div class="res-avatar">
+                <span>{{ res.user?.prenom?.charAt(0) }}{{ res.user?.nom?.charAt(0) }}</span>
+              </div>
+              <div class="res-info">
+                <div class="res-name">{{ res.user?.prenom }} {{ res.user?.nom }}</div>
+                <div class="res-details">
+                  <span><ion-icon name="calendar-outline"></ion-icon> {{ formatDate(res.created_at) }}</span>
+                  <span><ion-icon name="pricetag-outline"></ion-icon> {{ res.prix_total }} TND</span>
+                </div>
+              </div>
+              <div class="res-status">
+                <ion-badge [color]="res.statut === 'confirmee' ? 'success' : 'warning'">
+                  {{ res.statut === 'confirmee' ? 'Confirmée' : 'En attente' }}
+                </ion-badge>
+                <span class="res-code">{{ res.code_reservation }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="empty-reservations" *ngIf="!selectedGroupe?.reservations?.length">
+          <ion-icon name="people-outline"></ion-icon>
+          <p>Aucune réservation dans ce groupe pour le moment.</p>
+        </div>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="btn-close-modal" (click)="closeGroupeDetailsModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal reservation-modal" *ngIf="showPendingReservationsModal">
+    <div class="custom-modal-overlay" (click)="closePendingReservationsModal()"></div>
+    <div class="custom-modal-content" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h2 class="modal-title">
+          <ion-icon name="document-text-outline"></ion-icon>
+          Traitement des demandes de réservation
+        </h2>
+        <button class="close-btn" (click)="closePendingReservationsModal()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="loading-state" *ngIf="loadingReservations">
+          <div class="spinner"></div>
+          <p>Chargement des demandes...</p>
+        </div>
+        <div class="pending-list" *ngIf="!loadingReservations && pendingReservations.length > 0">
+          <div class="pending-item" *ngFor="let reservation of pendingReservations">
+            <div class="pending-header">
+              <div class="client-avatar">
+                <span>{{ reservation.client_name?.charAt(0) || 'C' }}</span>
+              </div>
+              <div class="client-details">
+                <h3>{{ reservation.client_name }}</h3>
+                <div class="client-contact">
+                  <span><ion-icon name="mail-outline"></ion-icon> {{ reservation.client_email }}</span>
+                  <span *ngIf="reservation.telephone"><ion-icon name="call-outline"></ion-icon> {{ reservation.telephone }}</span>
+                </div>
+                <div class="client-meta">
+                  <span class="badge-date"><ion-icon name="calendar-outline"></ion-icon> Demande du {{ reservation.created_at | date:'dd/MM/yyyy' }}</span>
+                  <span class="badge-status warning">En attente</span>
+                </div>
+              </div>
+              <div class="pack-badge">Pack #{{ reservation.pack_id }}</div>
+            </div>
+            <div class="info-grid">
+              <div class="info-card">
+                <h4><ion-icon name="folder-open-outline"></ion-icon> Documents fournis</h4>
+                <div class="document-item">
+                  <div class="doc-info">
+                    <div class="doc-icon passport"><ion-icon name="id-card-outline"></ion-icon></div>
+                    <div>
+                      <div class="doc-name">Passeport</div>
+                      <div class="doc-details">N° {{ reservation.passeport_numero || 'AB123456' }}</div>
+                    </div>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="btn-view" (click)="openDocument(reservation.id, 'passeport')"><ion-icon name="eye-outline"></ion-icon> Voir</button>
+                    <span class="status-badge success">Reçu</span>
+                  </div>
+                </div>
+                <div class="document-item">
+                  <div class="doc-info">
+                    <div class="doc-icon photo"><ion-icon name="camera-outline"></ion-icon></div>
+                    <div>
+                      <div class="doc-name">Photo d'identité</div>
+                      <div class="doc-details">Format 4x6</div>
+                    </div>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="btn-view" (click)="openDocument(reservation.id, 'photo')"><ion-icon name="eye-outline"></ion-icon> Voir</button>
+                    <span class="status-badge success">Reçu</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-card">
+                <h4><ion-icon name="information-circle-outline"></ion-icon> Détails de la réservation</h4>
+                <div class="details-grid">
+                  <div><span class="detail-label">👥 Personnes</span><span class="detail-value">{{ reservation.nombre_personnes || 1 }}</span></div>
+                  <div><span class="detail-label">🛏️ Chambres</span><span class="detail-value">{{ reservation.nombre_chambres || 1 }}</span></div>
+                  <div><span class="detail-label">🏨 Type chambre</span><span class="detail-value">{{ reservation.type_chambre || 'Double' }}</span></div>
+                  <div><span class="detail-label">🍽️ Régime</span><span class="detail-value">{{ reservation.regime_alimentaire || 'Halal' }}</span></div>
+                </div>
+                <div class="options-tags" *ngIf="hasReservationOptions(reservation)">
+                  <span class="tag" *ngIf="reservation.assurance"><ion-icon name="shield-checkmark-outline"></ion-icon> Assurance</span>
+                  <span class="tag" *ngIf="reservation.visa"><ion-icon name="document-attach-outline"></ion-icon> Visa</span>
+                  <span class="tag" *ngIf="reservation.transport_local"><ion-icon name="bus-outline"></ion-icon> Transport</span>
+                  <span class="tag" *ngIf="reservation.guide_prive"><ion-icon name="people-outline"></ion-icon> Guide privé</span>
+                </div>
+                <div class="special-request" *ngIf="reservation.demandes_speciales">
+                  <ion-icon name="chatbubble-outline"></ion-icon> {{ reservation.demandes_speciales }}
+                </div>
+              </div>
+            </div>
+            <div class="payment-section">
+              <div class="payment-row">
+                <div class="payment-item"><span>💰 Total</span><strong>{{ reservation.prix_total || 0 }} TND</strong></div>
+                <div class="payment-item"><span>💳 Paiement</span><strong>Stripe (carte bancaire)</strong></div>
+              </div>
+            </div>
+            <div class="notes-section">
+              <h5><ion-icon name="clipboard-outline"></ion-icon> Notes de traitement</h5>
+              <textarea #noteInput rows="2" [value]="reservation.notes || ''" placeholder="Ajoutez une note..."></textarea>
+              <button class="btn-save-note" (click)="saveNote(reservation.id, noteInput.value)"><ion-icon name="save-outline"></ion-icon> Enregistrer</button>
+            </div>
+            <div class="action-bar">
+              <button class="btn-documents" (click)="requestDocuments(reservation)">
+                <ion-icon name="document-attach-outline"></ion-icon> Documents manquants
+              </button>
+
+              <div class="action-group">
+                <button class="btn-contact" (click)="contactClient(reservation)"><ion-icon name="chatbubble-outline"></ion-icon> Contacter</button>
+                <button class="btn-refuse" (click)="refuseReservation(reservation)"><ion-icon name="close-circle-outline"></ion-icon> Refuser</button>
+                <button class="btn-validate" (click)="acceptReservation(reservation)"><ion-icon name="checkmark-circle-outline"></ion-icon> Valider</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="empty-state" *ngIf="!loadingReservations && pendingReservations.length === 0">
+          <div class="empty-illustration">
+            <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+          </div>
+          <h3>Aucune demande en attente</h3>
+          <p>Toutes les demandes de réservation ont été traitées.</p>
+        </div>
+      </div>
+      <div class="custom-modal-footer" *ngIf="pendingReservations.length > 0">
+        <div class="footer-left">
+          <span class="counter">{{ pendingReservations.length }}</span>
+          <span>demande(s) en attente</span>
+        </div>
+        <div class="footer-right">
+          <button class="btn-refresh" (click)="refreshPendingReservations()"><ion-icon name="refresh-outline"></ion-icon> Actualiser</button>
+          <button class="btn-close" (click)="closePendingReservationsModal()">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" *ngIf="showDemandesPersonnaliseesModal">
+    <div class="custom-modal-overlay" (click)="closeDemandesPersonnaliseesModal()"></div>
+    <div class="custom-modal-content" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header" style="background: linear-gradient(135deg, #7e22ce, #a855f7);">
+        <h2 class="modal-title">
+          <ion-icon name="people-outline"></ion-icon>
+          Traitement des demandes personnalisées
+        </h2>
+        <button class="close-btn" (click)="closeDemandesPersonnaliseesModal()"><ion-icon name="close"></ion-icon></button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="loading-state" *ngIf="loadingDemandes">
+          <div class="spinner"></div>
+          <p>Chargement des demandes...</p>
+        </div>
+        <div class="pending-list" *ngIf="!loadingDemandes && demandesPersonnalisees.length > 0">
+          <div class="pending-item" *ngFor="let demande of demandesPersonnalisees">
+            <div class="pending-header">
+              <div class="client-info">
+                <div class="client-avatar" style="background: linear-gradient(135deg, #7e22ce, #a855f7);">
+                  {{ (demande.prenom?.charAt(0) || demande.nom?.charAt(0) || 'C') }}
+                </div>
+                <div>
+                  <h3>{{ demande.prenom }} {{ demande.nom }}</h3>
+                  <div class="client-contact">
+                    <span><ion-icon name="mail-outline"></ion-icon> {{ demande.email || 'Email non renseigné' }}</span>
+                    <span *ngIf="demande.telephone"><ion-icon name="call-outline"></ion-icon> {{ demande.telephone }}</span>
+                  </div>
+                  <div class="client-meta">
+                    <span class="badge-date"><ion-icon name="calendar-outline"></ion-icon> Demande du {{ demande.created_at | date:'dd/MM/yyyy' }}</span>
+                    <span class="badge-status" [ngClass]="demande.statut">{{ getStatutLabel(demande.statut) }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pack-badge" style="background: #7e22ce;">
+                {{ demande.pack_titre || 'Demande sur mesure' }} - {{ demande.prix_total || demande.pack_prix || 0 }} TND
+              </div>
+            </div>
+            <div class="info-grid">
+              <div class="info-card">
+                <h4><ion-icon name="folder-open-outline"></ion-icon> Documents fournis</h4>
+                <div class="document-item">
+                  <div class="doc-info">
+                    <div class="doc-icon passport"><ion-icon name="id-card-outline"></ion-icon></div>
+                    <div>
+                      <div class="doc-name">Passeport</div>
+                      <div class="doc-details">Document d'identité</div>
+                    </div>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="btn-view" (click)="openDemandeDocument(demande.id, 'passeport')"><ion-icon name="eye-outline"></ion-icon> Voir</button>
+                    <span class="status-badge success">Reçu</span>
+                  </div>
+                </div>
+                <div class="document-item">
+                  <div class="doc-info">
+                    <div class="doc-icon photo"><ion-icon name="camera-outline"></ion-icon></div>
+                    <div>
+                      <div class="doc-name">Photo d'identité</div>
+                      <div class="doc-details">Format 4x6</div>
+                    </div>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="btn-view" (click)="openDemandeDocument(demande.id, 'photo')"><ion-icon name="eye-outline"></ion-icon> Voir</button>
+                    <span class="status-badge success">Reçu</span>
+                  </div>
+                </div>
+                <div class="document-item" *ngFor="let doc of getDemandeAdditionalDocuments(demande)">
+                  <div class="doc-info">
+                    <div class="doc-icon" [ngClass]="doc.type"><ion-icon [name]="doc.icon"></ion-icon></div>
+                    <div>
+                      <div class="doc-name">{{ doc.nom }}</div>
+                      <div class="doc-details">{{ doc.description }}</div>
+                    </div>
+                  </div>
+                  <div class="doc-actions">
+                    <button class="btn-view" (click)="openDemandeDocument(demande.id, doc.type)"><ion-icon name="eye-outline"></ion-icon> Voir</button>
+                    <span class="status-badge" [class.success]="doc.statut === 'Reçu'" [class.warning]="doc.statut !== 'Reçu'">{{ doc.statut }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-card">
+                <h4><ion-icon name="information-circle-outline"></ion-icon> Détails de la demande</h4>
+                <div class="details-grid">
+                  <div><span class="detail-label">👥 Personnes</span><span class="detail-value">{{ demande.nombre_personnes || 1 }}</span></div>
+                  <div><span class="detail-label">🛏️ Type chambre</span><span class="detail-value">{{ demande.type_chambre || 'Double' }}</span></div>
+                  <div><span class="detail-label">⏱️ Durée</span><span class="detail-value">{{ demande.pack_duree || 'Non spécifiée' }} jours</span></div>
+                  <div><span class="detail-label">📍 Ville départ</span><span class="detail-value">{{ demande.ville_depart || 'Non spécifiée' }}</span></div>
+                </div>
+                <div class="dates" *ngIf="demande.date_depart">
+                  <div class="date-item"><ion-icon name="calendar-outline"></ion-icon> Départ souhaité : {{ demande.date_depart | date:'dd/MM/yyyy' }}</div>
+                </div>
+                <div class="options-tags" *ngIf="hasDemandeOptions(demande)">
+                  <span class="tag" *ngIf="demande.assurance"><ion-icon name="shield-checkmark-outline"></ion-icon> Assurance</span>
+                  <span class="tag" *ngIf="demande.visa"><ion-icon name="document-attach-outline"></ion-icon> Visa</span>
+                  <span class="tag" *ngIf="demande.transport_local"><ion-icon name="bus-outline"></ion-icon> Transport</span>
+                  <span class="tag" *ngIf="demande.guide_prive"><ion-icon name="people-outline"></ion-icon> Guide privé</span>
+                  <span class="tag" *ngIf="demande.repas_inclus"><ion-icon name="restaurant-outline"></ion-icon> Repas</span>
+                  <span class="tag" *ngIf="demande.zamzam"><ion-icon name="water-outline"></ion-icon> Zamzam</span>
+                </div>
+                <div class="special-request" *ngIf="demande.demandes_speciales">
+                  <ion-icon name="chatbubble-outline"></ion-icon>
+                  <div><strong>Demande spéciale :</strong> {{ demande.demandes_speciales }}</div>
+                </div>
+                <div class="special-request" *ngIf="demande.notes_pelerin">
+                  <ion-icon name="document-text-outline"></ion-icon>
+                  <div><strong>Notes du pèlerin :</strong> {{ demande.notes_pelerin }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="info-card" *ngIf="demande.hotel_makkah || demande.hotel_medina">
+              <h4><ion-icon name="bed-outline"></ion-icon> Hébergement souhaité</h4>
+              <div class="hotel-details">
+                <div *ngIf="demande.hotel_makkah"><strong>La Mecque:</strong> {{ getHotelLabel(demande.hotel_makkah) }}</div>
+                <div *ngIf="demande.hotel_medina"><strong>Médine:</strong> {{ getHotelLabel(demande.hotel_medina) }}</div>
+              </div>
+            </div>
+            <div class="payment-section" *ngIf="demande.prix_total">
+              <div class="payment-row">
+                <div class="payment-item"><span>💰 Total</span><strong>{{ demande.prix_total || 0 }} TND</strong></div>
+
+                <div class="payment-item"><span>💵 Paiement</span><strong>{{ demande.mode_paiement || 'Non spécifié' }}</strong></div>
+              </div>
+            </div>
+            <div class="notes-card">
+              <div class="notes-header">
+                <ion-icon name="clipboard-outline"></ion-icon>
+                <h4>Notes de traitement (agent)</h4>
+              </div>
+              <textarea #noteDemandeInput rows="2" [value]="demande.notes_pelerin || ''" placeholder="📝 Ajoutez une note..."></textarea>
+              <div class="notes-actions">
+                <button class="btn-save-note" (click)="saveDemandeNote(demande.id, noteDemandeInput.value)"><ion-icon name="save-outline"></ion-icon> Enregistrer</button>
+              </div>
+            </div>
+            <div class="actions-bar">
+              <button class="btn-documents" (click)="requestDocumentsForDemande(demande)">
+                <ion-icon name="document-attach-outline"></ion-icon> Documents manquants
+              </button>
+              <div class="action-group">
+                <button class="btn-contact" (click)="contactClientDemande(demande)"><ion-icon name="chatbubble-outline"></ion-icon> Contacter</button>
+                <button class="btn-refuse" (click)="refuserDemande(demande)"><ion-icon name="close-circle-outline"></ion-icon> Refuser</button>
+                <button class="btn-validate" (click)="accepterDemande(demande)"><ion-icon name="checkmark-circle-outline"></ion-icon> Accepter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="empty-state" *ngIf="!loadingDemandes && demandesPersonnalisees.length === 0">
+          <div class="empty-illustration">
+            <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+          </div>
+          <h3>Aucune demande personnalisée</h3>
+          <p>Les demandes sur mesure apparaîtront ici lorsqu'elles seront créées par les pèlerins.</p>
+          <button class="btn-refresh-empty" (click)="refreshDemandesSurMesure()">
+            <ion-icon name="refresh-outline"></ion-icon> Actualiser
+          </button>
+        </div>
+      </div>
+      <div class="custom-modal-footer" *ngIf="demandesPersonnalisees.length > 0">
+        <div class="footer-left">
+          <span class="counter">{{ demandesPersonnalisees.length }}</span>
+          <span>demande(s) à traiter</span>
+        </div>
+        <div class="footer-right">
+          <button class="btn-refresh" (click)="refreshDemandesSurMesure()"><ion-icon name="refresh-outline"></ion-icon> Actualiser</button>
+          <button class="btn-close" (click)="closeDemandesPersonnaliseesModal()">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" *ngIf="showPilgrimsModal">
+    <div class="custom-modal-overlay" (click)="closePilgrimsModal()"></div>
+    <div class="custom-modal-content pilgrims-modal" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h2 class="modal-title">
+          <ion-icon name="people-outline"></ion-icon>
+          Pèlerins et leurs réservations
+        </h2>
+        <button class="close-btn" (click)="closePilgrimsModal()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="pilgrims-list" *ngIf="pilgrimsList.length > 0; else noPilgrimsModal">
+          <div class="pilgrim-card" *ngFor="let pilgrim of pilgrimsList">
+            <div class="pilgrim-header">
+              <div class="pilgrim-avatar">{{ pilgrim.prenom?.charAt(0) }}{{ pilgrim.nom?.charAt(0) }}</div>
+              <div class="pilgrim-info">
+                <h3>{{ pilgrim.prenom }} {{ pilgrim.nom }}</h3>
+                <div class="pilgrim-contact">
+                  <span><ion-icon name="mail-outline"></ion-icon> {{ pilgrim.email }}</span>
+                  <span><ion-icon name="call-outline"></ion-icon> {{ pilgrim.telephone || 'Non renseigné' }}</span>
+                </div>
+              </div>
+              <div class="pilgrim-badge">
+                <span class="badge">{{ pilgrim.reservations_count }} réservation(s)</span>
+                <ion-badge *ngIf="pilgrim.unread_notifications_count > 0" color="danger" class="notification-badge">
+                  {{ pilgrim.unread_notifications_count }}
+                </ion-badge>
+                <ion-button fill="clear" size="small" (click)="sendNotificationToPilgrim(pilgrim, $event)">
+                  <ion-icon name="send-outline"></ion-icon>
+                </ion-button>
+                <ion-button fill="clear" size="small" (click)="viewPilgrimNotifications(pilgrim, $event)">
+                  <ion-icon name="chatbubble-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+            <div class="pilgrim-reservations" *ngIf="pilgrim.reservations && pilgrim.reservations.length > 0">
+              <div class="reservation-item" *ngFor="let res of pilgrim.reservations">
+                <div class="reservation-info">
+                  <span class="pack-title">{{ res.pack_titre }}</span>
+                  <span class="res-code">{{ res.code || 'N/A' }}</span>
+                </div>
+                <div class="reservation-meta">
+                  <span class="statut" [ngClass]="'statut-' + res.statut">{{ res.statut | titlecase }}</span>
+                  <span class="price">{{ res.prix_total | number }} TND</span>
+                </div>
+              </div>
+            </div>
+            <div class="no-reservations" *ngIf="!pilgrim.reservations || pilgrim.reservations.length === 0">
+              Aucune réservation
+            </div>
+          </div>
+        </div>
+        <ng-template #noPilgrimsModal>
+          <div class="empty-state-mini">
+            <ion-icon name="people-outline"></ion-icon>
+            <p>Aucun pèlerin n'a encore réservé vos packs.</p>
+          </div>
+        </ng-template>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="btn-close-modal" (click)="closePilgrimsModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" *ngIf="showPackModal">
+    <div class="custom-modal-overlay" (click)="closeModal()"></div>
+    <div class="custom-modal-content pack-modal-large" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <div class="modal-header-content">
+          <div class="header-icon">
+            <ion-icon name="airplane"></ion-icon>
+          </div>
+          <div>
+            <h5 class="modal-title">{{ editingPack ? 'Modifier le Pack' : 'Créer un Nouveau Pack' }}</h5>
+            <p class="modal-subtitle">{{ editingPack ? 'Modifiez les informations de votre pack Omra' : 'Remplissez les informations pour créer votre pack Omra' }}</p>
+          </div>
+        </div>
+        <button class="close-btn" (click)="closeModal()"><ion-icon name="close"></ion-icon></button>
+      </div>
+      <div class="custom-modal-body">
+        <form [formGroup]="packForm" (ngSubmit)="savePack()" class="pack-form-luxury">
+          <!-- SECTION 1: INFORMATIONS DE BASE -->
+          <div class="form-section-luxury">
+            <div class="section-title-luxury">
+              <div class="title-icon"><ion-icon name="information-circle-outline"></ion-icon></div>
+              <div><h3>Informations de base</h3><p>Les informations principales de votre pack Omra</p></div>
+            </div>
+            <div class="form-grid-luxury">
+              <div class="form-group-luxury full-width">
+                <label><ion-icon name="pricetag-outline"></ion-icon> Titre du Pack <span class="required">*</span></label>
+                <input type="text" formControlName="titre" placeholder="Ex: Omra Premium 2026, Omra Confort Plus...">
+                <div class="error" *ngIf="packForm.get('titre')?.invalid && packForm.get('titre')?.touched">
+                  <span *ngIf="packForm.get('titre')?.errors?.['required']">Le titre est requis</span>
+                  <span *ngIf="packForm.get('titre')?.errors?.['minlength']">Minimum 3 caractères</span>
+                </div>
+              </div>
+              <div class="form-group-luxury">
+                <label><ion-icon name="cash-outline"></ion-icon> Prix (TND) <span class="required">*</span></label>
+                <div class="input-with-icon"><input type="number" formControlName="prix" min="100" placeholder="2999"><span class="input-suffix">TND/personne</span></div>
+              </div>
+              <div class="form-group-luxury">
+                <label><ion-icon name="calendar-outline"></ion-icon> Durée (jours) <span class="required">*</span></label>
+                <div class="input-with-icon"><input type="number" formControlName="duree" min="1" placeholder="10"><span class="input-suffix">jours</span></div>
+              </div>
+              <div class="form-group-luxury">
+                <label><ion-icon name="apps-outline"></ion-icon> Catégorie <span class="required">*</span></label>
+                <div class="category-selector">
+                  <div class="category-option" [class.selected]="packForm.get('category')?.value === 'eco'" (click)="packForm.get('category')?.setValue('eco')"><ion-icon name="leaf-outline"></ion-icon><span>Éco</span></div>
+                  <div class="category-option" [class.selected]="packForm.get('category')?.value === 'confort'" (click)="packForm.get('category')?.setValue('confort')"><ion-icon name="star-outline"></ion-icon><span>Confort</span></div>
+                  <div class="category-option" [class.selected]="packForm.get('category')?.value === 'premium'" (click)="packForm.get('category')?.setValue('premium')"><ion-icon name="diamond-outline"></ion-icon><span>Premium</span></div>
+                  <div class="category-option" [class.selected]="packForm.get('category')?.value === 'ramadan'" (click)="packForm.get('category')?.setValue('ramadan')"><ion-icon name="moon-outline"></ion-icon><span>Ramadan</span></div>
+                </div>
+              </div>
+              <div class="form-group-luxury full-width">
+                <label><ion-icon name="document-text-outline"></ion-icon> Description <span class="required">*</span></label>
+                <textarea formControlName="description" rows="4" placeholder="Décrivez votre pack Omra en détail..."></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- SECTION 2: HÉBERGEMENT -->
+          <div class="form-section-luxury">
+            <div class="section-title-luxury"><div class="title-icon"><ion-icon name="bed-outline"></ion-icon></div><div><h3>Hébergement</h3><p>Informations sur l'hébergement</p></div></div>
+            <div class="form-grid-luxury">
+              <div class="form-group-luxury"><label>Hôtel à La Mecque <span class="required">*</span></label><select formControlName="hotelMakkah"><option value="standard">⭐ Standard (500m-1km du Haram)</option><option value="confort">⭐⭐ Confort (300-500m du Haram)</option><option value="premium">⭐⭐⭐ Premium (moins de 300m du Haram)</option><option value="luxe">⭐⭐⭐⭐ Luxe (moins de 100m du Haram)</option></select></div>
+              <div class="form-group-luxury"><label>Hôtel à Médine <span class="required">*</span></label><select formControlName="hotelMedina"><option value="standard">⭐ Standard (500m-1km de la Mosquée)</option><option value="confort">⭐⭐ Confort (300-500m de la Mosquée)</option><option value="premium">⭐⭐⭐ Premium (moins de 300m de la Mosquée)</option><option value="luxe">⭐⭐⭐⭐ Luxe (moins de 100m de la Mosquée)</option></select></div>
+              <div class="form-group-luxury"><label>Type de chambre <span class="required">*</span></label><select formControlName="typeChambre"><option value="simple">Chambre simple (1 personne)</option><option value="double">Chambre double (2 personnes)</option><option value="triple">Chambre triple (3 personnes)</option><option value="quadruple">Chambre quadruple (4 personnes)</option><option value="suite">Suite familiale (4-6 personnes)</option></select></div>
+            </div>
+          </div>
+          <!-- SECTION 3: SERVICES INCLUS -->
+          <div class="form-section-luxury">
+            <div class="section-title-luxury"><div class="title-icon"><ion-icon name="star-outline"></ion-icon></div><div><h3>Services inclus</h3><p>Sélectionnez les services inclus dans ce pack</p></div></div>
+            <div class="services-grid-luxury">
+              <div class="service-card-luxury selected"><div class="service-icon"><ion-icon name="document-text-outline"></ion-icon></div><div class="service-info"><h4>Visa Omra</h4><p>Prise en charge complète</p></div></div>
+              <div class="service-card-luxury" [class.selected]="packForm.get('assurance')?.value" (click)="toggleService('assurance')"><div class="service-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div><div class="service-info"><h4>Assurance voyage</h4><p>Couverture médicale</p></div><div class="service-price">+250 TND</div></div>
+              <div class="service-card-luxury" [class.selected]="packForm.get('transport_local')?.value" (click)="toggleService('transport_local')"><div class="service-icon"><ion-icon name="bus-outline"></ion-icon></div><div class="service-info"><h4>Transport local</h4><p>Navettes hôtel/lieux saints</p></div><div class="service-price">+300 TND</div></div>
+              <div class="service-card-luxury" [class.selected]="packForm.get('guide_prive')?.value" (click)="toggleService('guide_prive')"><div class="service-icon"><ion-icon name="person-outline"></ion-icon></div><div class="service-info"><h4>Guide privé</h4><p>Accompagnement personnalisé</p></div><div class="service-price">+500 TND</div></div>
+              <div class="service-card-luxury" [class.selected]="packForm.get('repas_inclus')?.value" (click)="toggleService('repas_inclus')"><div class="service-icon"><ion-icon name="restaurant-outline"></ion-icon></div><div class="service-info"><h4>Repas inclus</h4><p>Petit-déjeuner et dîner</p></div><div class="service-price">+400 TND</div></div>
+              <div class="service-card-luxury" [class.selected]="packForm.get('zamzam')?.value" (click)="toggleService('zamzam')"><div class="service-icon"><ion-icon name="water-outline"></ion-icon></div><div class="service-info"><h4>Eau Zamzam</h4><p>5 litres par personne</p></div><div class="service-price">+100 TND</div></div>
+            </div>
+          </div>
+          <!-- SECTION 4: DISPONIBILITÉ -->
+          <div class="form-section-luxury">
+            <div class="availability-toggle">
+              <label class="toggle-switch-luxury">
+                <input type="checkbox" formControlName="disponible">
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Pack disponible pour réservation</span>
+              </label>
+            </div>
+          </div>
+          <div class="modal-actions-luxury">
+            <button type="button" class="btn-cancel-luxury" (click)="closeModal()"><ion-icon name="close-outline"></ion-icon> Annuler</button>
+            <button type="submit" class="btn-submit-luxury" [disabled]="packForm.invalid"><ion-icon name="save-outline"></ion-icon> {{ editingPack ? 'Mettre à jour' : 'Créer' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal" *ngIf="showProfileModal">
+    <div class="custom-modal-overlay" (click)="closeProfileModal()"></div>
+    <div class="custom-modal-content profile-modal" (click)="$event.stopPropagation()">
+      <div class="custom-modal-header">
+        <h2 class="modal-title"><ion-icon name="person-circle-outline"></ion-icon> Mon Profil</h2>
+        <button class="close-btn" (click)="closeProfileModal()"><ion-icon name="close"></ion-icon></button>
+      </div>
+      <div class="custom-modal-body">
+        <div class="profile-header">
+          <div class="profile-avatar"><img [src]="userAvatar" alt="Avatar"><span class="status online"></span></div>
+          <div class="profile-name"><h3>{{ userPrenom }} {{ userNom }}</h3><p class="profile-email">{{ userEmail }}</p><div class="profile-badge"><ion-icon name="shield-checkmark-outline"></ion-icon><span>Agent Certifié</span></div></div>
+        </div>
+        <div class="profile-section"><h4>Informations</h4><div class="profile-grid">
+          <div class="grid-item"><ion-icon name="call-outline"></ion-icon><div><span class="label">Téléphone</span><span class="value">{{ userTelephone || 'Non renseigné' }}</span></div></div>
+          <div class="grid-item"><ion-icon name="cube-outline"></ion-icon><div><span class="label">Packs créés</span><span class="value">{{ packs.length }}</span></div></div>
+          <div class="grid-item"><ion-icon name="people-outline"></ion-icon><div><span class="label">Clients traités</span><span class="value">{{ stats.totalPilgrims }}</span></div></div>
+        </div></div>
+        <div class="profile-actions"><button class="btn-logout-modal" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Déconnexion</button></div>
+      </div>
+    </div>
+  </div>
+
+  <ion-footer>
+    <div class="luxury-footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section agent-section"><div class="footer-logo"><ion-icon name="cube"></ion-icon><span>OmraTravel</span></div></div>
+          <div class="footer-section"><h4>Navigation</h4><div class="nav-links"><a (click)="openCreatePack()">Créer un pack</a><a (click)="openPendingReservations()">Demandes en attente</a><a (click)="openDemandesPersonnalisees()">Demandes sur mesure</a></div></div>
+          <div class="footer-section"><h4>Support</h4><div class="support-links"><a (click)="openHelp()">Centre d'aide</a><a (click)="openContact()">Nous contacter</a></div></div>
+        </div>
+        <div class="footer-bottom"><div class="copyright"><ion-icon name="cube"></ion-icon><span>© 2026 OmraTravel. Tous droits réservés</span></div><button class="btn-logout" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon> Déconnexion</button></div>
+      </div>
+    </div>
+  </ion-footer>
+</ion-content>

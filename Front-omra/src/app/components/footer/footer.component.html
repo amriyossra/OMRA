@@ -1,0 +1,180 @@
+<footer class="footer-section">
+  <div class="footer-pattern"></div>
+  <div class="footer-overlay"></div>
+  
+  <div class="container">
+    <div class="footer-content">
+      <div class="row g-4">
+        <!-- À Propos -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <div class="widget-header">
+              <div class="widget-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <h5>À Propos</h5>
+            </div>
+            <ul class="widget-links">
+              <li>
+                <a routerLink="/about">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Notre agence</span>
+                </a>
+              </li>
+              <li>
+                <a (click)="scrollToPacks()">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Nos packs</span>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/pelerin-dashboard">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Réservations</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <div class="widget-header">
+              <div class="widget-icon">
+                <i class="bi bi-star"></i>
+              </div>
+              <h5>Services</h5>
+            </div>
+            <ul class="widget-links">
+              <li>
+                <a routerLink="/omra-personnalise">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Omra Personnalisée</span>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/blog">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Conseils spirituels</span>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/guide">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Guide du pèlerin</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <div class="widget-header">
+              <div class="widget-icon">
+                <i class="bi bi-headset"></i>
+              </div>
+              <h5>Support</h5>
+            </div>
+            <ul class="widget-links">
+              <li>
+                 <a [routerLink]="['/about']" fragment="faq">
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+      <span>FAQ</span>
+    </a>
+              </li>
+              <li>
+                <a routerLink="/contact">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Contactez-nous</span>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/contact">
+                  <i class="bi bi-chevron-right"></i>
+                  <span>Assistance 24/7</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contact & Suivez-nous -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <div class="widget-header">
+              <div class="widget-icon">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <h5>Contact</h5>
+            </div>
+            
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="bi bi-geo-alt"></i>
+                <span>Tunis, Tunisie</span>
+              </div>
+              <div class="contact-item">
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:contact@omratravel.com">contact@omratravel.com</a>
+              </div>
+              <div class="contact-item">
+                <i class="bi bi-telephone"></i>
+                <a href="tel:+21612345678">+216 XX XXX XXX</a>
+              </div>
+            </div>
+            
+            <div class="social-links">
+              <h6>Suivez-nous</h6>
+              <div class="social-icons">
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-icon instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="social-icon youtube">
+                  <i class="bi bi-youtube"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-icon twitter">
+                  <i class="bi bi-twitter-x"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verset du Coran -->
+      <div class="footer-verse">
+        <div class="verse-content">
+          <i class="bi bi-quote"></i>
+          <div class="verse-text-arabic">﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ﴾</div>
+          <div class="verse-text-french">"Et quiconque craint Allah, Il lui accorde une issue favorable"</div>
+          <div class="verse-reference">Sourate At-Talaq, verset 2</div>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <div class="copyright">
+          <i class="bi bi-c-circle"></i>
+          <span>{{ currentYear }} Omra Travel - Tous droits réservés</span>
+        </div>
+        
+        <div class="footer-links">
+          <a routerLink="/mentions-legales">Mentions légales</a>
+          <span class="separator">|</span>
+          <a routerLink="/politique-confidentialite">Politique de confidentialité</a>
+          <span class="separator">|</span>
+          <a routerLink="/cgv">CGV</a>
+        </div>
+        
+       
+      </div>
+    </div>
+  </div>
+</footer>

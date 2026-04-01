@@ -1,0 +1,67 @@
+<!-- src/app/components/chatbot/chatbot.component.html -->
+
+<!-- Bouton flottant -->
+<button *ngIf="!isOpen" 
+        (click)="toggleChat()"
+        class="chat-button">
+  <ion-icon name="chatbubbles"></ion-icon>
+</button>
+
+<!-- Fenêtre de chat -->
+<div *ngIf="isOpen" class="chat-window">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-content">
+      <ion-icon name="logo-ionic"></ion-icon>
+      <span>Assistant Omra</span>
+      <span class="status-dot"></span>
+    </div>
+    <button (click)="toggleChat()" class="close-button">
+      <ion-icon name="close"></ion-icon>
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div #scrollContainer class="messages-container">
+    <div *ngFor="let msg of messages; let last = last" 
+         class="message-wrapper"
+         [class.user-message]="msg.role === 'user'"
+         [class.assistant-message]="msg.role === 'assistant'">
+      
+      <div class="avatar" *ngIf="msg.role === 'assistant'">
+        <ion-icon name="robot"></ion-icon>
+      </div>
+      
+      <div class="message-bubble">
+        {{ msg.content }}
+      </div>
+      
+      <div class="avatar" *ngIf="msg.role === 'user'">
+        <ion-icon name="person"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div *ngIf="loading" class="loading-indicator">
+      <div class="avatar">
+        <ion-icon name="robot"></ion-icon>
+      </div>
+      <div class="loading-bubble">
+        <ion-spinner name="dots"></ion-spinner>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-container">
+    <ion-input [(ngModel)]="inputMessage"
+               placeholder="Posez votre question..."
+               (keyup.enter)="sendMessage()">
+    </ion-input>
+    <ion-button (click)="sendMessage()" 
+                [disabled]="loading || !inputMessage.trim()"
+                shape="round">
+      <ion-icon name="send" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+</div>

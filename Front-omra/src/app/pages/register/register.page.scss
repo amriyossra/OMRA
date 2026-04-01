@@ -1,0 +1,804 @@
+// register.page.scss
+
+:host {
+  --primary-dark: #0A2F44;
+  --primary-gold: #D4AF37;
+  --primary-light: #F5F5F5;
+  
+  --pelerin-primary: #3b82f6;
+  --pelerin-dark: #1d4ed8;
+  --pelerin-light: #93c5fd;
+  --pelerin-glow: rgba(59, 130, 246, 0.3);
+  
+  --agent-primary: #10b981;
+  --agent-dark: #047857;
+  --agent-light: #a7f3d0;
+  --agent-glow: rgba(16, 185, 129, 0.3);
+  
+  --admin-primary: #f59e0b;
+  --admin-dark: #b45309;
+  --admin-light: #fde68a;
+  --admin-glow: rgba(245, 158, 11, 0.3);
+}
+
+// Fond principal
+.islamic-pattern-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, rgba(10, 47, 68, 0.98) 0%, rgba(10, 47, 68, 0.96) 100%),
+    repeating-linear-gradient(45deg, 
+      rgba(212, 175, 55, 0.03) 0px, 
+      rgba(212, 175, 55, 0.03) 2px,
+      transparent 2px, 
+      transparent 8px
+    );
+  z-index: 0;
+}
+
+.overlay-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+// Carte en verre
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  transition: all 0.5s ease;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.1), transparent 50%);
+    pointer-events: none;
+  }
+  
+  &.role-pelerin {
+    border-color: var(--pelerin-glow);
+    box-shadow: 0 30px 60px rgba(59, 130, 246, 0.2);
+  }
+  
+  &.role-agent {
+    border-color: var(--agent-glow);
+    box-shadow: 0 30px 60px rgba(16, 185, 129, 0.2);
+  }
+  
+  &.role-admin {
+    border-color: var(--admin-glow);
+    box-shadow: 0 30px 60px rgba(245, 158, 11, 0.2);
+  }
+}
+
+// En-tête
+.card-header-luxury {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+  
+  .header-badge {
+    margin-bottom: 20px;
+    
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 25px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 50px;
+      color: var(--primary-gold);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      backdrop-filter: blur(5px);
+      
+      ion-icon {
+        font-size: 1.1rem;
+      }
+    }
+  }
+  
+  .header-icon {
+    margin-bottom: 25px;
+    
+    .icon-circle {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      position: relative;
+      animation: floatIcon 3s ease-in-out infinite;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, var(--primary-gold), transparent 70%);
+        opacity: 0.3;
+        z-index: -1;
+      }
+      
+      &.pelerin {
+        border-color: rgba(59, 130, 246, 0.5);
+        ion-icon { color: var(--pelerin-primary); }
+      }
+      
+      &.agent {
+        border-color: rgba(16, 185, 129, 0.5);
+        ion-icon { color: var(--agent-primary); }
+      }
+      
+      &.admin {
+        border-color: rgba(245, 158, 11, 0.5);
+        ion-icon { color: var(--admin-primary); }
+      }
+      
+      ion-icon {
+        font-size: 50px;
+        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+      }
+    }
+  }
+  
+  .header-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .header-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  .arabic-calligraphy {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--primary-gold);
+    opacity: 0.6;
+    margin-top: 20px;
+  }
+}
+
+// Sections
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0 20px;
+  
+  .title-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+  }
+  
+  h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    ion-icon {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// ========== STYLES POUR LES SELECTS (OPTIONS VISIBLES) ==========
+
+// Style de base pour tous les selects
+select, .form-select, .input-wrapper select {
+  width: 100%;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.3) !important; // Fond plus sombre
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 15px;
+  color: white !important; // Texte en blanc
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+  
+  // Style pour les options du select
+  option {
+    background-color: #0A2F44 !important; // Fond bleu foncé
+    color: white !important; // Texte blanc
+    font-size: 1rem;
+    padding: 12px;
+    font-weight: normal;
+    
+    &:hover, &:focus, &:active, &:checked {
+      background-color: var(--primary-gold) !important;
+      color: #0A2F44 !important;
+    }
+  }
+  
+  // Pour Chrome/Safari
+  & option:hover,
+  & option:focus,
+  & option:active,
+  & option:checked {
+    background: linear-gradient(135deg, var(--primary-gold), #c19b2e) !important;
+    color: #0A2F44 !important;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+  
+  // Style désactivé
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+// Style spécifique pour PELERIN
+.role-pelerin select,
+.role-pelerin .input-wrapper select {
+  border-color: rgba(59, 130, 246, 0.5);
+  
+  &:focus {
+    border-color: var(--pelerin-primary);
+    box-shadow: 0 0 20px var(--pelerin-glow);
+  }
+  
+  option {
+    background-color: #1e3a8a !important; // Bleu plus foncé pour pèlerin
+    
+    &:hover, &:checked {
+      background: linear-gradient(135deg, var(--pelerin-primary), var(--pelerin-dark)) !important;
+    }
+  }
+}
+
+// Style spécifique pour AGENT
+.role-agent select,
+.role-agent .input-wrapper select {
+  border-color: rgba(16, 185, 129, 0.5);
+  
+  &:focus {
+    border-color: var(--agent-primary);
+    box-shadow: 0 0 20px var(--agent-glow);
+  }
+  
+  option {
+    background-color: #065f46 !important; // Vert plus foncé pour agent
+    
+    &:hover, &:checked {
+      background: linear-gradient(135deg, var(--agent-primary), var(--agent-dark)) !important;
+    }
+  }
+}
+
+// Style spécifique pour ADMIN
+.role-admin select,
+.role-admin .input-wrapper select {
+  border-color: rgba(245, 158, 11, 0.5);
+  
+  &:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 20px var(--admin-glow);
+  }
+  
+  option {
+    background-color: #92400e !important; // Orange plus foncé pour admin
+    
+    &:hover, &:checked {
+      background: linear-gradient(135deg, var(--admin-primary), var(--admin-dark)) !important;
+    }
+  }
+}
+
+// Groupes d'input
+.input-group-luxury {
+  margin-bottom: 20px;
+  
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 500;
+    
+    ion-icon {
+      color: var(--primary-gold);
+      font-size: 1rem;
+    }
+  }
+  
+  .input-wrapper {
+    position: relative;
+    
+    input, select {
+      width: 100%;
+      padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.3) !important;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      color: white !important;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+      
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 300;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: var(--primary-gold);
+        background: rgba(0, 0, 0, 0.4) !important;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+      }
+      
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        background: rgba(0, 0, 0, 0.2) !important;
+        color: rgba(255, 255, 255, 0.7) !important;
+      }
+    }
+    
+    .input-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 50%, var(--role-glow, rgba(212, 175, 55, 0.2)), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+  }
+  
+  &:hover .input-glow {
+    opacity: 1;
+  }
+}
+
+// Inputs désactivés (rôle)
+input[disabled] {
+  background: rgba(0, 0, 0, 0.2) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 600;
+  border-color: var(--primary-gold) !important;
+}
+
+// Validation message
+.validation-message {
+  margin-top: 5px;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  ion-icon {
+    font-size: 1rem;
+  }
+}
+
+// Force du mot de passe
+.password-strength {
+  margin-top: 10px;
+  
+  .strength-bars {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+    
+    .bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      
+      &.active {
+        background: currentColor;
+        box-shadow: 0 0 10px currentColor;
+      }
+    }
+  }
+  
+  .strength-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+}
+
+// Indicateur de correspondance
+.match-indicator {
+  margin-top: 5px;
+  
+  .match-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: #ff6b6b;
+    
+    &.match {
+      color: #51cf66;
+    }
+    
+    ion-icon {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Critères mot de passe
+.password-criteria {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  
+  .criteria-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    &.valid {
+      color: #51cf66;
+      
+      ion-icon {
+        color: #51cf66;
+      }
+    }
+    
+    ion-icon {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Bouton
+.button-container {
+  position: relative;
+  margin-top: 30px;
+  
+  .btn-register {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    background: linear-gradient(135deg, var(--primary-gold), #c19b2e);
+    color: var(--primary-dark);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+      z-index: 1;
+    }
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      
+      &::before {
+        left: 100%;
+      }
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    &.btn-pelerin {
+      background: linear-gradient(135deg, var(--pelerin-primary), var(--pelerin-dark));
+      color: white;
+    }
+    
+    &.btn-agent {
+      background: linear-gradient(135deg, var(--agent-primary), var(--agent-dark));
+      color: white;
+    }
+    
+    &.btn-admin {
+      background: linear-gradient(135deg, var(--admin-primary), var(--admin-dark));
+      color: white;
+    }
+    
+    .btn-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      
+      ion-icon {
+        font-size: 1.2rem;
+      }
+      
+      &.loading {
+        .spinner {
+          width: 20px;
+          height: 20px;
+          border: 3px solid rgba(255, 255, 255, 0.3);
+          border-top: 3px solid white;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+      }
+    }
+  }
+  
+  .btn-glow {
+    position: absolute;
+    top: -10px;
+    left: 10%;
+    right: 10%;
+    height: 20px;
+    background: radial-gradient(ellipse at center, var(--role-glow, rgba(212, 175, 55, 0.5)), transparent 70%);
+    filter: blur(10px);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    
+    &.glow-pelerin {
+      background: radial-gradient(ellipse at center, var(--pelerin-glow), transparent 70%);
+    }
+    
+    &.glow-agent {
+      background: radial-gradient(ellipse at center, var(--agent-glow), transparent 70%);
+    }
+    
+    &.glow-admin {
+      background: radial-gradient(ellipse at center, var(--admin-glow), transparent 70%);
+    }
+  }
+  
+  &:hover .btn-glow {
+    opacity: 1;
+  }
+}
+
+// Lien retour
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  padding: 8px 20px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  
+  ion-icon {
+    transition: transform 0.3s ease;
+    color: var(--primary-gold);
+  }
+  
+  &:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    
+    ion-icon {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+// Message informatif
+.info-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+  
+  &.pelerin {
+    border-left: 4px solid var(--pelerin-primary);
+  }
+  
+  &.agent {
+    border-left: 4px solid var(--agent-primary);
+  }
+  
+  &.admin {
+    border-left: 4px solid var(--admin-primary);
+  }
+  
+  ion-icon {
+    color: var(--primary-gold);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  
+  p {
+    margin: 0;
+    
+    a {
+      color: var(--primary-gold);
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Footer
+.footer-luxury {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  
+  .footer-content {
+    padding: 20px;
+    
+    .footer-links {
+      margin-bottom: 10px;
+      
+      a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+        
+        &:hover {
+          color: var(--primary-gold);
+        }
+      }
+      
+      .separator {
+        margin: 0 10px;
+        opacity: 0.5;
+      }
+    }
+    
+    .footer-copyright {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+  }
+}
+
+// Animations
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .glass-card {
+    border-radius: 25px;
+  }
+  
+  .card-header-luxury {
+    padding: 30px 15px;
+    
+    .header-title {
+      font-size: 1.8rem;
+    }
+    
+    .icon-circle {
+      width: 80px;
+      height: 80px;
+      
+      ion-icon {
+        font-size: 40px;
+      }
+    }
+  }
+  
+  .section-title h5 {
+    font-size: 1rem;
+  }
+  
+  .input-wrapper input,
+  .input-wrapper select {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+  }
+  
+  .btn-register {
+    padding: 15px;
+    font-size: 1rem;
+  }
+  
+  .info-message {
+    flex-direction: column;
+    text-align: center;
+  }
+}

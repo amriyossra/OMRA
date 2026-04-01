@@ -1,0 +1,125 @@
+<!-- src/app/components/pack-details-modal/pack-details-modal.component.html -->
+<ion-header>
+  <ion-toolbar color="primary" style="--background: linear-gradient(135deg, #0A2F44, #1a4a6f);">
+    <ion-title>{{ pack.titre }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="pack-details">
+    
+    <!-- Description -->
+    <div class="detail-section">
+      <div class="section-title">
+        <ion-icon name="document-text-outline" color="primary"></ion-icon>
+        <h3>Description</h3>
+      </div>
+      <p class="description-text">{{ pack.description }}</p>
+    </div>
+
+    <!-- Prix -->
+    <div class="detail-section">
+      <div class="section-title">
+        <ion-icon name="cash-outline" color="success"></ion-icon>
+        <h3>Tarif</h3>
+      </div>
+      <div class="price-container">
+        <span class="price">{{ pack.prix | number }} TND</span>
+        <span class="per-person">/ personne</span>
+      </div>
+    </div>
+
+    <!-- Grille des informations -->
+    <div class="info-grid">
+      <div class="info-card">
+        <ion-icon name="calendar-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Durée</div>
+          <div class="info-value">{{ pack.duree }} jours</div>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="business-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Hôtel</div>
+          <div class="info-value">{{ pack.hotel || 'Non spécifié' }}</div>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="airplane-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Transport</div>
+          <div class="info-value">{{ pack.transport }}</div>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="pricetag-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Catégorie</div>
+          <ion-badge [color]="getCategoryColor(pack.category)" class="category-badge">
+            {{ getCategoryLabel(pack.category) }}
+          </ion-badge>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="toggle-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Statut</div>
+          <ion-badge [color]="pack.disponible ? 'success' : 'danger'">
+            {{ pack.disponible ? 'Actif' : 'Inactif' }}
+          </ion-badge>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="people-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Réservations</div>
+          <div class="info-value">{{ pack.reservations || 0 }}</div>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <ion-icon name="time-outline" color="primary"></ion-icon>
+        <div>
+          <div class="info-label">Créé le</div>
+          <div class="info-value">{{ formatDate(pack.created_at) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services inclus -->
+    <div class="detail-section" *ngIf="getServicesList().length > 0">
+      <div class="section-title">
+        <ion-icon name="star-outline" color="warning"></ion-icon>
+        <h3>Services inclus</h3>
+      </div>
+      <div class="services-list">
+        <div class="service-item" *ngFor="let service of getServicesList()">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>{{ service.replace('•', '').trim() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      
+      <ion-button (click)="dismiss()" color="medium">
+        Fermer
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

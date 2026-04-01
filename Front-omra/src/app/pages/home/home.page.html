@@ -1,0 +1,851 @@
+<app-header></app-header>
+
+<ion-content class="home-content">
+  <!-- Hero Section avec fond islamique -->
+  <div class="hero-section">
+    <div class="hero-background">
+      <div class="hero-particles"></div>
+      <div class="hero-gradient"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <!-- Badge -->
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          <span>Voyage Spirituel</span>
+        </div>
+
+        <!-- Titre avec verset coranique -->
+        <h1 class="hero-title">
+          Votre partenaire de confiance pour une
+          <span class="gradient-text">Omra sereine</span>
+          et organisée
+        </h1>
+
+        <div class="quran-verse">
+          <div class="verse-text-arabic">﴿ وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا ﴾</div>
+          <div class="verse-text-french">"Et c'est un devoir envers Allah pour les gens qui ont les moyens, d'aller faire le pèlerinage de la Maison"</div>
+          <div class="verse-reference">Sourate Al-Imran, verset 97</div>
+        </div>
+
+        <p class="hero-description">
+          Nous vous accompagnons dans chaque étape de votre voyage spirituel,
+          avec des formules adaptées à vos besoins et à votre budget.
+        </p>
+
+        <!-- Boutons -->
+        <div class="hero-buttons">
+          <a class="btn-primary" routerLink="/omra-personnalise">
+            <i class="bi bi-calendar-check"></i>
+            <span>Réserver Omra Personnalisée</span>
+            <div class="btn-glow"></div>
+          </a>
+
+          <button class="btn-secondary" (click)="scrollToPacks()">
+            <i class="bi bi-arrow-down"></i>
+            <span>Découvrir nos formules</span>
+          </button>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">{{packs.length}}+</div>
+            <div class="stat-label">Formules</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number">{{getActivePacksCount()}}</div>
+            <div class="stat-label">Disponibles</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number">{{getStartingPrice() | number}}</div>
+            <div class="stat-label">TND/pers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
+        <path fill="#f8f9fc" fill-opacity="1" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section Filtres -->
+  <div class="filters-section">
+    <div class="container">
+      <div class="filters-wrapper">
+        <div class="search-box">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text"
+                 class="search-input"
+                 placeholder="Rechercher une formule Omra..."
+                 [(ngModel)]="searchQuery"
+                 (input)="filterPacks()">
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab"
+                  [class.active]="typeFilter === 'tous'"
+                  (click)="typeFilter = 'tous'; filterPacks()">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+            <span>Tous</span>
+          </button>
+          <button class="filter-tab"
+                  [class.active]="typeFilter === 'eco'"
+                  (click)="typeFilter = 'eco'; filterPacks()">
+            <i class="bi bi-flower1"></i>
+            <span>Éco</span>
+          </button>
+          <button class="filter-tab"
+                  [class.active]="typeFilter === 'confort'"
+                  (click)="typeFilter = 'confort'; filterPacks()">
+            <i class="bi bi-star-fill"></i>
+            <span>Confort</span>
+          </button>
+          <button class="filter-tab"
+                  [class.active]="typeFilter === 'ramadan'"
+                  (click)="typeFilter = 'ramadan'; filterPacks()">
+            <i class="bi bi-moon-stars-fill"></i>
+            <span>Ramadan</span>
+          </button>
+          <button class="filter-tab"
+                  [class.active]="typeFilter === 'premium'"
+                  (click)="typeFilter = 'premium'; filterPacks()">
+            <i class="bi bi-gem"></i>
+            <span>Premium</span>
+          </button>
+        </div>
+
+        <div class="sort-select">
+          <select class="sort-input" [(ngModel)]="sortBy" (change)="sortPacks()">
+            <option value="date">Trier par : Date</option>
+            <option value="prix-asc">Prix : Croissant</option>
+            <option value="prix-desc">Prix : Décroissant</option>
+            <option value="duree">Durée</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+    </div>
+    <p class="loading-text">Chargement des formules Omra...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage" class="error-state">
+    <div class="container">
+      <div class="error-card">
+        <i class="bi bi-exclamation-triangle-fill error-icon"></i>
+        <h3>Une erreur est survenue</h3>
+        <p>{{errorMessage}}</p>
+        <button class="btn-retry" (click)="loadPacks()">
+          <i class="bi bi-arrow-repeat"></i>
+          Réessayer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Packs Section avec fond islamique -->
+  <div *ngIf="!loading && !errorMessage" class="packs-section islamic-pattern-bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Nos offres</span>
+        <h2 class="section-title">Packs Omra</h2>
+        <p class="section-description">Des formules adaptées à tous les budgets</p>
+
+        <div class="quran-verse-small">
+          <div class="verse-text-arabic">﴿ وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ ﴾</div>
+          <div class="verse-text-french">"Et accomplissez pour Allah le pèlerinage et l'Omra"</div>
+          <div class="verse-reference">Sourate Al-Baqara, verset 196</div>
+        </div>
+      </div>
+
+      <div class="packs-grid" *ngIf="filteredPacks.length > 0">
+        <div class="pack-card" *ngFor="let pack of filteredPacks; let i = index"
+             [style.animation-delay]="(i * 0.05) + 's'"
+             (click)="openPackDetails(pack)">
+
+          <div class="pack-badge" [class]="pack.category">
+            {{pack.category | uppercase}}
+          </div>
+
+          <div class="pack-content">
+            <h3 class="pack-title">{{pack.titre}}</h3>
+
+            <div class="pack-price">
+              <span class="price-amount">{{pack.prix | number}} TND</span>
+              <span class="price-label">/ personne</span>
+            </div>
+
+            <div class="pack-features">
+              <div class="feature" *ngIf="pack.duree">
+                <i class="bi bi-calendar-week"></i>
+                <span>{{pack.duree}} jours</span>
+              </div>
+              <div class="feature" *ngIf="pack.hotel">
+                <i class="bi bi-building"></i>
+                <span>{{pack.hotel}}</span>
+              </div>
+              <div class="feature" *ngIf="pack.transport">
+                <i class="bi bi-airplane"></i>
+                <span>{{pack.transport}}</span>
+              </div>
+            </div>
+
+            <button class="btn-reserve" (click)="openReservationForm(pack, $event)">
+              <i class="bi bi-calendar-check"></i>
+              <span>Réserver</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredPacks.length === 0" class="empty-state">
+        <div class="empty-content">
+          <i class="bi bi-inbox empty-icon"></i>
+          <h3>Aucune formule trouvée</h3>
+          <p>Aucune formule Omra ne correspond à vos critères de recherche.</p>
+          <button class="btn-reset" (click)="resetFilters()">
+            <i class="bi bi-arrow-repeat"></i>
+            Réinitialiser les filtres
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Section avec fond islamique -->
+  <div class="testimonials-section islamic-pattern-bg-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Témoignages</span>
+        <h2 class="section-title">Ce que nos pèlerins disent</h2>
+        <p class="section-description">Des expériences authentiques partagées par notre communauté</p>
+
+        <div class="quran-verse-small">
+          <div class="verse-text-arabic">﴿ وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ ﴾</div>
+          <div class="verse-text-french">"Et rappelle, car le rappel profite aux croyants"</div>
+          <div class="verse-reference">Sourate Adh-Dhariyat, verset 55</div>
+        </div>
+      </div>
+
+      <!-- Loading des avis -->
+      <div *ngIf="loadingTestimonials" class="loading-state">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">Chargement des avis...</p>
+      </div>
+
+      <!-- Grille des avis -->
+      <div class="testimonials-grid" *ngIf="!loadingTestimonials && testimonials && testimonials.length > 0">
+        <div class="testimonial-card" *ngFor="let testimonial of testimonials; let i = index"
+             [style.animation-delay]="(i * 0.05) + 's'">
+
+          <div class="testimonial-badge" *ngIf="testimonial.can_modify">
+            <i class="bi bi-pencil-square"></i>
+            Votre avis
+          </div>
+
+          <div class="testimonial-rating">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"
+               [class.active]="star <= testimonial.rating"></i>
+          </div>
+
+          <p class="testimonial-text">“{{testimonial.comment}}”</p>
+
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              {{testimonial.user_name?.charAt(0) || testimonial.user_name?.substring(0, 1) || 'A'}}
+            </div>
+            <div class="author-info">
+              <div class="author-name">{{testimonial.user_name || 'Anonyme'}}</div>
+              <div class="author-date">{{testimonial.created_at | date:'dd/MM/yyyy'}}</div>
+            </div>
+          </div>
+
+          <div class="testimonial-actions" *ngIf="testimonial.can_modify">
+            <button class="action-btn edit" (click)="editTestimonial(testimonial)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="action-btn delete" (click)="deleteTestimonial(testimonial)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message si aucun avis -->
+      <div *ngIf="!loadingTestimonials && (!testimonials || testimonials.length === 0)" class="empty-testimonials">
+        <div class="empty-content">
+          <i class="bi bi-chat-quote empty-icon"></i>
+          <h3>Aucun avis pour le moment</h3>
+          <p>Soyez le premier à partager votre expérience avec notre communauté.</p>
+          <button *ngIf="isLoggedIn() && !hasUserTestimonial()" class="btn-primary" (click)="openTestimonialModal()">
+            <i class="bi bi-star"></i>
+            Donner mon avis
+          </button>
+          <button *ngIf="isLoggedIn() && hasUserTestimonial()" class="btn-primary" (click)="openTestimonialModal()">
+            <i class="bi bi-pencil-square"></i>
+            Modifier mon avis
+          </button>
+          <button *ngIf="!isLoggedIn()" class="btn-secondary" routerLink="/login">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Connectez-vous pour donner votre avis
+          </button>
+        </div>
+      </div>
+
+      <!-- Message si l'utilisateur n'a pas encore d'avis mais que d'autres avis existent -->
+      <div *ngIf="!loadingTestimonials && testimonials && testimonials.length > 0 && isLoggedIn() && !hasUserTestimonial()"
+           class="add-testimonial-prompt">
+        <div class="prompt-content">
+          <i class="bi bi-chat-dots"></i>
+          <span>Vous aussi, partagez votre expérience !</span>
+          <button class="btn-primary-small" (click)="openTestimonialModal()">
+            Donner mon avis
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</ion-content>
+
+<!-- Modal Détails Pack -->
+<div class="modal" [class.active]="showPackDetailsModal" (click)="closePackDetailsModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closePackDetailsModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="modal-header">
+      <div class="modal-badge" [class]="selectedPackForDetails?.category">
+        {{selectedPackForDetails?.category | uppercase}}
+      </div>
+      <h2>{{selectedPackForDetails?.titre}}</h2>
+    </div>
+
+    <div class="modal-body">
+      <div class="details-grid">
+        <div class="detail-item">
+          <i class="bi bi-cash-stack"></i>
+          <div class="detail-info">
+            <span class="detail-label">Prix</span>
+            <span class="detail-value">{{selectedPackForDetails?.prix | number}} TND</span>
+          </div>
+        </div>
+
+        <div class="detail-item" *ngIf="selectedPackForDetails?.duree">
+          <i class="bi bi-calendar-week"></i>
+          <div class="detail-info">
+            <span class="detail-label">Durée</span>
+            <span class="detail-value">{{selectedPackForDetails?.duree}} jours</span>
+          </div>
+        </div>
+
+        <div class="detail-item" *ngIf="selectedPackForDetails?.hotel">
+          <i class="bi bi-building"></i>
+          <div class="detail-info">
+            <span class="detail-label">Hôtel</span>
+            <span class="detail-value">{{selectedPackForDetails?.hotel}}</span>
+          </div>
+        </div>
+
+        <div class="detail-item" *ngIf="selectedPackForDetails?.transport">
+          <i class="bi bi-airplane"></i>
+          <div class="detail-info">
+            <span class="detail-label">Transport</span>
+            <span class="detail-value">{{selectedPackForDetails?.transport}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-description" *ngIf="selectedPackForDetails?.description">
+        <h4>Description</h4>
+        <p>{{selectedPackForDetails?.description}}</p>
+      </div>
+
+      <div class="details-services" *ngIf="selectedPackForDetails?.services">
+        <h4>Services inclus</h4>
+        <ul>
+          <li *ngFor="let service of selectedPackForDetails?.services?.split('\n')">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>{{service}}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-primary full-width"
+              (click)="openReservationForm(selectedPackForDetails, $event); closePackDetailsModal()">
+        <i class="bi bi-calendar-check"></i>
+        Réserver ce pack
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Réservation -->
+<div class="modal" [class.active]="showReservationModal" (click)="closeReservationModal()">
+  <div class="modal-container modal-large" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeReservationModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="modal-header">
+      <h2>Réservation Omra</h2>
+      <p>{{selectedPack?.titre}} • <strong>{{selectedPack?.prix | number}} TND</strong> / personne</p>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="reservationForm" (ngSubmit)="submitReservation()">
+        <!-- Section 1: Identité -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-person-vcard"></i>
+            Identité du pèlerin
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nom <span class="required">*</span></label>
+              <input type="text" formControlName="nom" placeholder="Votre nom">
+              <div class="error-message" *ngIf="reservationForm.get('nom')?.invalid && reservationForm.get('nom')?.touched">
+                <i class="bi bi-exclamation-circle"></i> Nom requis
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Prénom <span class="required">*</span></label>
+              <input type="text" formControlName="prenom" placeholder="Votre prénom">
+              <div class="error-message" *ngIf="reservationForm.get('prenom')?.invalid && reservationForm.get('prenom')?.touched">
+                <i class="bi bi-exclamation-circle"></i> Prénom requis
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" formControlName="email" placeholder="exemple@email.com">
+              <div class="error-message" *ngIf="reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched">
+                <i class="bi bi-exclamation-circle"></i> Email valide requis
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Téléphone <span class="required">*</span></label>
+              <div class="phone-input">
+                <span class="phone-prefix">+216</span>
+                <input type="tel" formControlName="telephone" placeholder="XX XXX XXX">
+              </div>
+              <div class="error-message" *ngIf="reservationForm.get('telephone')?.invalid && reservationForm.get('telephone')?.touched">
+                <i class="bi bi-exclamation-circle"></i> 8 chiffres requis
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date de naissance <span class="required">*</span></label>
+              <input type="date" formControlName="date_naissance" [max]="today">
+            </div>
+
+            <div class="form-group">
+              <label>Lieu de naissance <span class="required">*</span></label>
+              <input type="text" formControlName="lieu_naissance" placeholder="Ville de naissance">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nationalité <span class="required">*</span></label>
+            <select formControlName="nationalite">
+              <option value="" disabled>Choisir une nationalité</option>
+              <option *ngFor="let nat of nationalites" [value]="nat">{{nat}}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section 2: Passeport -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-passport"></i>
+            Passeport
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Numéro de passeport <span class="required">*</span></label>
+              <input type="text" formControlName="passeport_numero" placeholder="P123456" style="text-transform: uppercase;">
+            </div>
+
+            <div class="form-group">
+              <label>Date d'expiration <span class="required">*</span></label>
+              <input type="date" formControlName="passeport_expiration" [min]="today">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Adresse -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-house-door"></i>
+            Adresse
+          </h3>
+
+          <div class="form-group">
+            <label>Adresse complète <span class="required">*</span></label>
+            <input type="text" formControlName="adresse" placeholder="Numéro, rue, quartier...">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Code postal <span class="required">*</span></label>
+              <input type="text" formControlName="code_postal" placeholder="1000" maxlength="4">
+            </div>
+
+            <div class="form-group">
+              <label>Ville <span class="required">*</span></label>
+              <input type="text" formControlName="ville" placeholder="Tunis">
+            </div>
+
+            <div class="form-group">
+              <label>Pays <span class="required">*</span></label>
+              <input type="text" formControlName="pays" placeholder="Tunisie">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Séjour -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-calendar-range"></i>
+            Détails du séjour
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Personnes <span class="required">*</span></label>
+              <input type="number" formControlName="nombre_personnes" min="1" max="10" (change)="onNombrePersonnesChange()">
+            </div>
+
+            <div class="form-group">
+              <label>Chambres <span class="required">*</span></label>
+              <input type="number" formControlName="nombre_chambres" min="1" [max]="reservationForm.get('nombre_personnes')?.value">
+            </div>
+
+            <div class="form-group">
+              <label>Type de chambre <span class="required">*</span></label>
+              <select formControlName="type_chambre">
+                <option value="" disabled>Choisir...</option>
+                <option *ngFor="let opt of typeChambreOptions" [value]="opt.value">
+                  {{opt.label}} - {{selectedPack?.prix * opt.multiplicateur | number}} TND
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <!-- Champ Groupe -->
+<div class="form-group" *ngIf="groupesDisponibles && groupesDisponibles.length > 0">
+  <label>Groupe <span class="required">*</span></label>
+  <select formControlName="group_id">
+    <option value="" disabled>-- Sélectionnez un groupe --</option>
+    <option *ngFor="let g of groupesDisponibles" [value]="g.id">
+      {{ g.nom_groupe }} ({{ g.places_restantes }} places disponibles)
+    </option>
+  </select>
+  <div class="error-message" *ngIf="reservationForm.get('group_id')?.invalid && reservationForm.get('group_id')?.touched">
+    <i class="bi bi-exclamation-circle"></i> Veuillez sélectionner un groupe
+  </div>
+</div>
+
+        <!-- Section 5: Options -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-star"></i>
+            Options supplémentaires
+          </h3>
+
+          <div class="options-grid">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="assurance">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Assurance voyage</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="visa">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Visa</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="transport_local">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Transport local</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="guide_prive">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Guide privé</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 6: Documents requis (NOUVEAU) -->
+        <div class="form-section">
+          <h3 class="form-section-title">
+            <i class="bi bi-file-earmark-text"></i>
+            Documents requis
+            <span class="required">*</span>
+          </h3>
+          <p class="section-hint">Veuillez télécharger les documents nécessaires pour votre réservation</p>
+
+          <!-- Passeport -->
+          <div class="document-upload-item">
+            <div class="document-info">
+              <div class="document-icon">
+                <i class="bi bi-passport"></i>
+              </div>
+              <div class="document-details">
+                <div class="document-name">Passeport <span class="required">*</span></div>
+                <div class="document-hint">Page principale avec photo et numéro (JPEG, PNG ou PDF, max 5MB)</div>
+                <div class="document-status" *ngIf="uploadedFiles['passeport']">
+                  <i class="bi" [class.bi-check-circle-fill]="uploadedFiles['passeport']?.uploaded"
+                     [class.bi-x-circle-fill]="!uploadedFiles['passeport']?.uploaded"></i>
+                  <span [class.success]="uploadedFiles['passeport']?.uploaded"
+                        [class.error]="!uploadedFiles['passeport']?.uploaded">
+                    {{ uploadedFiles['passeport']?.uploaded ? 'Fichier téléchargé' : 'Fichier non téléchargé' }}
+                  </span>
+                  <span *ngIf="uploadedFiles['passeport']?.uploaded" class="file-name">
+                    ({{ uploadedFiles['passeport']?.file?.name }})
+                  </span>
+                </div>
+                <div *ngIf="uploadProgress['passeport'] > 0 && uploadProgress['passeport'] < 100" class="upload-progress">
+                  <div class="progress-bar" [style.width]="uploadProgress['passeport'] + '%'"></div>
+                  <span>{{ uploadProgress['passeport'] }}%</span>
+                </div>
+                <div *ngIf="uploadErrors['passeport']" class="upload-error">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                  {{ uploadErrors['passeport'] }}
+                </div>
+              </div>
+            </div>
+            <div class="document-upload">
+              <input type="file"
+                     #passeportInput
+                     accept="image/jpeg,image/png,application/pdf"
+                     (change)="onFileSelected($event, 'passeport')"
+                     style="display: none">
+              <button type="button" class="btn-upload" (click)="passeportInput.click()"
+                      [class.uploaded]="uploadedFiles['passeport']?.uploaded">
+                <i class="bi" [class.bi-upload]="!uploadedFiles['passeport']?.uploaded"
+                   [class.bi-pencil-square]="uploadedFiles['passeport']?.uploaded"></i>
+                {{ uploadedFiles['passeport']?.uploaded ? 'Modifier' : 'Télécharger' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo d'identité -->
+          <div class="document-upload-item">
+            <div class="document-info">
+              <div class="document-icon">
+                <i class="bi bi-camera"></i>
+              </div>
+              <div class="document-details">
+                <div class="document-name">Photo d'identité <span class="required">*</span></div>
+                <div class="document-hint">Photo récente 4x6, fond blanc (JPEG ou PNG, max 2MB)</div>
+                <div class="document-status" *ngIf="uploadedFiles['photo']">
+                  <i class="bi" [class.bi-check-circle-fill]="uploadedFiles['photo']?.uploaded"
+                     [class.bi-x-circle-fill]="!uploadedFiles['photo']?.uploaded"></i>
+                  <span [class.success]="uploadedFiles['photo']?.uploaded"
+                        [class.error]="!uploadedFiles['photo']?.uploaded">
+                    {{ uploadedFiles['photo']?.uploaded ? 'Fichier téléchargé' : 'Fichier non téléchargé' }}
+                  </span>
+                  <span *ngIf="uploadedFiles['photo']?.uploaded" class="file-name">
+                    ({{ uploadedFiles['photo']?.file?.name }})
+                  </span>
+                </div>
+                <div *ngIf="uploadProgress['photo'] > 0 && uploadProgress['photo'] < 100" class="upload-progress">
+                  <div class="progress-bar" [style.width]="uploadProgress['photo'] + '%'"></div>
+                  <span>{{ uploadProgress['photo'] }}%</span>
+                </div>
+                <div *ngIf="uploadErrors['photo']" class="upload-error">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                  {{ uploadErrors['photo'] }}
+                </div>
+              </div>
+            </div>
+            <div class="document-upload">
+              <input type="file"
+                     #photoInput
+                     accept="image/jpeg,image/png"
+                     (change)="onFileSelected($event, 'photo')"
+                     style="display: none">
+              <button type="button" class="btn-upload" (click)="photoInput.click()"
+                      [class.uploaded]="uploadedFiles['photo']?.uploaded">
+                <i class="bi" [class.bi-upload]="!uploadedFiles['photo']?.uploaded"
+                   [class.bi-pencil-square]="uploadedFiles['photo']?.uploaded"></i>
+                {{ uploadedFiles['photo']?.uploaded ? 'Modifier' : 'Télécharger' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Visa -->
+          <div class="document-upload-item optional">
+            <div class="document-info">
+              <div class="document-icon">
+                <i class="bi bi-file-text"></i>
+              </div>
+              <div class="document-details">
+                <div class="document-name">Visa</div>
+                <div class="document-hint">Document de visa (PDF ou image, max 3MB)</div>
+                <div class="document-status" *ngIf="uploadedFiles['visa']">
+                  <i class="bi" [class.bi-check-circle-fill]="uploadedFiles['visa']?.uploaded"
+                     [class.bi-x-circle-fill]="!uploadedFiles['visa']?.uploaded"></i>
+                  <span [class.success]="uploadedFiles['visa']?.uploaded"
+                        [class.error]="!uploadedFiles['visa']?.uploaded">
+                    {{ uploadedFiles['visa']?.uploaded ? 'Fichier téléchargé' : 'Optionnel' }}
+                  </span>
+                </div>
+                <div *ngIf="uploadProgress['visa'] > 0 && uploadProgress['visa'] < 100" class="upload-progress">
+                  <div class="progress-bar" [style.width]="uploadProgress['visa'] + '%'"></div>
+                  <span>{{ uploadProgress['visa'] }}%</span>
+                </div>
+              </div>
+            </div>
+            <div class="document-upload">
+              <input type="file"
+                     #visaInput
+                     accept="image/jpeg,image/png,application/pdf"
+                     (change)="onFileSelected($event, 'visa')"
+                     style="display: none">
+              <button type="button" class="btn-upload-outline" (click)="visaInput.click()"
+                      [class.uploaded]="uploadedFiles['visa']?.uploaded">
+                <i class="bi" [class.bi-upload]="!uploadedFiles['visa']?.uploaded"
+                   [class.bi-pencil-square]="uploadedFiles['visa']?.uploaded"></i>
+                {{ uploadedFiles['visa']?.uploaded ? 'Modifier' : 'Ajouter (optionnel)' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="documents-summary" *ngIf="!allRequiredDocumentsUploaded() && uploadedFiles['passeport'] && uploadedFiles['photo']">
+            <div class="warning-message">
+              <i class="bi bi-info-circle-fill"></i>
+              <span>Tous les documents requis doivent être téléchargés pour finaliser la réservation.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Récapitulatif -->
+        <div class="summary-card" *ngIf="reservationForm.get('type_chambre')?.value">
+          <h3>Récapitulatif</h3>
+
+          <div class="summary-item">
+            <span>Pack</span>
+            <strong>{{selectedPack?.titre}}</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Type de chambre</span>
+            <strong>{{getTypeChambreLabel(reservationForm.get('type_chambre')?.value)}}</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Nombre de personnes</span>
+            <strong>{{reservationForm.get('nombre_personnes')?.value}}</strong>
+          </div>
+
+          <div class="summary-total">
+            <span>Total à payer</span>
+            <span class="total-price">{{calculateTotal() | number}} TND</span>
+          </div>
+
+          <div class="summary-acompte" *ngIf="reservationForm.get('acompte')?.value > 0">
+            <span>Acompte aujourd'hui</span>
+            <span class="acompte-price">{{reservationForm.get('acompte')?.value | number}} TND</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="closeReservationModal()">
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="reservationForm.invalid || !allRequiredDocumentsUploaded()">
+            <i class="bi bi-check-lg"></i>
+            Confirmer la réservation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Avis -->
+<div class="modal" [class.active]="showTestimonialModal" (click)="closeTestimonialModal()">
+  <div class="modal-container modal-small" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeTestimonialModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="modal-header">
+      <h2>{{ editingTestimonial ? 'Modifier mon avis' : 'Partager mon expérience' }}</h2>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="submitTestimonial()">
+        <div class="rating-input">
+          <label>Votre note <span class="required">*</span></label>
+          <div class="stars-container">
+            <button type="button" *ngFor="let star of [1,2,3,4,5]"
+                    class="star-btn"
+                    [class.active]="star <= newTestimonial.rating"
+                    (click)="setRating(star)">
+              <i class="bi" [class.bi-star-fill]="star <= newTestimonial.rating" [class.bi-star]="star > newTestimonial.rating"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Votre avis <span class="required">*</span></label>
+          <textarea [(ngModel)]="newTestimonial.comment"
+                    name="comment"
+                    rows="5"
+                    placeholder="Racontez votre expérience..."
+                    required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="closeTestimonialModal()">
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="!newTestimonial.comment.trim()">
+            <i class="bi bi-send"></i>
+            {{ editingTestimonial ? 'Mettre à jour' : 'Publier' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1788 @@
+// Variables
+$primary-dark: #0A2F44;
+$primary-gold: #D4AF37;
+$primary-gold-dark: #b4941c;
+$white: #ffffff;
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$success: #10b981;
+$error: #ef4444;
+$warning: #f59e0b;
+
+// Mixins
+@mixin transition($property: all, $duration: 0.3s, $timing: cubic-bezier(0.4, 0, 0.2, 1)) {
+  transition: $property $duration $timing;
+}
+
+@mixin card-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@mixin card-shadow-hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slidePattern {
+  from { background-position: 0 0; }
+  to { background-position: 100% 100%; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+// Fond islamique
+.islamic-pattern-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #fef9e6 0%, #fff5e6 100%);
+  z-index: 0;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+.overlay-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.08), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-content {
+  --background: transparent;
+  position: relative;
+  z-index: 2;
+  
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 120px 0 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    @media (max-width: 768px) {
+      padding: 100px 20px 40px;
+    }
+  }
+}
+
+// Section Header
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeInUp 0.6s ease-out;
+  
+  .section-badge-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba($primary-gold, 0.1);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $primary-gold-dark;
+    margin-bottom: 20px;
+    
+    ion-icon {
+      font-size: 1rem;
+    }
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: $primary-dark;
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+    
+    .gold {
+      color: $primary-gold;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $primary-gold, transparent);
+      }
+    }
+  }
+  
+  .section-subtitle {
+    color: $gray-600;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+// Hero Section
+.about-hero {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeInUp 0.6s ease-out;
+  
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba($primary-gold, 0.1);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $primary-gold-dark;
+    margin-bottom: 20px;
+    
+    .badge-luxury {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .page-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: $primary-dark;
+    line-height: 1.2;
+    
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+    
+    .gold {
+      color: $primary-gold;
+      position: relative;
+      display: inline-block;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $primary-gold, transparent);
+      }
+    }
+  }
+  
+  .quran-verse {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    padding: 15px 20px;
+    background: rgba($primary-gold, 0.05);
+    border-radius: 15px;
+    border-right: 3px solid $primary-gold;
+    
+    .verse-text-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: $primary-dark;
+      margin-bottom: 8px;
+    }
+    
+    .verse-text-french {
+      font-size: 0.8rem;
+      color: $gray-600;
+      font-style: italic;
+    }
+    
+    .verse-reference {
+      font-size: 0.7rem;
+      color: $primary-gold;
+      margin-top: 5px;
+    }
+  }
+  
+  .page-description {
+    color: $gray-600;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    
+    br {
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+  
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    
+    @media (max-width: 640px) {
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      .stat-value {
+        display: block;
+        font-size: 2rem;
+        font-weight: 800;
+        color: $primary-gold;
+        margin-bottom: 5px;
+      }
+      
+      .stat-label {
+        color: $gray-500;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+    }
+  }
+}
+
+// Story Section
+.story-section {
+  margin-bottom: 80px;
+  
+  .story-content {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  
+  .story-card {
+    background: $white;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    @include card-shadow;
+    @include transition;
+    animation: scaleIn 0.5s ease-out;
+    
+    &:hover {
+      transform: translateY(-10px);
+      @include card-shadow-hover;
+      
+      .story-icon {
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        
+        ion-icon {
+          color: $white;
+        }
+      }
+    }
+    
+    .story-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 25px;
+      background: rgba($primary-gold, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include transition;
+      
+      ion-icon {
+        font-size: 2.5rem;
+        color: $primary-gold;
+        @include transition;
+      }
+    }
+    
+    h3 {
+      color: $primary-dark;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      color: $gray-600;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+// Services Section
+.services-section {
+  margin-bottom: 80px;
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .service-card {
+    position: relative;
+    background: $white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    @include card-shadow;
+    @include transition;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $primary-gold, $primary-gold-dark);
+      opacity: 0;
+      @include transition(opacity);
+    }
+    
+    &:hover {
+      transform: translateY(-10px);
+      @include card-shadow-hover;
+      
+      &::before {
+        opacity: 1;
+      }
+      
+      .card-number {
+        color: rgba($primary-gold, 0.1);
+        transform: scale(1.2);
+      }
+      
+      .service-icon-wrapper {
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        
+        ion-icon {
+          color: $white;
+          transform: scale(1.1);
+        }
+      }
+    }
+    
+    .card-number {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba($gray-200, 0.5);
+      @include transition;
+    }
+    
+    .service-icon-wrapper {
+      width: 70px;
+      height: 70px;
+      background: rgba($primary-gold, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      @include transition;
+      
+      ion-icon {
+        font-size: 2.2rem;
+        color: $primary-gold;
+        @include transition;
+      }
+    }
+    
+    h3 {
+      color: $primary-dark;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      color: $gray-600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+      
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: $gray-600;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        
+        ion-icon {
+          color: $success;
+          font-size: 1.1rem;
+          flex-shrink: 0;
+        }
+      }
+    }
+    
+    .btn-service {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 2px solid $gray-200;
+      border-radius: 50px;
+      color: $primary-dark;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      @include transition;
+      
+      &:hover {
+        border-color: $primary-gold;
+        background: rgba($primary-gold, 0.1);
+        transform: translateY(-2px);
+        
+        ion-icon {
+          transform: translateX(5px);
+        }
+      }
+      
+      ion-icon {
+        font-size: 1.1rem;
+        @include transition(transform);
+      }
+    }
+  }
+}
+
+// Packs Section
+.packs-container {
+  margin-bottom: 60px;
+  
+  .packs-title {
+    text-align: center;
+    color: $primary-dark;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    
+    .gold {
+      color: $primary-gold;
+    }
+  }
+  
+  .packs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .pack-card {
+    position: relative;
+    background: $white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    @include card-shadow;
+    @include transition;
+    overflow: hidden;
+    
+    &.featured {
+      border: 2px solid $primary-gold;
+      transform: scale(1.05);
+      
+      @media (max-width: 768px) {
+        transform: scale(1);
+      }
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 30% 30%, rgba($primary-gold, 0.1), transparent 70%);
+        animation: rotate 20s linear infinite;
+      }
+    }
+    
+    &:hover {
+      transform: translateY(-10px);
+      @include card-shadow-hover;
+    }
+    
+    .pack-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 5px 15px;
+      background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+      border-radius: 50px;
+      color: $white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    h4 {
+      color: $primary-dark;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    
+    .pack-price {
+      margin-bottom: 25px;
+      
+      .price {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $primary-gold;
+      }
+    }
+    
+    .pack-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px;
+      
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: $gray-600;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        
+        ion-icon {
+          font-size: 1.1rem;
+          flex-shrink: 0;
+          
+          &[name="checkmark-circle-outline"] {
+            color: $success;
+          }
+          
+          &.not-included {
+            color: $error;
+          }
+        }
+      }
+    }
+    
+    .btn-select {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+      border: none;
+      border-radius: 50px;
+      color: $white;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      @include transition;
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba($primary-gold, 0.3);
+        
+        ion-icon {
+          transform: translateX(5px);
+        }
+      }
+      
+      ion-icon {
+        font-size: 1.1rem;
+        @include transition(transform);
+      }
+    }
+  }
+}
+
+// Included Services
+.included-container {
+  margin-bottom: 60px;
+  
+  .included-title {
+    text-align: center;
+    color: $primary-dark;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+  
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+  
+  .included-item {
+    text-align: center;
+    padding: 30px 20px;
+    background: $white;
+    border-radius: 20px;
+    @include card-shadow;
+    @include transition;
+    
+    &:hover {
+      transform: translateY(-5px);
+      @include card-shadow-hover;
+      
+      .included-icon {
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        
+        ion-icon {
+          color: $white;
+        }
+      }
+    }
+    
+    .included-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      background: rgba($primary-gold, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include transition;
+      
+      ion-icon {
+        font-size: 1.8rem;
+        color: $primary-gold;
+        @include transition;
+      }
+    }
+    
+    h4 {
+      color: $primary-dark;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    p {
+      color: $gray-600;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+// Optional Services
+.optional-container {
+  margin-bottom: 60px;
+  
+  .optional-title {
+    text-align: center;
+    color: $primary-dark;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    
+    .gold {
+      color: $primary-gold;
+    }
+  }
+  
+  .optional-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  
+  .optional-card {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: $white;
+    border-radius: 20px;
+    @include card-shadow;
+    @include transition;
+    
+    &:hover {
+      transform: translateX(5px);
+      @include card-shadow-hover;
+      
+      .optional-icon {
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        
+        ion-icon {
+          color: $white;
+        }
+      }
+    }
+    
+    .optional-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba($primary-gold, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      @include transition;
+      
+      ion-icon {
+        font-size: 1.5rem;
+        color: $primary-gold;
+        @include transition;
+      }
+    }
+    
+    .optional-content {
+      flex: 1;
+      
+      h4 {
+        color: $primary-dark;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      
+      p {
+        color: $gray-600;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+      
+      .optional-price {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        
+        .price {
+          color: $primary-gold;
+          font-size: 1rem;
+          font-weight: 600;
+        }
+        
+        .btn-add {
+          padding: 5px 12px;
+          background: transparent;
+          border: 1px solid $gray-200;
+          border-radius: 50px;
+          color: $primary-dark;
+          font-size: 0.75rem;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          cursor: pointer;
+          @include transition;
+          
+          &:hover {
+            border-color: $primary-gold;
+            background: rgba($primary-gold, 0.1);
+            
+            ion-icon {
+              transform: rotate(90deg);
+            }
+          }
+          
+          ion-icon {
+            font-size: 0.9rem;
+            @include transition(transform);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Services CTA
+.services-cta {
+  text-align: center;
+  padding: 60px;
+  background: linear-gradient(135deg, $primary-dark, darken($primary-dark, 5%));
+  border-radius: 32px;
+  
+  h3 {
+    color: $white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    color: rgba($white, 0.8);
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary {
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      @include transition;
+      border: none;
+      
+      ion-icon {
+        font-size: 1.1rem;
+      }
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+      color: $white;
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba($primary-gold, 0.3);
+      }
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid rgba($white, 0.3);
+      color: $white;
+      
+      &:hover {
+        border-color: $primary-gold;
+        background: rgba($primary-gold, 0.1);
+        transform: translateY(-3px);
+      }
+    }
+  }
+}
+
+// Mission Section
+.mission-section {
+  margin-bottom: 80px;
+  
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  .mission-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: $white;
+    border-radius: 24px;
+    @include card-shadow;
+    @include transition;
+    
+    &:hover {
+      transform: translateY(-10px);
+      @include card-shadow-hover;
+      
+      .mission-icon-wrapper {
+        background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+        
+        ion-icon {
+          color: $white;
+          transform: scale(1.1);
+        }
+      }
+    }
+    
+    .mission-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 25px;
+      background: rgba($primary-gold, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include transition;
+      
+      ion-icon {
+        font-size: 2.5rem;
+        color: $primary-gold;
+        @include transition;
+      }
+    }
+    
+    h3 {
+      color: $primary-dark;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      color: $gray-600;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+// Team Section
+.team-section {
+  margin-bottom: 80px;
+  
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  .team-card {
+    background: $white;
+    border-radius: 24px;
+    overflow: hidden;
+    @include card-shadow;
+    @include transition;
+    
+    &:hover {
+      transform: translateY(-10px);
+      @include card-shadow-hover;
+      
+      .member-image {
+        img {
+          transform: scale(1.1);
+        }
+      }
+    }
+    
+    .member-image {
+      height: 250px;
+      overflow: hidden;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include transition(transform, 0.5s);
+      }
+    }
+    
+    .member-info {
+      padding: 30px;
+      
+      h3 {
+        color: $primary-dark;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      
+      .member-role {
+        color: $primary-gold;
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+      }
+      
+      .member-contact {
+        .contact-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          color: $gray-600;
+          font-size: 0.85rem;
+          margin-bottom: 10px;
+          
+          ion-icon {
+            color: $primary-gold;
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// FAQ Section
+.faq-section {
+  margin-bottom: 80px;
+  
+  .faq-grid {
+    max-width: 800px;
+    margin: 40px auto 0;
+  }
+  
+  .faq-item {
+    background: $white;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    @include card-shadow;
+    @include transition;
+    
+    &:hover {
+      @include card-shadow-hover;
+    }
+    
+    &.active {
+      border-left: 3px solid $primary-gold;
+      
+      .faq-question ion-icon {
+        transform: rotate(180deg);
+      }
+    }
+    
+    .faq-question {
+      padding: 20px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      
+      h4 {
+        color: $primary-dark;
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+        flex: 1;
+      }
+      
+      ion-icon {
+        color: $primary-gold;
+        font-size: 1.2rem;
+        @include transition(transform);
+      }
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      @include transition(max-height, 0.3s);
+      
+      &.show {
+        max-height: 200px;
+      }
+      
+      p {
+        padding: 0 25px 20px;
+        color: $gray-600;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Contact Section
+.contact-section {
+  margin-bottom: 60px;
+  
+  .contact-card {
+    text-align: center;
+    padding: 60px;
+    background: linear-gradient(135deg, $primary-dark, darken($primary-dark, 5%));
+    border-radius: 32px;
+    
+    .contact-card-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background: rgba($primary-gold, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      ion-icon {
+        font-size: 2rem;
+        color: $primary-gold;
+      }
+    }
+    
+    h2 {
+      color: $white;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      color: rgba($white, 0.8);
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+    
+    .contact-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      
+      @media (max-width: 640px) {
+        flex-direction: column;
+      }
+      
+      .contact-btn {
+        padding: 14px 35px;
+        background: transparent;
+        border: 2px solid rgba($white, 0.3);
+        border-radius: 50px;
+        color: $white;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        @include transition;
+        
+        &:hover {
+          border-color: $primary-gold;
+          background: rgba($primary-gold, 0.1);
+          transform: translateY(-3px);
+        }
+        
+        ion-icon {
+          color: $primary-gold;
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+}
+
+
+ 
+  // Footer complet avec verset coranique
+.about-footer {
+  background: linear-gradient(135deg, #0A2F44 0%, #1e3c72 100%);
+  padding: 60px 0 30px;
+  margin-top: 40px;
+  position: relative;
+  overflow: hidden;
+  
+  // Motif islamique en fond
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 40px 40px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  
+  // Effet de vague en haut
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D4AF37, #D4AF37, transparent);
+  }
+  
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  // ============ VERSET CORANIQUE ============
+  .footer-quran-verse {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    position: relative;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #D4AF37;
+      transform: translateY(-5px);
+      
+      .verse-text-arabic {
+        transform: scale(1.02);
+      }
+      
+      .star {
+        animation: starPulse 0.5s ease;
+      }
+    }
+    
+    .verse-decoration {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 10px 0;
+      
+      .star {
+        color: #D4AF37;
+        font-size: 0.8rem;
+        opacity: 0.6;
+        transition: all 0.3s ease;
+      }
+    }
+    
+    .verse-text-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.3rem;
+      color: #D4AF37;
+      line-height: 2;
+      margin-bottom: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      
+      @media (max-width: 768px) {
+        font-size: 1rem;
+      }
+    }
+    
+    .verse-text-french {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      text-align: center;
+      
+      @media (max-width: 768px) {
+        font-size: 0.85rem;
+      }
+    }
+    
+    .verse-reference {
+      font-size: 0.8rem;
+      color: rgba(212, 175, 55, 0.8);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+  }
+  
+  // ============ GRID FOOTER ============
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  // ============ COLONNES ============
+  .footer-col {
+    h4 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background: #D4AF37;
+        border-radius: 2px;
+      }
+    }
+    
+    // Logo et marque
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      
+      ion-icon {
+        font-size: 2.5rem;
+        color: #D4AF37;
+      }
+      
+      .footer-brand {
+        .brand-main {
+          display: block;
+          font-size: 1.2rem;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.2;
+        }
+        
+        .brand-sub {
+          display: block;
+          font-size: 0.85rem;
+          color: rgba(255, 255, 255, 0.7);
+        }
+      }
+    }
+    
+    .footer-description {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    // Réseaux sociaux
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      
+      .social-link {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        
+        ion-icon {
+          font-size: 1.2rem;
+          color: #ffffff;
+          transition: all 0.3s ease;
+        }
+        
+        &:hover {
+          background: #D4AF37;
+          transform: translateY(-3px);
+          
+          ion-icon {
+            color: #0A2F44;
+          }
+        }
+      }
+    }
+    
+    // Liens
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      
+      li {
+        margin-bottom: 12px;
+        
+        a {
+          color: rgba(255, 255, 255, 0.8);
+          text-decoration: none;
+          font-size: 0.9rem;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: all 0.3s ease;
+          
+          ion-icon {
+            font-size: 0.9rem;
+            color: #D4AF37;
+            transition: transform 0.3s ease;
+          }
+          
+          &:hover {
+            color: #ffffff;
+            transform: translateX(5px);
+            
+            ion-icon {
+              transform: translateX(3px);
+            }
+          }
+        }
+      }
+    }
+    
+    // Contact
+    .footer-contact {
+      margin-bottom: 25px;
+      
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 15px;
+        
+        ion-icon {
+          color: #D4AF37;
+          font-size: 1.1rem;
+          margin-top: 2px;
+        }
+        
+        div {
+          flex: 1;
+          
+          .contact-label {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+          }
+          
+          .contact-value {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+    
+    // Horaires
+    .footer-hours {
+      h5 {
+        color: #D4AF37;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      
+      .hours-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        
+        span:first-child {
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 0.85rem;
+        }
+        
+        span:last-child {
+          color: #ffffff;
+          font-size: 0.85rem;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+  
+ 
+  // ============ FOOTER BOTTOM ============
+  .footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    
+    .footer-links-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      
+      a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: color 0.3s ease;
+        
+        &:hover {
+          color: #D4AF37;
+        }
+      }
+      
+      .separator {
+        color: rgba(255, 255, 255, 0.4);
+      }
+    }
+  }
+}
+
+// Animation pour les étoiles
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .about-footer {
+    padding: 40px 0 20px;
+    
+    .footer-quran-verse {
+      margin-bottom: 30px;
+      padding: 20px;
+    }
+    
+    .footer-grid {
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-newsletter {
+      padding: 20px;
+      
+      .newsletter-content .newsletter-form {
+        .newsletter-input {
+          min-width: auto;
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .about-footer {
+    .footer-quran-verse {
+      .verse-text-arabic {
+        font-size: 0.85rem;
+      }
+      
+      .verse-text-french {
+        font-size: 0.75rem;
+      }
+    }
+    
+    .footer-col {
+      h4 {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// Back to Top Button
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, $primary-gold, $primary-gold-dark);
+  border: none;
+  border-radius: 50%;
+  color: $white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  @include transition;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  &:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 24px rgba($primary-gold, 0.4);
+  }
+  
+  ion-icon {
+    animation: bounce 2s infinite;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .about-hero .page-title {
+    font-size: 2rem;
+  }
+  
+  .services-cta {
+    padding: 40px 20px;
+    
+    h3 {
+      font-size: 1.3rem;
+    }
+  }
+  
+  .contact-card {
+    padding: 40px 20px;
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .service-card {
+    padding: 30px 20px;
+  }
+  
+  .pack-card {
+    padding: 30px 20px;
+    
+    &.featured {
+      transform: scale(1);
+    }
+  }
+  
+  .team-card .member-info {
+    padding: 20px;
+  }
+  
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+}
